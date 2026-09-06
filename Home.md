@@ -1,5 +1,7 @@
 # 🌾 Agrarian Reform: The Living Earth
 
+🌐 **Languages**: [[🇺🇸 English|Home]] | [[🇨🇳 简体中文|zh_cn-Home]] | [[🇭🇰 繁體中文|zh_tw-Home]] | [[🇷🇺 Русский|ru_ru-Home]] | [[🇪🇸 Español|es_es-Home]] | [[🇩🇪 Deutsch|de_de-Home]] | [[🇫🇷 Français|fr_fr-Home]] | [[🇧🇷 Português|pt_br-Home]] | [[🇯🇵 日本語|ja_jp-Home]] | [[🇮🇩 Bahasa Indonesia|id_id-Home]] | [[🇰🇷 한국어|ko_kr-Home]]
+
 > **"The world should not wait for you to watch it."**
 
 Welcome to the official **Agrarian Reform** wiki. **Agrarian Reform** is an agricultural simulation and immersion mod that transforms Minecraft farming from a proximity-based machine into a living, persistent ecosystem. It introduces **The Continuum** (sub-chunk palette-optimized offline growth catch-up), **Universal Crop Auto-Population** (automatic discovery and per-crop multiplier tuning for any modded crop), deep soil management with selective player/pet trample protection, realistic concentric hydro-dynamics, and polyculture biodiversity bonuses.
