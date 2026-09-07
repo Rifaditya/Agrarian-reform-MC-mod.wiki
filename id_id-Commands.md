@@ -1,6 +1,6 @@
 # 💻 Perintah Brigadier & Administrasi
 
-**Agrarian Reform** integrates seamlessly with Minecraft's Brigadier command engine and native `/gamerule` system.
+**Agrarian Reform** terintegrasi mulus dengan sistem perintah Brigadier dan `/gamerule` bawaan Minecraft.
 
 ---
 
@@ -8,39 +8,39 @@
 
 | Property | Value |
 | :--- | :--- |
-| **Command Engine** | Mojang Brigadier (`net.minecraft.commands`) |
+| **Mesin Perintah** | Mojang Brigadier (`net.minecraft.commands`) |
 | **Primary Admin Entry**| `/gamerule agrarian_reform:<rule>` |
-| **Permission Level** | Level 2 (OP / Admin required for updates) |
-| **Tab Completion** | Dynamic tab completion for all namespaced rules |
+| **Tingkat Izin** | Level 2 (Memerlukan hak akses OP / Admin untuk mengubah) |
+| **Penyelesaian Tab** | Penyelesaian otomatis dinamis untuk semua aturan mod |
 
 ---
 
 ## 🛠️ Contoh Penggunaan & Administrasi
 
-### 1. Soil & Protection Controls
+### 1. Pengendalian Tanah & Perlindungan
 ```bash
-# Enable total trample immunity for relaxed gameplay
+# Aktifkan kekebalan injakan tanah total untuk permainan santai
 /gamerule agrarian_reform:total_trample_immunity true
 
-# Re-enable realistic trample mechanics (Soft Step required)
+# Aktifkan kembali mekanika injakan realistis (perlu Langkah Lembut)
 /gamerule agrarian_reform:total_trample_immunity false
 ```
 
-### 2. Irrigation & Weather Tuning
+### 2. Penyesuaian Irigasi & Cuaca
 ```bash
-# Expand water source block irrigation radius to 10 blocks
+# Perluas radius irigasi blok sumber air menjadi 10 blok
 /gamerule agrarian_reform:hydration_source_range 10
 
-# Increase rain spurt growth acceleration to 2 extra stages per rain tick
+# Tingkatkan percepatan pertumbuhan saat hujan sebanyak 2 tahap tambahan
 /gamerule agrarian_reform:rain_growth_acceleration 2
 ```
 
-### 3. Global Growth Speed Calibration
+### 3. Kalibrasi Kecepatan Pertumbuhan Global
 ```bash
-# Accelerate all crop growth to double speed (200%)
+# Percepat pertumbuhan semua tanaman menjadi 2x lipat (200%)
 /gamerule agrarian_reform:global_growth_multiplier 200
 
-# Pause all crop growth world-wide (0%)
+# Hentikan sementara seluruh pertumbuhan tanaman di dunia (0%)
 /gamerule agrarian_reform:global_growth_multiplier 0
 ```
 

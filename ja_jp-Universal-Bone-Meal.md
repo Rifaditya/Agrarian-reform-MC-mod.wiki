@@ -1,6 +1,6 @@
 # 🦴 汎用骨粉施肥システム
 
-**Universal Bone Meal** expands Bone Meal functionality across all plant types, allowing players to fertilize non-natively bonemealable plants.
+**全能骨粉（Universal Bone Meal）**は骨粉の効能を拡張し、バニラでは骨粉が使えなかった植物にも施肥できるようにします。
 
 ---
 
@@ -9,19 +9,19 @@
 | Property | Value |
 | :--- | :--- |
 | **Handler Class** | `net.instantgratification.agrarianreform.AgrarianReformFabric` |
-| **Trigger Item** | Bone Meal (`minecraft:bone_meal`) |
-| **Target Plants** | Sugar Cane, Cactus, Nether Wart, Vines, Lily Pads, Cactus, Small Flowers |
+| **トリガーアイテム** | 骨粉（`minecraft:bone_meal`） |
+| **対象植物** | サトウキビ、サボテン、ネザーウォート、ツタ、スイレンの葉、小型の花 |
 | **GameRule Toggle** | `agrarian_reform:universal_bonemeal` (Default: `true`) |
 
 ---
 
 ## 🌿 施肥対象植物の拡張
 
-In vanilla Minecraft, bone meal cannot be used on plants like Sugar Cane, Cacti, or Nether Wart. **Agrarian Reform** lifts these restrictions:
+バニラのMinecraftではサトウキビやサボテンに骨粉を使用できません。**Agrarian Reform**はこの制限を解除します：
 
-* **Sugar Cane & Cactus**: Using bone meal on a sugar cane or cactus block advances its age property by **+1 to +3 stages**, accelerating stalk growth up to the 3-block height limit.
-* **Nether Wart**: Bone meal applied to nether crops advances its growth age stage towards maturity (Age 3).
-* **Vines & Small Plants**: Bone meal forces downward growth or multiplication of foliage.
+* **サトウキビ・サボテン**：骨粉を使うことで成長段階が**+1〜+3段階**進み、最大3ブロックの高さまで素早く育ちます。
+* **ネザーウォート**：骨粉により完全成熟（段階3）に向けて成長が進みます。
+* **ツタ・小型植物**：ツタの下方への伸長や葉の増殖を促進します。
 
 ---
 

@@ -1,6 +1,6 @@
 # 🏗️ 아키텍처 및 Mixin 주입 대상 상세 레퍼런스
 
-This document outlines package architecture, test suites, and provides an exhaustive breakdown of all Java Mixin injection targets in **Agrarian Reform**.
+이 문서는 패키지 아키텍처, 테스트 스위트 및 **Agrarian Reform**의 모든 Java Mixin 인젝션 대상을 상세히 다룹니다.
 
 ---
 
@@ -34,7 +34,7 @@ net.instantgratification.agrarianreform
 │   └── SoundHelper.java           # Audio debouncing & primitive Int2Long collections
 ```
 
-### Headless Test Architecture (`src/test/java`)
+### 헤드리스 자동 테스트 아키텍처 (`src/test/java`)
 
 ```
 net.instantgratification.agrarianreform
@@ -48,22 +48,22 @@ net.instantgratification.agrarianreform
 
 ## 🎯 완전한 Mixin 주입 대상 대조표
 
-| Mixin Class | Target Minecraft Class | Annotation & Injection Point | Purpose |
+| Mixin 클래스 | 대상 Minecraft 클래스 | 어노테이션 및 인젝션 지점 | 역할 |
 | :--- | :--- | :--- | :--- |
-| `FarmlandBlockMixin` | `net.minecraft.world.level.block.FarmlandBlock` | `@Inject(method = "fallOn", at = @At("HEAD"), cancellable = true)` | Intercepts trample with bare-foot fast-fail, Soft Step, and `trample_immunity_players_only` gating. |
-| `FarmlandBlockMixin` | `net.minecraft.world.level.block.FarmlandBlock` | `@Inject(method = "isNearWater", at = @At("HEAD"), cancellable = true)` | Replaces 4-block water check with expanding Concentric Chebyshev shells ($r=1 \to \text{maxRange}$, 3D $y \in [-1, 1]$) and pure water gating. |
-| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@ModifyReturnValue(method = "getGrowthSpeed", at = @At("RETURN"))` | Applies +10% polyculture biodiversity growth bonus for adjacent diverse crops. |
-| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)` | Pre-tick rain spurt acceleration (advances stage during rainfall). |
-| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@Inject(method = "randomTick", at = @At("RETURN"))` | Post-tick vitality Happy Villager green sparkles when stage changes. |
-| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@Inject(method = "entityInside", at = @At("HEAD"))` | Triggers crop rustle sound effect with debounced entity cooldowns. |
-| `BlockStateBaseMixin`| `net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase` | `@Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)` | Intercepts plant random ticks to scale speed per-crop and breaks early upon reaching max age. |
-| `BlockColorsMixin` | `net.minecraft.client.color.block.BlockColors` | `@Inject(method = "createDefault", at = @At("RETURN"))` | Registers morning moisture soil tinting (ticks 23000 to 2000). |
+| `FarmlandBlockMixin` | `net.minecraft.world.level.block.FarmlandBlock` | `@Inject(method = "fallOn", at = @At("HEAD"), cancellable = true)` | 맨발 검사, 부드러운 발걸음 및 플레이어 전용 면역 규칙을 적용하여 짓밟기를 가로챕니다. |
+| `FarmlandBlockMixin` | `net.minecraft.world.level.block.FarmlandBlock` | `@Inject(method = "isNearWater", at = @At("HEAD"), cancellable = true)` | 4블록 판정을 동심원 체비쇼프 링($r=1 \to \text{maxRange}$) 및 순수 물 판정으로 교체합니다. |
+| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@ModifyReturnValue(method = "getGrowthSpeed", at = @At("RETURN"))` | 서로 다른 작물이 인접할 때 +10%의 다작 생물다양성 성장 보너스를 부여합니다. |
+| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)` | 강우 시 틱 전에 성장 단계를 추가로 촉진합니다. |
+| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@Inject(method = "randomTick", at = @At("RETURN"))` | 성장 단계가 바뀔 때 녹색 행복한 주민 파티클을 방출합니다. |
+| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@Inject(method = "entityInside", at = @At("HEAD"))` | 엔티티별 쿨다운을 적용하여 작물 바스락거림 소리를 냅니다. |
+| `BlockStateBaseMixin`| `net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase` | `@Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)` | 랜덤 틱을 가로채 작물별 성장 속도를 조절하고 완전 성숙 시 조기 종료합니다. |
+| `BlockColorsMixin` | `net.minecraft.client.color.block.BlockColors` | `@Inject(method = "createDefault", at = @At("RETURN"))` | 아침 수분 토양 색상 렌더링을 등록합니다(틱 23000 ~ 2000). |
 
 ---
 
 ## 💾 세계 영구 저장소 vs 청크 NBT 아키텍처 분리
 
-Agrarian Reform strictly decouples its persistent timestamp data from individual chunk files:
+Agrarian Reform은 타임스탬프 데이터를 개별 청크 파일로부터 완벽히 분리하여 저장합니다:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐

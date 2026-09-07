@@ -1,18 +1,18 @@
 # 🔄 版本相容性與生命週期支援
 
-This page documents the version compatibility matrix, forward-compatibility design rules, and dependency management policies for **Agrarian Reform**.
+本頁面記載了 **Agrarian Reform** 的版本相容性矩陣、向前相容設計準則以及相依性管理策略。
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
+> 📌 **原始碼庫聲明**：本 Wiki 文件直接反映了**程式庫最新的原始碼狀態**，可能包含未發布的提交紀錄或領先於 CurseForge 與 Modrinth 正式發布版本的開發功能。
 
 ---
 
 ## 📊 Minecraft 版本相容性矩陣
 
-| Minecraft Version | Mod Build | Status | Java Target | Fabric Loader | Dependency Constraint |
+| Minecraft 版本 | 模組組建 | 狀態 | Java 目標 | Fabric Loader | 相依性約束 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Minecraft 26.3** | `2.2.18+26.3` | **Active Mainline (Snapshot 6+)** | Java 25 | `>=0.16.9` | `"minecraft": ">=26.3-"` |
-| **Minecraft 26.2** | `2.2.18+26.2` | **Active Mainline (Stable)** | Java 25 | `>=0.16.9` | `"minecraft": ">=26.2-"` |
-| **Minecraft 26.1.2**| `1.2.7+R-26.1.2` | Deprecated / Archived | Java 25 | `>=0.15.0` | `"minecraft": ">=26.1.2"` |
+| **Minecraft 26.3** | `2.2.18+26.3` | **主力維護版 (快照 6+)** | Java 25 | `>=0.16.9` | `"minecraft": ">=26.3-"` |
+| **Minecraft 26.2** | `2.2.18+26.2` | **主力維護版 (穩定版)** | Java 25 | `>=0.16.9` | `"minecraft": ">=26.2-"` |
+| **Minecraft 26.1.2**| `1.2.7+R-26.1.2` | 已封存 / 舊版 | Java 25 | `>=0.15.0` | `"minecraft": ">=26.1.2"` |
 
 ---
 

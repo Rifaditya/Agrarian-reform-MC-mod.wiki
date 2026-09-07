@@ -1,6 +1,6 @@
 # 🌾 右键收获与自动补种机制
 
-**Agrarian Reform** includes Instant Gratification Quality-of-Life (QoL) harvesting. Players can harvest mature crops with a single right-click without destroying the block or manually replanting seeds, fortified by a strict **6-Dimensional Interaction Guard**.
+**Agrarian Reform** 包含即时反馈（QoL）的右键快速收割机制。玩家只需右键点击成熟作物即可一键采收并自动重新补种，受严格的**六维交互安全卫士**保驾护航。
 
 ---
 
@@ -10,10 +10,10 @@
 | :--- | :--- |
 | **Handler Class** | `net.instantgratification.agrarianreform.AgrarianReformFabric` |
 | **Event Target** | `UseBlockCallback.EVENT` |
-| **Trigger Action** | Right-click (Use) on mature crop block with Main Hand |
-| **Effect** | Spawns crop drops, resets crop to Age 0, plays harvest sound |
-| **Crouch Bypass** | Sneak + Right Click (`player.isSecondaryUseActive()`) bypasses harvest to allow block placement |
-| **Debounce Guard**| Main-Hand only (`hand != InteractionHand.MAIN_HAND` fast-fails with `PASS`) |
+| **触发动作** | 主手右键（使用）点击完全成熟的农作 emergency |
+| **触发效果** | 生成收获掉落物，将方块重置为阶段 0，播放收割音效 |
+| **潜行避让机制** | 潜行 + 右键 (`player.isSecondaryUseActive()`) 绕过收割直接放置方块 |
+| **防抖保护** | 仅限主手触发（`hand != InteractionHand.MAIN_HAND` 直接返回 `PASS`） |
 | **GameRule Toggle** | `agrarian_reform:right_click_harvest` (Default: `true`) |
 
 ---
@@ -57,7 +57,7 @@
 * **Carrots** (`minecraft:carrots`)
 * **Potatoes** (`minecraft:potatoes`)
 * **Beetroots** (`minecraft:beetroots`)
-* **Modded Agriculture**: Any crop extending `CropBlock` or registered with `#c:crops`.
+* **模组农业集成**：继承 `CropBlock` 或标记有 `#c:crops` 的所有作物均完美兼容。
 
 ---
 

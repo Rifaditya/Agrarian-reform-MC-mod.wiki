@@ -1,6 +1,6 @@
 # 🌾 Colheita com botão direito e replantio automático
 
-**Agrarian Reform** includes Instant Gratification Quality-of-Life (QoL) harvesting. Players can harvest mature crops with a single right-click without destroying the block or manually replanting seeds, fortified by a strict **6-Dimensional Interaction Guard**.
+O **Agrarian Reform** traz colheita prática com botão direito (QoL). Jogadores podem colher plantações maduras com um clique sem quebrar o bloco nem replantar manualmente, protegidos por uma **guarda de interação em 6 dimensões**.
 
 ---
 
@@ -10,10 +10,10 @@
 | :--- | :--- |
 | **Handler Class** | `net.instantgratification.agrarianreform.AgrarianReformFabric` |
 | **Event Target** | `UseBlockCallback.EVENT` |
-| **Trigger Action** | Right-click (Use) on mature crop block with Main Hand |
-| **Effect** | Spawns crop drops, resets crop to Age 0, plays harvest sound |
-| **Crouch Bypass** | Sneak + Right Click (`player.isSecondaryUseActive()`) bypasses harvest to allow block placement |
-| **Debounce Guard**| Main-Hand only (`hand != InteractionHand.MAIN_HAND` fast-fails with `PASS`) |
+| **Ação Desencadeadora** | Clique direito (Usar) na plantação madura com a mão principal |
+| **Efeito Produzido** | Solta a colheita, redefine para estágio 0 e toca som de colheita |
+| **Ignorar Agachado** | Agachar + Clique direito (`player.isSecondaryUseActive()`) permite colocar blocos |
+| **Guarda da Mão** | Apenas mão principal (`hand != MAIN_HAND` retorna `PASS`) |
 | **GameRule Toggle** | `agrarian_reform:right_click_harvest` (Default: `true`) |
 
 ---
@@ -57,7 +57,7 @@
 * **Carrots** (`minecraft:carrots`)
 * **Potatoes** (`minecraft:potatoes`)
 * **Beetroots** (`minecraft:beetroots`)
-* **Modded Agriculture**: Any crop extending `CropBlock` or registered with `#c:crops`.
+* **Agricultura de Mods**: Qualquer cultura que herde de `CropBlock` ou possua a tag `#c:crops`.
 
 ---
 

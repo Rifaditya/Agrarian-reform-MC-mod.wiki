@@ -1,6 +1,6 @@
 # 🦴 Универсальная костная мука
 
-**Universal Bone Meal** expands Bone Meal functionality across all plant types, allowing players to fertilize non-natively bonemealable plants.
+**Универсальная костная мука** расширяет функционал удобрений на все виды флоры, позволяя удобрять растения, изначально её не поддерживающие.
 
 ---
 
@@ -9,19 +9,19 @@
 | Property | Value |
 | :--- | :--- |
 | **Handler Class** | `net.instantgratification.agrarianreform.AgrarianReformFabric` |
-| **Trigger Item** | Bone Meal (`minecraft:bone_meal`) |
-| **Target Plants** | Sugar Cane, Cactus, Nether Wart, Vines, Lily Pads, Cactus, Small Flowers |
+| **Предмет активации** | Костная мука (`minecraft:bone_meal`) |
+| **Целевые растения** | Сахарный тростник, кактус, адский нарост, лианы, кувшинки, цветы |
 | **GameRule Toggle** | `agrarian_reform:universal_bonemeal` (Default: `true`) |
 
 ---
 
 ## 🌿 Расширенное удобрение растений
 
-In vanilla Minecraft, bone meal cannot be used on plants like Sugar Cane, Cacti, or Nether Wart. **Agrarian Reform** lifts these restrictions:
+В ванильном Minecraft костную муку нельзя применять на тростник, кактусы или адский нарост. **Agrarian Reform** снимает эти ограничения:
 
-* **Sugar Cane & Cactus**: Using bone meal on a sugar cane or cactus block advances its age property by **+1 to +3 stages**, accelerating stalk growth up to the 3-block height limit.
-* **Nether Wart**: Bone meal applied to nether crops advances its growth age stage towards maturity (Age 3).
-* **Vines & Small Plants**: Bone meal forces downward growth or multiplication of foliage.
+* **Тростник и кактус**: Использование костной муки продвигает возраст на **+1...+3 стадии**, ускоряя рост до высоты в 3 блока.
+* **Адский нарост**: Костная мука ускоряет созревание до максимальной стадии 3.
+* **Лианы и растения**: Костная мука стимулирует распространение листвы и рост вниз.
 
 ---
 

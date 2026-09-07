@@ -1,18 +1,18 @@
 # 🔄 Compatibilidad de versiones y ciclo de soporte
 
-This page documents the version compatibility matrix, forward-compatibility design rules, and dependency management policies for **Agrarian Reform**.
+Esta página documenta la matriz de compatibilidad, reglas de compatibilidad futura y gestión de dependencias de **Agrarian Reform**.
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
+> 📌 **Aviso sobre el código del repositorio**: La documentación refleja el **estado actual del código fuente en el repositorio**, que puede incluir cambios aún no publicados en CurseForge o Modrinth.
 
 ---
 
 ## 📊 Matriz de compatibilidad de versiones de Minecraft
 
-| Minecraft Version | Mod Build | Status | Java Target | Fabric Loader | Dependency Constraint |
+| Versión de Minecraft | Compilación | Estado | Java | Fabric Loader | Restricción de dependencia |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Minecraft 26.3** | `2.2.18+26.3` | **Active Mainline (Snapshot 6+)** | Java 25 | `>=0.16.9` | `"minecraft": ">=26.3-"` |
-| **Minecraft 26.2** | `2.2.18+26.2` | **Active Mainline (Stable)** | Java 25 | `>=0.16.9` | `"minecraft": ">=26.2-"` |
-| **Minecraft 26.1.2**| `1.2.7+R-26.1.2` | Deprecated / Archived | Java 25 | `>=0.15.0` | `"minecraft": ">=26.1.2"` |
+| **Minecraft 26.3** | `2.2.18+26.3` | **Línea principal activa (Snapshot 6+)** | Java 25 | `>=0.16.9` | `"minecraft": ">=26.3-"` |
+| **Minecraft 26.2** | `2.2.18+26.2` | **Línea principal activa (Estable)** | Java 25 | `>=0.16.9` | `"minecraft": ">=26.2-"` |
+| **Minecraft 26.1.2**| `1.2.7+R-26.1.2` | Archivado / Deprecado | Java 25 | `>=0.15.0` | `"minecraft": ">=26.1.2"` |
 
 ---
 

@@ -1,6 +1,6 @@
 # 🌾 Cosecha con clic derecho y resiembra automática
 
-**Agrarian Reform** includes Instant Gratification Quality-of-Life (QoL) harvesting. Players can harvest mature crops with a single right-click without destroying the block or manually replanting seeds, fortified by a strict **6-Dimensional Interaction Guard**.
+**Agrarian Reform** incluye cosecha cómoda con clic derecho (QoL). Los jugadores pueden recolectar cultivos maduros de un solo clic sin romper el bloque ni replantar manualmente, respaldado por un estricto **guardián de interacción de 6 dimensiones**.
 
 ---
 
@@ -10,10 +10,10 @@
 | :--- | :--- |
 | **Handler Class** | `net.instantgratification.agrarianreform.AgrarianReformFabric` |
 | **Event Target** | `UseBlockCallback.EVENT` |
-| **Trigger Action** | Right-click (Use) on mature crop block with Main Hand |
-| **Effect** | Spawns crop drops, resets crop to Age 0, plays harvest sound |
-| **Crouch Bypass** | Sneak + Right Click (`player.isSecondaryUseActive()`) bypasses harvest to allow block placement |
-| **Debounce Guard**| Main-Hand only (`hand != InteractionHand.MAIN_HAND` fast-fails with `PASS`) |
+| **Acción desencadenante**| Clic derecho (Usar) en cultivo maduro con la mano principal |
+| **Efecto** | Suelta la cosecha, restablece a fase 0 y reproduce sonido de siega |
+| **Omisión agachado** | Shift + Clic derecho (`player.isSecondaryUseActive()`) omite la siega para colocar bloques |
+| **Filtro de mano** | Solo mano principal (`hand != MAIN_HAND` devuelve `PASS`) |
 | **GameRule Toggle** | `agrarian_reform:right_click_harvest` (Default: `true`) |
 
 ---
@@ -57,7 +57,7 @@
 * **Carrots** (`minecraft:carrots`)
 * **Potatoes** (`minecraft:potatoes`)
 * **Beetroots** (`minecraft:beetroots`)
-* **Modded Agriculture**: Any crop extending `CropBlock` or registered with `#c:crops`.
+* **Agricultura de mods**: Cualquier cultivo derivado de `CropBlock` o con etiqueta `#c:crops`.
 
 ---
 

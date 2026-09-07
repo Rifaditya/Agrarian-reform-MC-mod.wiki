@@ -1,35 +1,35 @@
 # ⚙️ Architecture de configuration à deux niveaux
 
-**Agrarian Reform** implements a **Two-Tier Configuration System** combining global JSON template storage with live in-game GameRules and automatic modded crop dirty-tracking persistence.
+**Agrarian Reform** dispose d'un **système de configuration à deux niveaux** reliant un modèle JSON global et les règles en jeu.
 
 ---
 
 ## 🏗️ Aperçu de l'architecture
 
 ```
-                      GLOBAL CONFIG TEMPLATE (Schema v2)
+                      MODÈLE DE CONFIGURATION GLOBAL (Schéma v2)
                          config/agrarian-reform.json
                                      │
-                                     ▼ (Server / Integrated World Startup)
-                         DYNAMIC GAMERULE MANAGER
-                   Registers default world GameRules & discovers crops
+                                     ▼ (Démarrage Serveur / Monde Intégré)
+                         GESTIONNAIRE DYNAMIQUE DE GAMERULES
+                   Enregistre les règles et découvre les nouvelles cultures
                                      │
                                      ▼ (Runtime Administration)
-        MODMENU & YACL v3 3-TAB CLIENT GUI  <--->  IN-GAME /gamerule COMMANDS
+        INTERFACE CLIENT MODMENU & YACL v3 (3 ONGLETS) <---> COMMANDES /gamerule EN JEU
                                      │
-                                     ▼ (Auto-Save on Unload / Save Event)
+                                     ▼ (Sauvegarde automatique au déchargement)
                        THREAD-SAFE DIRTY-TRACKING PERSISTENCE
 ```
 
-### 1. Global JSON Template (`config/agrarian-reform.json`)
-The global JSON file stores default values applied when **NEW** worlds are generated. Modifying `config/agrarian-reform.json` updates baseline settings for future worlds without altering existing world GameRule states.
+### 1. Modèle JSON global (`config/agrarian-reform.json`)
+Ce fichier stocke les valeurs par défaut appliquées aux **nouveaux** mondes générés sans affecter les mondes existants.
 
-### 2. Live World GameRules (`agrarian_reform:*`)
-Active worlds manage runtime settings directly through native Minecraft GameRules. Changes made via the ModMenu GUI or `/gamerule` update the live world state instantly without requiring a server reboot.
+### 2. Règles actives du monde (`agrarian_reform:*`)
+Les mondes actifs appliquent directement les règles Minecraft. Les ajustements via l'interface ou `/gamerule` sont immédiats.
 
-### 3. Thread-Safe Dirty-Tracking Persistence & Mod Removal Resilience
-* **Asynchronous Save Throttling**: When modded crops are discovered during gameplay, `AgrarianConfig` automatically marks its memory state as `dirty = true` without performing immediate disk writes. The configuration is safely written to disk only during natural chunk save points (`ServerLifecycleEvents.BEFORE_SAVE`) and server shutdown (`ServerLifecycleEvents.SERVER_STOPPING`).
-* **Uninstalled Mod Safety**: Discovered crops are stored as raw String identifiers (`"farmersdelight:tomatoes"`) in `forcedCrops` and `forcedGrowthMultipliers`. If a mod is uninstalled, these entries remain harmlessly stored in the JSON config and `level.dat` without causing parsing crashes, and are seamlessly re-activated if the mod is re-installed in the future.
+### 3. Persistance avec suivi des modifications et sécurité anti-désinstallation
+* **Sauvegarde asynchrone régulée** : Les nouvelles cultures découvertes passent en état `dirty = true` et sont enregistrées lors des points de sauvegarde.
+* **Sécurité lors du retrait de mod** : Les cultures étant stockées sous forme de clés textuelles, la suppression d'un mod ne génère aucune erreur.
 
 ---
 
@@ -71,11 +71,11 @@ Active worlds manage runtime settings directly through native Minecraft GameRule
 
 ## 🖥️ Intégration GUI client optionnelle (ModMenu & YACL v3)
 
-When **ModMenu** and **YetAnotherConfigLib v3 (YACL)** are installed on the client, players can access an interactive 3-tab graphical configuration screen:
+Lorsque **ModMenu** et **YetAnotherConfigLib v3 (YACL)** sont installés, les joueurs bénéficient d'un menu complet à 3 onglets :
 
-1. **General Options Tab**: Hydration radii sliders ($0 \to 32$), pure water toggle, rain growth acceleration slider ($0 \to 10$), biodiversity toggle, grass sowing, right-click harvest, universal bone meal, and global growth multiplier.
-2. **Immersion & Aesthetics Tab**: Total trample immunity, player/tamed pet entity restriction toggle, always wet farmland, ambient crop rustling audio, and vitality particle sparkles.
-3. **Crop Multipliers Tab**: Dynamically generated list of all discovered and registered modded crops in alphabetical order with integer field controls ($-1 = \text{frozen}$, $0 = \text{inherit global}$, $\ge 100 = \text{custom speed}$).
+1. **Options générales** : Curseurs de rayons d'irrigation ($0 \to 32$), eau pure, pluie ($0 \to 10$), biodiversité, récolte au clic droit et poudre d'os.
+2. **Immersion & Esthétique** : Immunité au piétinement, restriction joueur/familiers, terre toujours humide, bruissement et particules de vitalité.
+3. **Multiplicateurs par culture** : Liste alphabétique dynamique de toutes les cultures avec champs numériques ($-1 = \text{gelé}$, $0 = \text{global}$, $\ge 100 = \text{vitesse custom}$).
 
 ```java
 public class ModMenuIntegration implements ModMenuApi {
@@ -89,7 +89,7 @@ public class ModMenuIntegration implements ModMenuApi {
 }
 ```
 
-> 🛡️ **Dedicated Server Crash Safety**: All YACL screen classes are strictly isolated inside `YaclScreenHelper` and instantiated conditionally, ensuring dedicated server builds never attempt to load client GUI bytecode!
+> 🛡️ **Protection des serveurs dédiés** : Les écrans YACL sont strictement cantonnés dans `YaclScreenHelper` pour ne jamais charger de bytecode client sur serveur !
 
 ---
 

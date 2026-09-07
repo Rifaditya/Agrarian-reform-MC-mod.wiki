@@ -1,6 +1,6 @@
 # ⚡ パフォーマンスとキュー調整エンジン
 
-**Agrarian Reform** is engineered for high-performance servers, handling massive agricultural mega-farms without inducing lag spikes, watchdog timeouts, or tick drops.
+**Agrarian Reform**は高負荷サーバー向けに最適化されており、大規模なメガ農場でも瞬間的なラグやTPS低下を引き起こしません。
 
 ---
 
@@ -11,9 +11,9 @@
 | **Global Throttling Budget** | `CROPS_PER_TICK = 5` |
 | **Queue Implementation** | `java.util.concurrent.ConcurrentLinkedQueue` |
 | **Sub-Chunk Palette Filter** | `hasOnlyAir()` & `maybeHas(AgrarianCropRules::isCropBlock)` |
-| **Hydration Search** | Concentric Chebyshev shells ($r=1 \to \text{maxRange}$, fast-fail at nearest water) |
-| **Footwear Optimization** | Bare-foot fast-fail ($0.0001\mu\text{s}$ before enchantment query) |
-| **Diagnostics Logging** | Static SLF4J loggers gated behind transient `agrarian_reform:debug_mode` GameRule |
+| **水源探索アルゴリズム** | チェビシェフ同心円状探索（$r=1 \to \text{maxRange}$、近接水源の即時判定） |
+| **履物チェック高速化** | 素足時の即時判定（$0.0001\mu\text{s}$、重いNBTエンチャント確認を回避） |
+| **診断ログ出力** | 一時的なGameRule `agrarian_reform:debug_mode`で制御される静的SLF4Jロガー |
 
 ---
 
@@ -40,29 +40,29 @@
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### Why 5 Crops Per Tick?
-If a player unloads a farm containing 10,000 crops for 24 hours, applying 10,000 instant block updates in a single tick would trigger a severe server freeze (1000+ ms tick latency).
+### なぜ1ティックあたり5作物なのか？
+プレイヤーが10,000作物を植えた農場を24時間アンロードした後に再訪した際、1ティックで10,000ブロックを一度に更新すると1000ms以上のサーバーフリーズが発生します。
 
-By distributing updates at a lock-free **5 crops per tick**:
-* The server maintains a rock-solid **20 TPS** during chunk loading.
-* The 10,000 crops update smoothly across 2,000 ticks (~100 seconds) in the background without affecting gameplay or causing network lag spikes.
+ロックフリーで**1ティックあたり5作物**に分散して処理することで：
+* チャンクロード中もサーバーは安定した **20 TPS** を維持できます。
+* 10,000作物がバックグラウンドで2,000ティック（約100秒）かけて円滑に追いつき、ゲームプレイに支障を与えません。
 
 ---
 
 ## 🏎️ コア高速判定とアルゴリズム最適化
 
-1. **Sub-Chunk Palette Gating**: Instead of scanning $98,304$ block coordinates per chunk, `CropScanner` queries sub-chunk palettes directly. If a 4,096-block sub-chunk contains no agricultural blocks, the entire section is skipped in $0.0001\mu\text{s}$.
-2. **Concentric Chebyshev Hydration Sweeps**: Farmland hydration evaluates outward square shells ($r = 1 \to \text{maxRange}$). Since most farmland has water immediately adjacent ($r=1$), the check fast-fails immediately on the first shell instead of evaluating all $17 \times 17$ positions.
-3. **Bare-Foot Trample Fast-Fail**: When an entity steps on farmland, `GrowthHelper.hasSoftStep()` first verifies if the feet equipment slot is empty. If empty, expensive NBT enchantment iterations are completely bypassed.
-4. **Max-Age Early-Break**: During high-multiplier growth loops, ticks immediately break the moment a crop reaches maximum age, eliminating wasted block state mutations.
+1. **サブチャンクパレットによる事前判定**：チャンク内の$98,304$座標を全探索する代わりに、`CropScanner`は$16 \times 16 \times 16$のパレットを直接確認します。農作物が含まれていない場合は$0.0001\mu\text{s}$で即スキップされます。
+2. **チェビシェフ同心円状の探索**：耕地の水分判定は内側の正方形リング（$r = 1 \to \text{maxRange}$）から行われます。通常は隣接水源（$r=1$）で即座に完了し、$17 \times 17$の全探索を防ぎます。
+3. **素足判定による高速化**：エンティティが耕地を踏んだ際、まず足装備が空か確認します。素足の場合は時間のかかるNBTエンチャント探索を完全にスキップします。
+4. **最大成長時の即時終了**：高倍率成長ループ時、作物が最大段階に達した瞬間にループを即座に抜け出し、不要なブロック書き込みを防ぎます。
 
 ---
 
 ## 💾 ディスク書き込みゼロ保証とダーティ状態保護
 
-1. **Read-Only Chunk Surface Sweeps**: Initial chunk load scans are 100% read-only and never call `LevelChunk.setBlockState()`, keeping the chunk's internal `unsaved` flag as `false`.
-2. **Selective Block Mutation**: In `ContinuumManager.processCropUpdate`, `level.setBlock()` is **only** executed when the calculated stage advancement $\Delta \text{age} > 0$.
-3. **Vanilla Fast-Fail Save Protection**: Because untouched chunks remain `unsaved == false`, Minecraft's internal `ChunkMap.save()` fast-fails and skips NBT serialization, zlib compression, and `.mca` sector writes completely ($0\text{ Disk I/O}$).
+1. **読み取り専用サーフェス走査**：初回スキャンは完全に読み取り専用で、ブロック変更を行わないためチャンクの`unsaved`フラグは`false`のまま維持されます。
+2. **必要な場合のみブロック更新**：`ContinuumManager.processCropUpdate`では、成長段階の増分 $\Delta \text{age} > 0$ の場合のみブロック書き込みを行います。
+3. **無駄なディスク書き込み防止**：手つかずのチャンクは`unsaved == false`を保つため、バニラの自動セーブ処理がNBT変換とディスク書き込みを安全にスキップします（$0\text{ ディスクI/O}$）。
 
 ---
 

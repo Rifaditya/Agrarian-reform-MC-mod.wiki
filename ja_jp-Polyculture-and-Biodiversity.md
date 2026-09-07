@@ -1,6 +1,6 @@
 # 🌽 混作栽培と生物多様性成長ボーナス
 
-In vanilla Minecraft, players build vast monoculture fields (hundreds of identical Wheat blocks) because there is no biological penalty for doing so. **Agrarian Reform** introduces **Polyculture Biodiversity**, rewarding diverse crop planting layouts with faster growth rates.
+バニラのMinecraftでは単一種の栽培にペナルティがないため、見渡す限りの小麦畑が作られがちです。**Agrarian Reform**は**混作（ポリカルチャー）の生物多様性**を導入し、多様な配置を成長加速で優遇します。
 
 ---
 
@@ -9,8 +9,8 @@ In vanilla Minecraft, players build vast monoculture fields (hundreds of identic
 | Parameter | Value |
 | :--- | :--- |
 | **Feature Class** | `net.instantgratification.agrarianreform.util.GrowthHelper` |
-| **Growth Speed Boost**| $+0.10$ (+10% base probability bonus) |
-| **Detection Method** | 4-cardinal direction neighbor check (North, South, East, West) |
+| **成長速度ボーナス** | $+0.10$（基礎成長確率に+10%加算） |
+| **判定方法** | 水平4方向の隣接ブロック判定（東西南北） |
 | **Target Tag** | `minecraft:crops` |
 | **GameRule Toggle** | `agrarian_reform:growth_biodiversity_bonus` (Default: `true`) |
 
@@ -26,13 +26,13 @@ In vanilla Minecraft, players build vast monoculture fields (hundreds of identic
                           [ Beetroot ]
 ```
 
-If **at least one cardinal neighbor** contains a crop block belonging to a **different crop species** (e.g. Wheat adjacent to Carrots or Potatoes), the crop's base growth speed float $S$ is increased by **+0.10**:
+水平4方向の**隣接ブロックの少なくとも1つ**に**異なる種類の作物**（例: 小麦の隣にニンジンやジャガイモ）が植えられている場合、作物の基本成長率 $S$ が **+0.10** 加算されます：
 
 $$S_{\text{effective}} = S_{\text{vanilla}} + 0.10$$
 
-### Ideal Polyculture Farm Layouts
-* **Alternating Strips**: Planting alternating rows (Row 1: Wheat, Row 2: Carrot, Row 3: Potato) ensures **100% of crops** receive the +10% biodiversity bonus.
-* **Checkerboard Patchwork**: Interspersing crops in a 2x2 grid maximizes visual variety while securing maximum growth probability.
+### 理想的な混作農場の配置パターン
+* **交互ストライプ配置**：列ごとに交互に植える（1列目: 小麦、2列目: ニンジン、3列目: ジャガイモ）ことで、農場の**100%の作物**が+10%の多様性ボーナスを受けられます。
+* **市松模様配置**：2x2のチェッカー状に配置することで、美しい見た目を楽しみながら最大の成長確率を維持できます。
 
 ---
 

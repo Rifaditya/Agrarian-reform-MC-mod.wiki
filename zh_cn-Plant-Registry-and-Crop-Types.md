@@ -1,6 +1,6 @@
 # 🌿 植物注册表与通用作物全自动识别
 
-**Agrarian Reform** features a zero-configuration **Universal Crop Auto-Population Engine** (`AgrarianCropRules.java`) powered by an $O(1)$ fast-fail identity cache. Any vanilla or third-party modded crop is automatically discovered, registered for offline Continuum simulation, and granted dedicated GameRule multiplier tuning without requiring manual datapack configuration.
+**Agrarian Reform** 具备零配置的**全能作物自动识别引擎** (`AgrarianCropRules.java`)，基于 $O(1)$ 快速识别缓存。任何原版或第三方模组作物无需配置数据包，均可被自动收录、支持离线时空模拟并生成专有游戏规则倍率控制。
 
 ---
 
@@ -30,15 +30,15 @@
 
 ## 📊 支持植物类型索引与生长阶段数学
 
-| Category | Java Class Target / Tag | Vanilla Examples | Average Ticks / Stage | Continuum Catch-up | Universal Bone Meal |
+| 类别 | Java 类目标 / 标签 | 原版代表范例 | 单阶段平均刻数 | 时空离线追赶 | 全能骨粉支持 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Standard Crops** | `CropBlock`, `#c:crops` | Wheat, Carrots, Potatoes, Beetroots | $\sim 6,241\text{ ticks}$ | ✅ Yes (Throttled Queue) | Vanilla Native |
-| **Tall Stalks** | `SugarCaneBlock`, `CactusBlock` | Sugar Cane, Cactus | $1,365\text{ ticks}$ | ✅ Yes (Height capped 3) | ✅ Extended Support |
-| **Nether Flora** | `NetherWartBlock` | Nether Wart | $13,650\text{ ticks}$ | ✅ Yes (Stage 0 $\to$ 3) | ✅ Extended Support |
-| **Stem & Pod Crops**| `CocoaBlock`, `SweetBerryBushBlock`| Cocoa Beans, Sweet Berries | $6,825\text{ ticks}$ | ✅ Yes (Stage 0 $\to$ 2/3) | ✅ Extended Support |
-| **Vines & Foliage** | `VineBlock` | Vines | Variable | ✅ Yes (Downward spread) | ✅ Extended Support |
-| **Trees & Saplings**| `SaplingBlock` | Oak, Spruce, Birch, Cherry Saplings | $95,550\text{ ticks}$ | ✅ Yes (Tree advance) | Vanilla Native |
-| **Modded Agriculture**| Any `#c:crops` or `AgeBlock` | Farmer's Delight, Mystical Agriculture | Configurable | ✅ Yes (Scaled delta) | Dynamic / Extended |
+| **标准作物** | `CropBlock`, `#c:crops` | 小麦、胡萝卜、马铃薯、甜菜根 | $\sim 6,241\text{ 刻}$ | ✅ 支持（队列限流） | 原版原生 |
+| **高秆作物** | `SugarCaneBlock`, `CactusBlock` | 甘蔗、仙人掌 | $1,365\text{ 刻}$ | ✅ 支持（高度上限 3） | ✅ 拓展支持 |
+| **下界植物** | `NetherWartBlock` | 下界疣 | $13,650\text{ 刻}$ | ✅ 支持（阶段 0 $\to$ 3） | ✅ 拓展支持 |
+| **茎果类作物** | `CocoaBlock`, `SweetBerryBushBlock` | 可可豆、甜浆果 | $6,825\text{ 刻}$ | ✅ 支持（阶段 0 $\to$ 2/3） | ✅ 拓展支持 |
+| **藤蔓与攀援** | `VineBlock` | 藤蔓 | 动态可变 | ✅ 支持（向下扩散） | ✅ 拓展支持 |
+| **树木与树苗** | `SaplingBlock` | 橡树、云杉、白桦、樱花树苗 | $95,550\text{ 刻}$ | ✅ 支持（长成大树） | 原版原生 |
+| **模组农业作物** | 任何 `#c:crops` 或 `AgeBlock` | 农夫乐事、神秘农业等 | 可配置调节 | ✅ 支持（等比增量） | 动态 / 拓展支持 |
 
 ---
 
@@ -62,10 +62,10 @@ public static int getEffectiveGrowthMultiplier(Level level, Block block) {
 }
 ```
 
-### 🔄 Runtime Discovery & Mod Removal Resilience
+### 🔄 动态识别与模组卸载容错
 
-1. **Mid-Game Dynamic Discovery**: `AgrarianCropRules` hooks into random ticks, Continuum chunk loading sweeps, and block interaction events. When a previously unregistered modded crop is loaded or interacted with mid-session, it is discovered on-the-fly, registered into the $O(1)$ block cache, and given a dynamic GameRule with zero reload latency.
-2. **Mod Removal & Zero-Crash Safety**: Dynamic crop rules and caches rely strictly on standard Minecraft `Identifier` strings (`namespace:path`) rather than direct compiled class types. When a crop mod is uninstalled, `AgrarianCropRules.isCropBlock` safely ignores missing blocks, producing **0 `ClassNotFoundException` or `NoClassDefFoundError` crashes**.
+1. **运行时动态识别**：`AgrarianCropRules` 挂接随机刻、时空区块扫描和方块交互事件。当游戏中途加载新加入的模组作物时，会被实时识别并记录到 $O(1)$ 缓存中，立即生成动态游戏规则，无需重启游戏。
+2. **模组卸载零崩坏**：动态作物规则与缓存均使用标准的 `Identifier` 字符串键名（`namespace:path`），无硬性类依赖。卸载模组后，已消失的方块会被静默忽略，**绝不会产生 `ClassNotFoundException` 或引发崩溃**。
 
 ---
 

@@ -1,26 +1,26 @@
 # 🏆 Progrès et progression du joueur
 
-**Agrarian Reform** adheres to a clean, non-intrusive design philosophy. It does **not** register custom advancement popups or custom advancement JSON files (`data/agrarian_reform/advancements/`), ensuring your HUD remains uncluttered and free of redundant achievement notifications.
+**Agrarian Reform** adopte une conception propre et non intrusive. Il n'enregistre **aucun** fichier JSON de progrès (`data/agrarian_reform/advancements/`), préservant un affichage clair sans alertes superflues.
 
 ---
 
 ## 🌾 Interaction avec les progrès agricoles vanilla
 
-Because Agrarian Reform enhances vanilla agriculture using standard block states, fluid interactions, and item tags, all vanilla **Husbandry** advancements progress naturally as you farm:
+Comme Agrarian Reform améliore l'agriculture via les états de blocs et balises vanilla, tous les progrès de l'arbre **Agriculture** se débloquent naturellement :
 
-| Vanilla Advancement | Trigger Condition | Agrarian Reform Interaction |
+| Progrès vanilla | Condition de déclenchement | Interaction avec Agrarian Reform |
 | :--- | :--- | :--- |
-| **A Seedy Place** | Plant any agricultural seed on farmland. | Functions normally when sowing crops or using seeds to cultivate grass on dirt (`seeds_grow_grass`). |
-| **A Balanced Diet** | Consume all edible food items. | Harvested crops from right-click harvesting (`right_click_harvest`) qualify natively. |
-| **A Serious Dedication** | Fully use up a Hoe or obtain a Netherite Hoe. | Soil resilience and Soft Step mechanics protect farmland from unnecessary tilling rework. |
+| **Graine d'agriculteur** | Planter une graine sur de la terre labourée. | Fonctionne normalement lors des semis ou de l'engazonnement (`seeds_grow_grass`). |
+| Un régime équilibré | Consommer tous les aliments comestibles. | Les récoltes par clic droit (`right_click_harvest`) sont pleinement compatibles. |
+| Dévouement sans faille | Épuiser complètement une houe ou obtenir une houe en netherite. | La résilience du sol et le Pas feutré évitent de devoir labourer à nouveau. |
 
 ---
 
 ## ⚙️ Vérification technique dans le code source
 
 * **Data Pack Path**: `src/main/resources/data/agrarianreform/`
-* **Registered Advancement JSONs**: `0` (Zero custom advancement files)
-* **Design Track**: Instant Gratification & Vanilla Outsider Collections (Pastoral Immersion)
+* **Fichiers JSON de progrès enregistrés** : `0` (Zéro fichier personnalisé)
+* **Ligne de conception** : Instant Gratification & Vanilla Outsider Collections (Immersion pastorale)
 
 ---
 

@@ -1,6 +1,6 @@
 # 🌽 Bonificaciones de crecimiento por policultivo y biodiversidad
 
-In vanilla Minecraft, players build vast monoculture fields (hundreds of identical Wheat blocks) because there is no biological penalty for doing so. **Agrarian Reform** introduces **Polyculture Biodiversity**, rewarding diverse crop planting layouts with faster growth rates.
+En Minecraft vanilla, los jugadores plantan enormes monocultivos de trigo sin consecuencias. **Agrarian Reform** introduce la **biodiversidad en policultivo**, premiando la variedad con un crecimiento acelerado.
 
 ---
 
@@ -9,8 +9,8 @@ In vanilla Minecraft, players build vast monoculture fields (hundreds of identic
 | Parameter | Value |
 | :--- | :--- |
 | **Feature Class** | `net.instantgratification.agrarianreform.util.GrowthHelper` |
-| **Growth Speed Boost**| $+0.10$ (+10% base probability bonus) |
-| **Detection Method** | 4-cardinal direction neighbor check (North, South, East, West) |
+| **Aumento de velocidad**| $+0.10$ (+10% de probabilidad base adicional) |
+| **Método de detección** | Comprobación en 4 direcciones cardinales (Norte, Sur, Este, Oeste) |
 | **Target Tag** | `minecraft:crops` |
 | **GameRule Toggle** | `agrarian_reform:growth_biodiversity_bonus` (Default: `true`) |
 
@@ -26,13 +26,13 @@ In vanilla Minecraft, players build vast monoculture fields (hundreds of identic
                           [ Beetroot ]
 ```
 
-If **at least one cardinal neighbor** contains a crop block belonging to a **different crop species** (e.g. Wheat adjacent to Carrots or Potatoes), the crop's base growth speed float $S$ is increased by **+0.10**:
+Si **al menos un vecino cardinal** contiene un cultivo de una **especie distinta** (p. ej. trigo junto a zanahorias o patatas), la velocidad base $S$ aumenta en **+0.10**:
 
 $$S_{\text{effective}} = S_{\text{vanilla}} + 0.10$$
 
-### Ideal Polyculture Farm Layouts
-* **Alternating Strips**: Planting alternating rows (Row 1: Wheat, Row 2: Carrot, Row 3: Potato) ensures **100% of crops** receive the +10% biodiversity bonus.
-* **Checkerboard Patchwork**: Interspersing crops in a 2x2 grid maximizes visual variety while securing maximum growth probability.
+### Diseños ideales para granjas en policultivo
+* **Franjas alternas**: Plantar filas alternas (Fila 1: Trigo, Fila 2: Zanahoria, Fila 3: Patata) garantiza que el **100% de los cultivos** reciban la bonificación del +10%.
+* **Patrón de tablero de ajedrez**: Organizar en cuadrículas 2x2 combina variedad visual con máxima probabilidad de crecimiento.
 
 ---
 

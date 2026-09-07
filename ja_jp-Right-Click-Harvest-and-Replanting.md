@@ -1,6 +1,6 @@
 # 🌾 右クリック収穫と自動再植システム
 
-**Agrarian Reform** includes Instant Gratification Quality-of-Life (QoL) harvesting. Players can harvest mature crops with a single right-click without destroying the block or manually replanting seeds, fortified by a strict **6-Dimensional Interaction Guard**.
+**Agrarian Reform**には、手軽な右クリック収穫機能（QoL）が含まれています。成熟した作物を右クリックするだけで収穫と自動再植え付けが同時に行われ、堅牢な**6次元インタラクション保護**によって安全に動作します。
 
 ---
 
@@ -10,10 +10,10 @@
 | :--- | :--- |
 | **Handler Class** | `net.instantgratification.agrarianreform.AgrarianReformFabric` |
 | **Event Target** | `UseBlockCallback.EVENT` |
-| **Trigger Action** | Right-click (Use) on mature crop block with Main Hand |
-| **Effect** | Spawns crop drops, resets crop to Age 0, plays harvest sound |
-| **Crouch Bypass** | Sneak + Right Click (`player.isSecondaryUseActive()`) bypasses harvest to allow block placement |
-| **Debounce Guard**| Main-Hand only (`hand != InteractionHand.MAIN_HAND` fast-fails with `PASS`) |
+| **トリガー動作** | メインハンドで作物を右クリック（使用） |
+| **発生効果** | 収穫物をドロップし、作物を段階0にリセットして収穫音を再生 |
+| **スニーク時の回避** | スニーク＋右クリック（`player.isSecondaryUseActive()`）で作物の上にブロックを設置可能 |
+| **オフハンド防止** | メインハンド限定（`hand != MAIN_HAND`の場合は即座に`PASS`） |
 | **GameRule Toggle** | `agrarian_reform:right_click_harvest` (Default: `true`) |
 
 ---
@@ -57,7 +57,7 @@
 * **Carrots** (`minecraft:carrots`)
 * **Potatoes** (`minecraft:potatoes`)
 * **Beetroots** (`minecraft:beetroots`)
-* **Modded Agriculture**: Any crop extending `CropBlock` or registered with `#c:crops`.
+* **MOD農業のサポート**：`CropBlock`を継承しているか`#c:crops`タグを持つすべての作物が完全対応。
 
 ---
 

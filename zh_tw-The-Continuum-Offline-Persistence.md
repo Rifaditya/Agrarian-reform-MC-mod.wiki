@@ -1,6 +1,6 @@
 # ⏳ 時空連續體：作物離線持久化生長模擬引擎
 
-**The Continuum** is Agrarian Reform's flagship simulation engine. In vanilla Minecraft, crop growth stops completely the instant a chunk unloads or a server shuts down. **The Continuum** bridges this gap by persisting chunk unload timestamps and simulating real-time offline growth upon chunk reload without causing server lag spikes.
+**時空連續體（The Continuum）** 是 Agrarian Reform 的核心模擬引擎。在原版 Minecraft 中，區塊卸載或伺服器關閉的瞬間作物生長便完全停滯。**時空連續體** 透過持久化區塊卸載時間戳並在重新載入時平順補足真實時間，完美彌補了這段斷層，且絕不造成瞬間卡頓。
 
 ---
 
@@ -12,10 +12,10 @@
 | **Data Handler** | `net.instantgratification.agrarianreform.continuum.ContinuumData` |
 | **Scanner Helper**| `net.instantgratification.agrarianreform.continuum.CropScanner` |
 | **Saved Data ID** | `agrarian_reform_continuum` (Dimension-scoped `SavedDataType`) |
-| **Update Budget**| `CROPS_PER_TICK = 5` (Global queue throttled) |
+| **更新節流額度** | `CROPS_PER_TICK = 5`（全域無鎖佇列平順節流） |
 | **Palette Pre-Filter**| `section.hasOnlyAir()` & `section.maybeHas(AgrarianCropRules::isCropBlock)` |
-| **Stale Timestamp Ceiling**| 30 Real Days ($51,840,000\text{ ticks}$) auto-pruned on save |
-| **Supported Plants**| Universal Crops, Sugar Cane, Cactus, Nether Wart, Cocoa, Vines, Saplings, Sweet Berries |
+| **陳舊紀錄上限** | 超過 30 個真實日（$51,840,000\text{ 刻}$）在存檔時自動清除 |
+| **支援植物類型** | 全能通用作物、甘蔗、仙人掌、地獄疣、可可豆、蔓藤、樹苗、甜漿果 |
 
 ---
 
@@ -56,47 +56,47 @@
 
 $$\Delta t_{\text{effective}} = \begin{cases} 0 & \text{if } M_{\text{crop}} \le 0 \\ \left\lfloor \frac{\Delta t \cdot M_{\text{crop}}}{100} \right\rfloor & \text{if } M_{\text{crop}} > 0 \end{cases}$$
 
-### 1. Standard Crops (`CropBlock` & Modded Crops)
+### 1. 標準作物 (`CropBlock` 與模組作物)
 
 $$S = \text{CropScanner.getSpeed}(\text{crop}, \text{level}, \text{pos})$$
 $$T_{\text{stage}} = \left( \frac{25.0}{S} + 1.0 \right) \cdot \frac{4096.0}{3.0}$$
 $$\Delta \text{age} = \left\lfloor \frac{\Delta t_{\text{effective}}}{T_{\text{stage}}} \right\rfloor$$
 
-### 2. Sugar Cane & Cactus Column Heights
+### 2. 甘蔗與仙人掌柱狀高度
 
 $$\Delta \text{age} = \left\lfloor \frac{\Delta t_{\text{effective}}}{1365} \right\rfloor$$
 
-### 3. Other Plant Stage Intervals
+### 3. 其他植物階段時間間隔
 
-| Plant Type | Ticks per Stage | Random Tick Probability | Max Stage / Limit |
+| 植物類型 | 單階段刻數 | 隨機刻基礎機率 | 最大階段 / 限制 |
 | :--- | :--- | :--- | :--- |
-| **Nether Wart** | 13,650 ticks (~11.37 min) | 10% per random tick | Age 3 |
-| **Cocoa Pods** | 6,825 ticks (~5.68 min) | 20% per random tick | Age 2 |
-| **Sweet Berry Bush**| 6,825 ticks (~5.68 min) | 20% per random tick | Age 3 |
-| **Vines** | 13,650 ticks (~11.37 min) | 10% per random tick | Downward propagation |
-| **Saplings** | 95,550 ticks (~79.6 min) | 1.4% per random tick | Stage 2 (Triggers tree growth) |
+| **地獄疣** | 13,650 刻 (~11.37 分鐘) | 每隨機刻 10% | 階段 3 |
+| **可可豆** | 6,825 刻 (~5.68 分鐘) | 每隨機刻 20% | 階段 2 |
+| **甜漿果叢** | 6,825 刻 (~5.68 分鐘) | 每隨機刻 20% | 階段 3 |
+| **蔓藤** | 13,650 刻 (~11.37 分鐘) | 每隨機刻 10% | 向下蔓延生長 |
+| **樹苗** | 95,550 刻 (~79.6 分鐘) | 每隨機刻 1.4% | 階段 2 (觸發長成大樹) |
 
 ---
 
 ## ⚡ 極限效能最佳化策略
 
 ### 1. Sub-Chunk Palette-Level Pre-Filtering
-Rather than traversing every 3D block coordinate in loaded chunks ($16 \times 16 \times 384 = 98,304\text{ blocks}$), `CropScanner` executes palette-level filtering on each $16 \times 16 \times 16$ `LevelChunkSection`:
-1. `section.hasOnlyAir()`: Skips completely empty sub-chunks in $0.0001\mu\text{s}$.
-2. `section.maybeHas(AgrarianCropRules::isCropBlock)`: Queries the sub-chunk's palette array directly. If no crop blocks exist in the palette, the entire 4,096-block volume is skipped immediately.
-This rejects **85% to 95%** of non-agricultural sub-chunk sections with zero voxel iteration overhead.
+與遍歷已載入區塊內全部 $98,304$ 個三維座標不同，`CropScanner` 對每個 $16 \times 16 \times 16$ 的 `LevelChunkSection` 執行子區塊調色盤過濾：
+1. `section.hasOnlyAir()`：在 $0.0001\mu\text{s}$ 內直接略過全空子區塊。
+2. `section.maybeHas(AgrarianCropRules::isCropBlock)`：直接讀取調色盤陣列。若不含農作物方塊，整片 4,096 格區域即刻略過。
+此最佳化在零體素遍歷負擔下直接排除了 **85% 至 95%** 的非農業子區塊。
 
-### 2. 30-Day Stale Timestamp Pruning
+### 2. 30 天過期時間戳自動清理
 $$\text{Max Timestamp Age} = 30\text{ days} \times 86,400\text{ s/day} \times 20\text{ ticks/s} = 51,840,000\text{ ticks}$$
-During periodic autosaves (`ServerLifecycleEvents.BEFORE_SAVE`), entries older than 30 real-time days are automatically pruned from memory and storage.
+在定期自動存檔時（`ServerLifecycleEvents.BEFORE_SAVE`），超過 30 天真實時間的紀錄會自動從記憶體與檔案中清除。
 
 ---
 
 ## 💾 區塊持久化與零磁碟寫入保證
 
-1. **Decoupled World-Level Timestamping**: Chunk unload timestamps are stored in `ContinuumData` (`data/agrarian_reform_continuum.dat`), leaving `LevelChunk.unsaved` as `false`.
-2. **100% Read-Only Chunk Load Scanning**: Inspects block states via palette pre-filters without marking chunk dirty.
-3. **Conditional Block Mutations**: `level.setBlock()` is **only invoked when a crop actually advances** ($\Delta \text{age} > 0$). Otherwise, Minecraft skips writing to disk ($0\text{ Disk I/O}$).
+1. **世界級解耦時間戳**：區塊卸載時間戳保存在獨立的 `ContinuumData` 中，使區塊本身的 `LevelChunk.unsaved` 依然保持 `false`。
+2. **100% 唯讀區塊載入檢測**：基於調色盤預過濾檢查方塊，絕不汙染區塊修改狀態。
+3. **條件式方塊寫入**：**僅當作物產生實質生長**（$\Delta \text{age} > 0$）時才呼叫 `level.setBlock()`，避免多餘的磁碟 I/O（$0\text{ 磁碟寫入}$）。
 
 ---
 

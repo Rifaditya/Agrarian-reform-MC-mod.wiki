@@ -1,6 +1,6 @@
 # 🌱 Siembra de semillas y cultivo de hierba
 
-**Seed Sowing & Grass Cultivation** provides a natural, pastoral method for restoring bare dirt into lush grass blocks using agricultural seeds.
+**Siembra de semillas y cultivo de hierba** ofrece un método natural y pastoral para transformar tierra desnuda en bloques de hierba usando semillas.
 
 ---
 
@@ -9,21 +9,21 @@
 | Property | Value |
 | :--- | :--- |
 | **Handler Class** | `net.instantgratification.agrarianreform.AgrarianReformFabric` |
-| **Trigger Item** | Any item matching `c:seeds` tag (Wheat Seeds, Melon Seeds, Pumpkin Seeds, Beetroot Seeds) |
+| **Objeto detonante** | Cualquier semilla con etiqueta `c:seeds` (trigo, melón, calabaza, remolacha) |
 | **Target Block** | Dirt (`minecraft:dirt`) |
-| **Result** | Consumes 1 seed, transforms dirt block into Grass Block (`minecraft:grass_block`) |
+| **Resultado** | Consume 1 semilla y transforma el bloque de tierra en bloque de hierba (`minecraft:grass_block`) |
 | **GameRule Toggle** | `agrarian_reform:seeds_grow_grass` (Default: `true`) |
 
 ---
 
 ## 🌾 Flujo de trabajo y mecánicas
 
-In vanilla Minecraft, spreading grass blocks across bare dirt patches requires waiting for adjacent grass blocks to slowly spread or obtaining silk touch tools.
+En Minecraft vanilla, extender la hierba requiere esperar que se propague lentamente o usar herramientas con Toque de seda.
 
 With **Agrarian Reform**:
-1. Hold any agricultural seed in your main hand or off-hand.
-2. Right-click on a standard **Dirt** block.
-3. The seed is consumed, and the block immediately converts to a **Grass Block** with subtle grass placement sounds and particle effects.
+1. Sujeta cualquier semilla agrícola en la mano principal o secundaria.
+2. Haz clic derecho en un bloque de **tierra** normal.
+3. La semilla se consume y el bloque se convierte en **bloque de hierba** con sonido y partículas verdes.
 
 ```
        [ Dirt Block ] + [ Wheat Seed ] ──(Right-Click)──> [ Grass Block ] (1 Seed Consumed)

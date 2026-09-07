@@ -1,22 +1,22 @@
 # 💻 Настройка среды разработки и сборка
 
-This guide details environment requirements, Gradle build commands, multi-version anchor subprojects, and automated test execution for developers contributing to **Agrarian Reform**.
+В данном руководстве описаны требования к среде, команды сборки Gradle и автоматические тесты для разработчиков **Agrarian Reform**.
 
 ---
 
 ## 🛠️ Предварительные требования среды
 
-* **Java Development Kit**: JDK 25 (`release = 25`).
-* **Gradle Version**: Gradle 9.3+ (managed via Gradle Wrapper `./gradlew`).
+* **Пакет разработки Java**: JDK 25 (`release = 25`).
+* **Версия Gradle**: Gradle 9.3+ (через обертку `./gradlew`).
 * **Fabric Loom**: Loom 1.15.5.
-* **Mappings**: Non-obfuscated Modern runtime (Mojang official mappings auto-handled natively).
-* **IDE**: IntelliJ IDEA 2025.3+ or Eclipse with Java 25 support.
+* **Маппинги**: Современная среда без обфускации (официальные маппинги Mojang).
+* **Среда разработки**: IntelliJ IDEA 2025.3+ или Eclipse с поддержкой Java 25.
 
 ---
 
 ## 🏗️ Структура подпроектов для нескольких версий
 
-Agrarian Reform follows the strict **1 Jar 1 Version Law** with dedicated subproject folders per Minecraft version anchor:
+Agrarian Reform строго следует правилу **1 Jar 1 Version** с отдельными подпроектами для каждой версии Minecraft:
 
 ```
 Agrarian Reform/
@@ -29,42 +29,42 @@ Agrarian Reform/
     └── MC 26.3/
 ```
 
-### Building From Source
+### Сборка из исходного кода
 
 ```bash
-# Clone the repository
+# Клонировать репозиторий
 git clone https://github.com/Rifaditya/Agrarian-reform-MC-mod.git
 
-# Build MC 26.2 JAR
+# Собрать JAR для MC 26.2
 cd "Agrarian Reform v26.2/agrarian-reform"
 ./gradlew check test build --no-daemon
 
-# Build MC 26.3 JAR
+# Собрать JAR для MC 26.3
 cd "../../Agrarian Reform v26.3/agrarian-reform"
 ./gradlew check test build --no-daemon
 ```
 
-Compiled JARs (`agrarian-reform-2.2.18+26.2.jar` and `agrarian-reform-2.2.18+26.3.jar`) are automatically verified and archived into `Archive Jar of all versions/`.
+Скомпилированные JAR-файлы проверяются и архивируются в папку `Archive Jar of all versions/`.
 
 ---
 
 ## 🧪 Автоматические headless-тесты
 
-Following the **Automated GameTest Verification Law**, headless test suites are executed during `./gradlew test` and `./gradlew check`:
+Автоматические тесты выполняются при вызове `./gradlew test` и `./gradlew check`:
 
 1. **`ContinuumMathTest.java`**:
-   * Asserts offline time delta scaling across standard and modded growth curves.
-   * Asserts frozen multiplier ($-1 \to \text{effectiveDelta} = 0$).
-   * Asserts 30-day stale timestamp pruning ceiling ($51,840,000\text{ ticks}$).
-   * Asserts concentric Chebyshev hydration ring geometries ($r = \max(|dx|, |dz|)$).
+   * Проверка офлайн-роста ванильных и модовых культур.
+   * Проверка правила заморозки ($-1 \to \text{effectiveDelta} = 0$).
+   * Проверка очистки меток старше 30 дней ($51,840,000\text{ тактов}$).
+   * Проверка геометрии колец Чебышёва ($r = \max(|dx|, |dz|)$).
 2. **`AgrarianConfigTest.java`**:
-   * Asserts default configuration schema invariants and version stability.
-   * Asserts multiplier hierarchy resolution (forced specific override, frozen, global fallback).
-   * Asserts modded crop discovery deduplication.
-   * Asserts thread-safe dirty-tracking state transitions.
+   * Проверка стабильности схемы конфигурации по умолчанию.
+   * Проверка иерархии множителей (переопределение, заморозка, глобальный).
+   * Проверка дедупликации обнаруженных культур.
+   * Проверка потокобезопасного флага изменений.
 
 ```bash
-# Run all automated tests
+# Запустить все автоматические тесты
 ./gradlew test
 ```
 
@@ -72,7 +72,7 @@ Following the **Automated GameTest Verification Law**, headless test suites are 
 
 ## 🔒 Обязательный заголовок лицензии
 
-All Java source files must include the standard single-line copyright header:
+Все исходные файлы Java должны содержать стандартный заголовок авторских прав:
 
 ```java
 // Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3

@@ -1,6 +1,6 @@
 # ⚡ Globaler Wachstums-Multiplikator & Feinabstimmung
 
-The **Growth Multiplier Engine** allows server administrators and players to fine-tune the growth speed of agriculture worldwide or tailor specific growth curves per plant species.
+Das **Wachstumsfaktor-System** ermöglicht Administratoren und Spielern die Feinjustierung des Pflanzenwachstums weltweit oder nach Art.
 
 ---
 
@@ -10,46 +10,46 @@ The **Growth Multiplier Engine** allows server administrators and players to fin
 | :--- | :--- |
 | **Global GameRule** | `agrarian_reform:global_growth_multiplier` |
 | **Dynamic Crop Rule** | `agrarian_reform:crop_growth_multiplier_<crop_id>` |
-| **Default Global** | `100` (100% Vanilla Baseline) |
-| **Valid Values** | `-1` (Frozen), `0` (Inherit Global / Off), `1` to `2147483647` |
-| **Optimization** | Max-Age Early-Break (aborts extra tick loop upon maturity) |
+| **Standardwert** | `100` (100% Vanilla-Geschwindigkeit) |
+| **Gültige Werte** | `-1` (Eingefroren), `0` (Global), `1` bis `2147483647` |
+| **Optimierung** | Vorzeitiger Abbruch bei Reife (beendet Berechnungen sofort) |
 
 ---
 
 ## 📐 Multiplikator-Mathematik & Auflösung
 
-The random tick loop intercepts plant growth via `BlockStateBaseMixin` and `GrowthHelper.handleRandomTick`:
+Die Zufallstick-Schleife fängt das Wachstum über `BlockStateBaseMixin` und `GrowthHelper.handleRandomTick` ab:
 
 ### 1. Hierarchy Resolution
-1. **Dynamic Specific Override ($> 0$)**: If a specific crop rule is set, it overrides the global multiplier.
-2. **Frozen / Disabled ($-1$ or Global $0$)**: Cancels random ticks and offline Continuum deltas completely ($0\%$ growth).
-3. **Inherit Global ($0$)**: Falls back to the global multiplier $M$.
+1. **Spezifischer Faktor ($> 0$)**: Überschreibt den globalen Wachstumsfaktor für diese Pflanze.
+2. **Deaktiviert / Gestoppt ($-1$ oder $0$)**: Hebt Zufallsticks und Offline-Berechnungen komplett auf ($0\%$).
+3. **Globaler Wert ($0$)**: Greift auf den globalen Wachstumsfaktor $M$ zurück.
 
-### 2. Slowed Growth ($0 < M < 100$)
-When $M < 100$, random ticks execute with a probability of $\frac{M}{100}$. For example, at $M = 50$, random growth ticks occur at **50% of vanilla speed**.
+### 2. Verlangsamtes Wachstum ($0 < M < 100$)
+Bei $M < 100$ laufen Ticks mit Wahrscheinlichkeit $\frac{M}{100}$ ab (z. B. $M = 50$ entspricht 50% der Vanilla-Geschwindigkeit).
 
 ### 3. Accelerated Growth ($M > 100$)
-When $M > 100$, the engine calculates guaranteed extra random tick runs $E$:
+Bei $M > 100$ berechnet das System garantierte zusätzliche Wachstumsdurchläufe $E$:
 
 $$E = \left\lfloor \frac{M}{100} \right\rfloor - 1$$
 
-A fractional remainder check with probability $\text{rem} = M \pmod{100}$ awards an additional tick run.
+Eine Restwahrscheinlichkeit von $\text{rem} = M \pmod{100}$ gewährt einen weiteren Durchlauf.
 
 ### 4. Max-Age Early-Break Optimization
-During accelerated loops (e.g. $M = 500$, executing 5 runs), `handleRandomTick` queries `AgrarianCropRules.isMaxAge(currentState)` after each run. The moment the crop reaches maximum maturity (e.g. Wheat Age 7), the loop terminates immediately, saving unnecessary block evaluations.
+Bei beschleunigten Durchläufen stoppt die Schleife sofort, sobald die Pflanze maximale Reife erreicht hat.
 
 ---
 
 ## ⚠️ Konfiguration & Befehle
 
 ```bash
-# Set global growth speed to 200% (Double speed)
+# Globales Wachstum auf 200% (doppelte Geschwindigkeit) setzen
 /gamerule agrarian_reform:global_growth_multiplier 200
 
-# Override Wheat specifically to grow at 400%
+# Weizen gezielt auf 400% beschleunigen
 /gamerule agrarian_reform:crop_growth_multiplier_wheat 400
 
-# Freeze Sugar Cane completely
+# Zuckerrohrwachstum komplett einfrieren
 /gamerule agrarian_reform:crop_growth_multiplier_sugar_cane -1
 ```
 

@@ -1,6 +1,6 @@
 # 🏗️ Architektur und Mixin-Injektionsreferenz
 
-This document outlines package architecture, test suites, and provides an exhaustive breakdown of all Java Mixin injection targets in **Agrarian Reform**.
+Dieses Dokument beschreibt die Paketarchitektur, Test-Suites und liefert eine Übersicht aller Java-Mixin-Injektionen in **Agrarian Reform**.
 
 ---
 
@@ -34,7 +34,7 @@ net.instantgratification.agrarianreform
 │   └── SoundHelper.java           # Audio debouncing & primitive Int2Long collections
 ```
 
-### Headless Test Architecture (`src/test/java`)
+### Headless-Testarchitektur (`src/test/java`)
 
 ```
 net.instantgratification.agrarianreform
@@ -48,22 +48,22 @@ net.instantgratification.agrarianreform
 
 ## 🎯 Vollständige Mixin-Injektionstabelle
 
-| Mixin Class | Target Minecraft Class | Annotation & Injection Point | Purpose |
+| Mixin-Klasse | Minecraft-Zielklasse | Annotation & Injektionspunkt | Zweck |
 | :--- | :--- | :--- | :--- |
-| `FarmlandBlockMixin` | `net.minecraft.world.level.block.FarmlandBlock` | `@Inject(method = "fallOn", at = @At("HEAD"), cancellable = true)` | Intercepts trample with bare-foot fast-fail, Soft Step, and `trample_immunity_players_only` gating. |
-| `FarmlandBlockMixin` | `net.minecraft.world.level.block.FarmlandBlock` | `@Inject(method = "isNearWater", at = @At("HEAD"), cancellable = true)` | Replaces 4-block water check with expanding Concentric Chebyshev shells ($r=1 \to \text{maxRange}$, 3D $y \in [-1, 1]$) and pure water gating. |
-| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@ModifyReturnValue(method = "getGrowthSpeed", at = @At("RETURN"))` | Applies +10% polyculture biodiversity growth bonus for adjacent diverse crops. |
-| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)` | Pre-tick rain spurt acceleration (advances stage during rainfall). |
-| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@Inject(method = "randomTick", at = @At("RETURN"))` | Post-tick vitality Happy Villager green sparkles when stage changes. |
-| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@Inject(method = "entityInside", at = @At("HEAD"))` | Triggers crop rustle sound effect with debounced entity cooldowns. |
-| `BlockStateBaseMixin`| `net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase` | `@Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)` | Intercepts plant random ticks to scale speed per-crop and breaks early upon reaching max age. |
-| `BlockColorsMixin` | `net.minecraft.client.color.block.BlockColors` | `@Inject(method = "createDefault", at = @At("RETURN"))` | Registers morning moisture soil tinting (ticks 23000 to 2000). |
+| `FarmlandBlockMixin` | `net.minecraft.world.level.block.FarmlandBlock` | `@Inject(method = "fallOn", at = @At("HEAD"), cancellable = true)` | Fängt Trampeln mit Barfuß-Prüfung, Leisem Tritt und Immunitätsregeln ab. |
+| `FarmlandBlockMixin` | `net.minecraft.world.level.block.FarmlandBlock` | `@Inject(method = "isNearWater", at = @At("HEAD"), cancellable = true)` | Ersetzt 4-Block-Reichweite durch konzentrische Tschebyschow-Ringe ($r=1 \to \text{maxRange}$). |
+| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@ModifyReturnValue(method = "getGrowthSpeed", at = @At("RETURN"))` | Verleiht +10% Wachstumsbonus für benachbarte unterschiedliche Feldfrüchte (Mischkultur). |
+| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)` | Regen-Wachstumsschub (beschleunigt Reifung bei Niederschlag). |
+| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@Inject(method = "randomTick", at = @At("RETURN"))` | Erzeugt grüne Dorfbewohner-Glückspartikel beim Erreichen einer neuen Stufe. |
+| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@Inject(method = "entityInside", at = @At("HEAD"))` | Löst Raschelgeräusche mit Drosselungs-Cooldowns pro Entität aus. |
+| `BlockStateBaseMixin`| `net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase` | `@Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)` | Skaliert Wachstumsgeschwindigkeit bei Zufallsticks und bricht bei Reife vorzeitig ab. |
+| `BlockColorsMixin` | `net.minecraft.client.color.block.BlockColors` | `@Inject(method = "createDefault", at = @At("RETURN"))` | Registriert morgendliche Taufärbung für feuchten Ackerboden (Ticks 23000 bis 2000). |
 
 ---
 
 ## 💾 Weltspeicherung vs. Chunk-NBT-Architektur
 
-Agrarian Reform strictly decouples its persistent timestamp data from individual chunk files:
+Agrarian Reform entkoppelt Zeitstempeldaten strikt von den individuellen Chunk-Dateien:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐

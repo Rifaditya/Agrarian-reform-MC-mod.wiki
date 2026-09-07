@@ -1,6 +1,6 @@
 # 🌽 Mischkultur- & Biodiversitäts-Wachstumsboni
 
-In vanilla Minecraft, players build vast monoculture fields (hundreds of identical Wheat blocks) because there is no biological penalty for doing so. **Agrarian Reform** introduces **Polyculture Biodiversity**, rewarding diverse crop planting layouts with faster growth rates.
+In Vanilla-Minecraft bauen Spieler riesige Monokulturen aus Weizen an. **Agrarian Reform** belohnt durch **Mischkultur-Biodiversität** abwechslungsreiche Felder mit schnellerem Wachstum.
 
 ---
 
@@ -9,8 +9,8 @@ In vanilla Minecraft, players build vast monoculture fields (hundreds of identic
 | Parameter | Value |
 | :--- | :--- |
 | **Feature Class** | `net.instantgratification.agrarianreform.util.GrowthHelper` |
-| **Growth Speed Boost**| $+0.10$ (+10% base probability bonus) |
-| **Detection Method** | 4-cardinal direction neighbor check (North, South, East, West) |
+| **Wachstumsbonus** | $+0.10$ (+10% Bonus auf Basis-Wahrscheinlichkeit) |
+| **Erkennungsmethode** | Prüfung der 4 Haupt-Himmelsrichtungen (Nord, Süd, Ost, West) |
 | **Target Tag** | `minecraft:crops` |
 | **GameRule Toggle** | `agrarian_reform:growth_biodiversity_bonus` (Default: `true`) |
 
@@ -26,13 +26,13 @@ In vanilla Minecraft, players build vast monoculture fields (hundreds of identic
                           [ Beetroot ]
 ```
 
-If **at least one cardinal neighbor** contains a crop block belonging to a **different crop species** (e.g. Wheat adjacent to Carrots or Potatoes), the crop's base growth speed float $S$ is increased by **+0.10**:
+Grenzt **mindestens ein Nachbarblock** an eine **andere Nutzpflanzenart** (z. B. Weizen neben Karotten), erhöht sich die Basiswachstumsrate $S$ um **+0.10**:
 
 $$S_{\text{effective}} = S_{\text{vanilla}} + 0.10$$
 
-### Ideal Polyculture Farm Layouts
-* **Alternating Strips**: Planting alternating rows (Row 1: Wheat, Row 2: Carrot, Row 3: Potato) ensures **100% of crops** receive the +10% biodiversity bonus.
-* **Checkerboard Patchwork**: Interspersing crops in a 2x2 grid maximizes visual variety while securing maximum growth probability.
+### Ideale Mischkultur-Feldlayouts
+* **Streifenanbau**: Abwechselnde Reihen (Reihe 1: Weizen, Reihe 2: Karotte, Reihe 3: Kartoffel) stellen sicher, dass **100% aller Pflanzen** den +10%-Bonus erhalten.
+* **Schachbrettmuster**: Eine 2x2-Anordnung kombiniert schöne Optik mit maximalem Wachstumsertrag.
 
 ---
 

@@ -1,6 +1,6 @@
 # 🦴 Universelles Knochenmehl
 
-**Universal Bone Meal** expands Bone Meal functionality across all plant types, allowing players to fertilize non-natively bonemealable plants.
+**Universelles Knochenmehl** erweitert die Düngung auf alle Pflanzenarten, sodass auch bisher inkompatible Pflanzen gedüngt werden können.
 
 ---
 
@@ -9,19 +9,19 @@
 | Property | Value |
 | :--- | :--- |
 | **Handler Class** | `net.instantgratification.agrarianreform.AgrarianReformFabric` |
-| **Trigger Item** | Bone Meal (`minecraft:bone_meal`) |
-| **Target Plants** | Sugar Cane, Cactus, Nether Wart, Vines, Lily Pads, Cactus, Small Flowers |
+| **Auslöser-Gegenstand**| Knochenmehl (`minecraft:bone_meal`) |
+| **Zielpflanzen** | Zuckerrohr, Kakteen, Netherwarzen, Ranken, Seerosenblätter, kleine Blumen |
 | **GameRule Toggle** | `agrarian_reform:universal_bonemeal` (Default: `true`) |
 
 ---
 
 ## 🌿 Erweiterte Pflanzendüngung
 
-In vanilla Minecraft, bone meal cannot be used on plants like Sugar Cane, Cacti, or Nether Wart. **Agrarian Reform** lifts these restrictions:
+In Vanilla-Minecraft wirkt Knochenmehl nicht auf Zuckerrohr, Kakteen oder Netherwarzen. **Agrarian Reform** hebt dies auf:
 
-* **Sugar Cane & Cactus**: Using bone meal on a sugar cane or cactus block advances its age property by **+1 to +3 stages**, accelerating stalk growth up to the 3-block height limit.
-* **Nether Wart**: Bone meal applied to nether crops advances its growth age stage towards maturity (Age 3).
-* **Vines & Small Plants**: Bone meal forces downward growth or multiplication of foliage.
+* **Zuckerrohr & Kakteen**: Knochenmehl treibt das Alter um **+1 bis +3 Stufen** voran und beschleunigt das Wachstum bis zur Maximalhöhe von 3 Blöcken.
+* **Netherwarze**: Bringt Netherwarzen schrittweise zur Vollreife (Stufe 3).
+* **Ranken & Kleinpflanzen**: Zwingt Ranken zur Abwärtsausbreitung oder Vermehrung.
 
 ---
 

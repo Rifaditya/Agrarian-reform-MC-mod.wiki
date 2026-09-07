@@ -1,6 +1,6 @@
 # ⚡ Motor de desempenho e controle de filas
 
-**Agrarian Reform** is engineered for high-performance servers, handling massive agricultural mega-farms without inducing lag spikes, watchdog timeouts, or tick drops.
+O **Agrarian Reform** foi desenvolvido para servidores de alto desempenho, suportando mega-fazendas agrícolas sem congelamentos ou quedas de TPS.
 
 ---
 
@@ -11,9 +11,9 @@
 | **Global Throttling Budget** | `CROPS_PER_TICK = 5` |
 | **Queue Implementation** | `java.util.concurrent.ConcurrentLinkedQueue` |
 | **Sub-Chunk Palette Filter** | `hasOnlyAir()` & `maybeHas(AgrarianCropRules::isCropBlock)` |
-| **Hydration Search** | Concentric Chebyshev shells ($r=1 \to \text{maxRange}$, fast-fail at nearest water) |
-| **Footwear Optimization** | Bare-foot fast-fail ($0.0001\mu\text{s}$ before enchantment query) |
-| **Diagnostics Logging** | Static SLF4J loggers gated behind transient `agrarian_reform:debug_mode` GameRule |
+| **Busca de Água** | Anéis concêntricos de Chebyshev ($r=1 \to \text{maxRange}$, saída rápida em água próxima) |
+| **Otimização de Calçados** | Descarte rápido para pés descalços ($0.0001\mu\text{s}$, sem iterar NBT de encantamentos) |
+| **Logs de Diagnóstico** | Loggers estáticos SLF4J controlados pela regra temporária `agrarian_reform:debug_mode` |
 
 ---
 
@@ -40,29 +40,29 @@
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### Why 5 Crops Per Tick?
-If a player unloads a farm containing 10,000 crops for 24 hours, applying 10,000 instant block updates in a single tick would trigger a severe server freeze (1000+ ms tick latency).
+### Por que 5 plantações por tick?
+Se um jogador descarregar uma fazenda com 10.000 plantações por 24 horas, atualizar todos os 10.000 blocos em um único tick causaria um travamento severo do servidor com mais de 1000 ms de latência.
 
-By distributing updates at a lock-free **5 crops per tick**:
-* The server maintains a rock-solid **20 TPS** during chunk loading.
-* The 10,000 crops update smoothly across 2,000 ticks (~100 seconds) in the background without affecting gameplay or causing network lag spikes.
+Distribuindo as atualizações a **5 plantações por tick** sem bloqueios:
+* O servidor mantém **20 TPS** constantes durante o carregamento de chunks.
+* As 10.000 plantações atualizam suavemente ao longo de 2.000 ticks (~100 segundos) em segundo plano sem travamentos.
 
 ---
 
 ## 🏎️ Principais otimizações algorítmicas
 
-1. **Sub-Chunk Palette Gating**: Instead of scanning $98,304$ block coordinates per chunk, `CropScanner` queries sub-chunk palettes directly. If a 4,096-block sub-chunk contains no agricultural blocks, the entire section is skipped in $0.0001\mu\text{s}$.
-2. **Concentric Chebyshev Hydration Sweeps**: Farmland hydration evaluates outward square shells ($r = 1 \to \text{maxRange}$). Since most farmland has water immediately adjacent ($r=1$), the check fast-fails immediately on the first shell instead of evaluating all $17 \times 17$ positions.
-3. **Bare-Foot Trample Fast-Fail**: When an entity steps on farmland, `GrowthHelper.hasSoftStep()` first verifies if the feet equipment slot is empty. If empty, expensive NBT enchantment iterations are completely bypassed.
-4. **Max-Age Early-Break**: During high-multiplier growth loops, ticks immediately break the moment a crop reaches maximum age, eliminating wasted block state mutations.
+1. **Filtro de Paleta de Sub-Chunks**: Em vez de verificar $98.304$ blocos por chunk, o `CropScanner` lê as paletas das seções de $16 \times 16 \times 16$. Se não houver plantações, a seção inteira é ignorada em $0.0001\mu\text{s}$.
+2. **Anéis Concêntricos de Chebyshev**: A busca por água ocorre de dentro para fora ($r = 1 \to \text{maxRange}$). Como a maioria das plantações possui água vizinha ($r=1$), a verificação termina no primeiro anel.
+3. **Descarte Rápido Descalço**: Ao pisar na terra arada, o `hasSoftStep()` verifica primeiro se o calçado está vazio. Se estiver, as consultas a NBT de encantamentos são puladas.
+4. **Parada Precoce na Maturidade Máxima**: Em loops acelerados, o processo para imediatamente quando a planta atinge a idade máxima, economizando mutações de bloco.
 
 ---
 
 ## 💾 Garantias de zero escrituras em disco
 
-1. **Read-Only Chunk Surface Sweeps**: Initial chunk load scans are 100% read-only and never call `LevelChunk.setBlockState()`, keeping the chunk's internal `unsaved` flag as `false`.
-2. **Selective Block Mutation**: In `ContinuumManager.processCropUpdate`, `level.setBlock()` is **only** executed when the calculated stage advancement $\Delta \text{age} > 0$.
-3. **Vanilla Fast-Fail Save Protection**: Because untouched chunks remain `unsaved == false`, Minecraft's internal `ChunkMap.save()` fast-fails and skips NBT serialization, zlib compression, and `.mca` sector writes completely ($0\text{ Disk I/O}$).
+1. **Varreduras de Chunks Somente Leitura**: O escaneamento inicial não altera blocos, mantendo o indicador `unsaved` como `false`.
+2. **Mutação Seletiva de Blocos**: No `ContinuumManager.processCropUpdate`, o `level.setBlock()` **só** é chamado quando há avanço real de estágio $\Delta \text{age} > 0$.
+3. **Proteção Contra Escrita em Disco**: Como os chunks permanecem `unsaved == false`, o salvamento vanilla ignora a serialização NBT e gravação em disco ($0\text{ I/O de disco}$).
 
 ---
 

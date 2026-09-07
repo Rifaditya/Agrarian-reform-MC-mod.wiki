@@ -1,6 +1,6 @@
 # 👟 Устойчивость почвы и защита от вытаптывания
 
-In vanilla Minecraft, farmland is as fragile as glass—a single light hop or sprint across crops turns tilled soil into coarse dirt and destroys the crop. **Agrarian Reform** implements **Soil Resilience**, treating farmland as a nurtured resource with realistic trample physics, bare-foot fast-fails, and selective player/pet entity gating.
+В ванильном Minecraft пашня хрупка как стекло: малейший прыжок или бег превращает её в землю и губит урожай. **Agrarian Reform** вводит **упругость почвы**, учитывая физику, быструю проверку обуви и защиту для питомцев.
 
 ---
 
@@ -11,10 +11,10 @@ In vanilla Minecraft, farmland is as fragile as glass—a single light hop or sp
 | **Mixin Handler** | `net.instantgratification.agrarianreform.mixin.FarmlandBlockMixin` |
 | **Logic Helper** | `net.instantgratification.agrarianreform.util.GrowthHelper` |
 | **Soft Step Tags** | `#agrarian_reform:soft_step_boots`, `#c:boots/soft`, `minecraft:leather_boots` |
-| **Soft Step Enchants**| Feather Falling (`minecraft:feather_falling`) on feet slot |
+| **Чары лёгкости** | Невесомость (`minecraft:feather_falling`) на обуви |
 | **Fall Distance Limit**| $\le 0.6\text{ meters}$ |
-| **Entity Gating Rule**| `agrarian_reform:trample_immunity_players_only` (Default: `false`) |
-| **Total Immunity Rule**| `agrarian_reform:total_trample_immunity` (Default: `false`) |
+| **Фильтр сущностей** | `agrarian_reform:trample_immunity_players_only` (По умолчанию: `false`) |
+| **Полный иммунитет** | `agrarian_reform:total_trample_immunity` (По умолчанию: `false`) |
 
 ---
 
@@ -46,28 +46,28 @@ In vanilla Minecraft, farmland is as fragile as glass—a single light hop or sp
                                                                              Dirt!    Trample
 ```
 
-### 1. Protective Footwear & Enchantments
-* **Leather Boots & Tagged Boots**: Wearing leather boots or any boots tagged in `#agrarian_reform:soft_step_boots` or `#c:boots/soft` grants total trample immunity during walking, sprinting, and low-altitude jumping.
-* **Feather Falling**: Having any level of Feather Falling enchantment on footwear prevents farmland destruction during ordinary movement.
-* **Bare-Foot Fast-Fail**: If an entity has an empty feet slot (`getItemBySlot(EquipmentSlot.FEET).isEmpty()`), expensive enchantment iteration is bypassed immediately in $0.0001\mu\text{s}$.
+### 1. Защитная обувь и чары
+* **Кожаные ботинки**: Ношение кожаных ботинок или обуви с тегами `#agrarian_reform:soft_step_boots` и `#c:boots/soft` дает полную защиту от вытаптывания при беге и прыжках.
+* **Невесомость**: Чары Невесомости любого уровня полностью предотвращают разрушение пашни при обычном перемещении.
+* **Быстрая проверка босых ног**: Если обувь отсутствует, проверка чар NBT мгновенно пропускается за $0.0001\mu\text{s}$.
 
-### 2. Velocity & Impact Distance
-Normal walking or running across farmland will **never** damage soil. However, dropping from a height greater than **0.6 meters** without Soft Step gear will trigger farmland trampling, preserving physical consequences for careless leaps.
+### 2. Скорость и высота падения
+Обычный шаг или бег **никогда** не повреждает пашню. Однако падение с высоты более **0.6 метра** без мягкой обуви вытаптывает землю.
 
-### 3. Player & Tamed Pet Entity Gating
-When `agrarian_reform:trample_immunity_players_only` is activated alongside `total_trample_immunity`:
-* **Players and Tamed Pets** (`TamableAnimal.isTame()` like wolves and cats) are granted 100% trample immunity.
-* **Hostile & Wild Mobs** (Zombies, Skeletons, Villagers, Wild Animals, Ravagers) still trample and destroy crops upon falling, preserving tactical farm defense mechanics.
+### 3. Фильтрация сущностей: игроки и питомцы
+Когда `agrarian_reform:trample_immunity_players_only` включено вместе с `total_trample_immunity`:
+* **Игроки и прирученные животные** (собаки, кошки) получают 100% иммунитет к вытаптыванию.
+* **Враждебные и дикие мобы** (зомби, скелеты, жители, разорители) по-прежнему вытаптывают пашню при падении.
 
 ---
 
 ## ⚙️ Команды GameRule
 
 ```bash
-# Enable total trample immunity for all entities
+# Включить полный иммунитет к вытаптыванию для всех
 /gamerule agrarian_reform:total_trample_immunity true
 
-# Restrict trample immunity strictly to players and tamed pets
+# Ограничить иммунитет только игроками и питомцами
 /gamerule agrarian_reform:total_trample_immunity true
 /gamerule agrarian_reform:trample_immunity_players_only true
 ```

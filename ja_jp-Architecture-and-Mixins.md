@@ -1,6 +1,6 @@
 # 🏗️ アーキテクチャと Mixin 注入ターゲット一覧
 
-This document outlines package architecture, test suites, and provides an exhaustive breakdown of all Java Mixin injection targets in **Agrarian Reform**.
+本文書では、パッケージ構成、テストスイート、および **Agrarian Reform** の全 Java Mixin 注入先について解説します。
 
 ---
 
@@ -34,7 +34,7 @@ net.instantgratification.agrarianreform
 │   └── SoundHelper.java           # Audio debouncing & primitive Int2Long collections
 ```
 
-### Headless Test Architecture (`src/test/java`)
+### ヘッドレス自動テスト構成 (`src/test/java`)
 
 ```
 net.instantgratification.agrarianreform
@@ -48,22 +48,22 @@ net.instantgratification.agrarianreform
 
 ## 🎯 完全な Mixin 注入ターゲット対照表
 
-| Mixin Class | Target Minecraft Class | Annotation & Injection Point | Purpose |
+| Mixin クラス | 対象 Minecraft クラス | アノテーションと注入箇所 | 役割 |
 | :--- | :--- | :--- | :--- |
-| `FarmlandBlockMixin` | `net.minecraft.world.level.block.FarmlandBlock` | `@Inject(method = "fallOn", at = @At("HEAD"), cancellable = true)` | Intercepts trample with bare-foot fast-fail, Soft Step, and `trample_immunity_players_only` gating. |
-| `FarmlandBlockMixin` | `net.minecraft.world.level.block.FarmlandBlock` | `@Inject(method = "isNearWater", at = @At("HEAD"), cancellable = true)` | Replaces 4-block water check with expanding Concentric Chebyshev shells ($r=1 \to \text{maxRange}$, 3D $y \in [-1, 1]$) and pure water gating. |
-| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@ModifyReturnValue(method = "getGrowthSpeed", at = @At("RETURN"))` | Applies +10% polyculture biodiversity growth bonus for adjacent diverse crops. |
-| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)` | Pre-tick rain spurt acceleration (advances stage during rainfall). |
-| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@Inject(method = "randomTick", at = @At("RETURN"))` | Post-tick vitality Happy Villager green sparkles when stage changes. |
-| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@Inject(method = "entityInside", at = @At("HEAD"))` | Triggers crop rustle sound effect with debounced entity cooldowns. |
-| `BlockStateBaseMixin`| `net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase` | `@Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)` | Intercepts plant random ticks to scale speed per-crop and breaks early upon reaching max age. |
-| `BlockColorsMixin` | `net.minecraft.client.color.block.BlockColors` | `@Inject(method = "createDefault", at = @At("RETURN"))` | Registers morning moisture soil tinting (ticks 23000 to 2000). |
+| `FarmlandBlockMixin` | `net.minecraft.world.level.block.FarmlandBlock` | `@Inject(method = "fallOn", at = @At("HEAD"), cancellable = true)` | 踏み荒らしを検知し、素足スキップ、軽歩判定、およびプレイヤー限定免疫を制御。 |
+| `FarmlandBlockMixin` | `net.minecraft.world.level.block.FarmlandBlock` | `@Inject(method = "isNearWater", at = @At("HEAD"), cancellable = true)` | 4ブロックの水源判定を同心チェビシェフリング ($r=1 \to \text{maxRange}$) と純水源判定に置換。 |
+| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@ModifyReturnValue(method = "getGrowthSpeed", at = @At("RETURN"))` | 異なる種類の作物が隣接している場合に +10% の混作生物多様性ボーナスを適用。 |
+| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)` | 降雨時に作物の成長を加速させる事前判定。 |
+| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@Inject(method = "randomTick", at = @At("RETURN"))` | 成長段階が進行した際に緑色の祝福パーティクルを発生。 |
+| `CropBlockMixin` | `net.minecraft.world.level.block.CropBlock` | `@Inject(method = "entityInside", at = @At("HEAD"))` | 作物の擦れ音をクールダウン制御を伴って再生。 |
+| `BlockStateBaseMixin`| `net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase` | `@Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)` | ランダム刻をフックして成長速度を調整し、最大段階達成時は早期終了。 |
+| `BlockColorsMixin` | `net.minecraft.client.color.block.BlockColors` | `@Inject(method = "createDefault", at = @At("RETURN"))` | 朝の土壌湿り気カラーを登録（ティック 23000 〜 2000）。 |
 
 ---
 
 ## 💾 ワールド永続化ストレージとチャンク NBT の分離
 
-Agrarian Reform strictly decouples its persistent timestamp data from individual chunk files:
+Agrarian Reform はタイムスタンプデータを個別のチャンクファイルから完全に分離して保持します：
 
 ```
 ┌─────────────────────────────────────────────────────────────┐

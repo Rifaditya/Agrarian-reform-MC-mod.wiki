@@ -1,6 +1,6 @@
 # 🌿 Registri Tanaman & Tanaman Universal
 
-**Agrarian Reform** features a zero-configuration **Universal Crop Auto-Population Engine** (`AgrarianCropRules.java`) powered by an $O(1)$ fast-fail identity cache. Any vanilla or third-party modded crop is automatically discovered, registered for offline Continuum simulation, and granted dedicated GameRule multiplier tuning without requiring manual datapack configuration.
+**Agrarian Reform** menghadirkan **mesin penemuan tanaman universal** (`AgrarianCropRules.java`) dengan cache $O(1)$. Seluruh tanaman vanilla maupun mod otomatis terdeteksi, didukung dalam pertumbuhan offline, dan diberikan GameRule tersendiri.
 
 ---
 
@@ -30,15 +30,15 @@
 
 ## 📊 Indeks Tanaman yang Didukung & Tahapan Pertumbuhan
 
-| Category | Java Class Target / Tag | Vanilla Examples | Average Ticks / Stage | Continuum Catch-up | Universal Bone Meal |
+| Kategori | Target Class Java / Tag | Contoh Vanilla | Rata-rata Tick / Tahap | Pertumbuhan Offline | Tepung Tulang |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Standard Crops** | `CropBlock`, `#c:crops` | Wheat, Carrots, Potatoes, Beetroots | $\sim 6,241\text{ ticks}$ | ✅ Yes (Throttled Queue) | Vanilla Native |
-| **Tall Stalks** | `SugarCaneBlock`, `CactusBlock` | Sugar Cane, Cactus | $1,365\text{ ticks}$ | ✅ Yes (Height capped 3) | ✅ Extended Support |
-| **Nether Flora** | `NetherWartBlock` | Nether Wart | $13,650\text{ ticks}$ | ✅ Yes (Stage 0 $\to$ 3) | ✅ Extended Support |
-| **Stem & Pod Crops**| `CocoaBlock`, `SweetBerryBushBlock`| Cocoa Beans, Sweet Berries | $6,825\text{ ticks}$ | ✅ Yes (Stage 0 $\to$ 2/3) | ✅ Extended Support |
-| **Vines & Foliage** | `VineBlock` | Vines | Variable | ✅ Yes (Downward spread) | ✅ Extended Support |
-| **Trees & Saplings**| `SaplingBlock` | Oak, Spruce, Birch, Cherry Saplings | $95,550\text{ ticks}$ | ✅ Yes (Tree advance) | Vanilla Native |
-| **Modded Agriculture**| Any `#c:crops` or `AgeBlock` | Farmer's Delight, Mystical Agriculture | Configurable | ✅ Yes (Scaled delta) | Dynamic / Extended |
+| **Tanaman Standar** | `CropBlock`, `#c:crops` | Gandum, Wortel, Kentang, Bit Merah | $\sim 6,241\text{ tick}$ | ✅ Ya (Antrean Bertahap) | Standar Vanilla |
+| **Batang Tinggi** | `SugarCaneBlock`, `CactusBlock` | Tebu, Kaktus | $1,365\text{ tick}$ | ✅ Ya (Tinggi Maks 3) | ✅ Dukungan Ekstra |
+| **Flora Nether** | `NetherWartBlock` | Nether Wart | $13,650\text{ tick}$ | ✅ Ya (Tahap 0 $\to$ 3) | ✅ Dukungan Ekstra |
+| **Polong & Buah** | `CocoaBlock`, `SweetBerryBushBlock` | Biji Kakao, Buah Beri | $6,825\text{ tick}$ | ✅ Ya (Tahap 0 $\to$ 2/3) | ✅ Dukungan Ekstra |
+| **Sulur Tanaman** | `VineBlock` | Sulur | Fleksibel | ✅ Ya (Tumbuh ke Bawah) | ✅ Dukungan Ekstra |
+| **Pohon & Bibit** | `SaplingBlock` | Bibit Ek, Spruce, Birch, Ceri | $95,550\text{ tick}$ | ✅ Ya (Menjadi Pohon) | Standar Vanilla |
+| **Tanaman Mod** | Semua `#c:crops` atau `AgeBlock` | Farmer's Delight, Mystical Agriculture | Dapat Diatur | ✅ Ya (Delta Seimbang) | Dinamis / Ekstra |
 
 ---
 
@@ -62,10 +62,10 @@ public static int getEffectiveGrowthMultiplier(Level level, Block block) {
 }
 ```
 
-### 🔄 Runtime Discovery & Mod Removal Resilience
+### 🔄 Deteksi Saat Bermain & Ketahanan Hapus Mod
 
-1. **Mid-Game Dynamic Discovery**: `AgrarianCropRules` hooks into random ticks, Continuum chunk loading sweeps, and block interaction events. When a previously unregistered modded crop is loaded or interacted with mid-session, it is discovered on-the-fly, registered into the $O(1)$ block cache, and given a dynamic GameRule with zero reload latency.
-2. **Mod Removal & Zero-Crash Safety**: Dynamic crop rules and caches rely strictly on standard Minecraft `Identifier` strings (`namespace:path`) rather than direct compiled class types. When a crop mod is uninstalled, `AgrarianCropRules.isCropBlock` safely ignores missing blocks, producing **0 `ClassNotFoundException` or `NoClassDefFoundError` crashes**.
+1. **Deteksi Dinamis**: `AgrarianCropRules` mencegat random tick dan pemuatan chunk. Tanaman mod baru langsung dikenali seketika, disimpan di cache $O(1)$, dan langsung memiliki GameRule tanpa perlu restart.
+2. **Keamanan Saat Mod Dihapus**: Aturan dinamis hanya menyimpan teks `Identifier` (`namespace:path`). Saat mod dicopot, blok yang hilang diabaikan dengan aman **tanpa menyebabkan crash atau `ClassNotFoundException`**.
 
 ---
 

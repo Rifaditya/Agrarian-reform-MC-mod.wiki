@@ -1,6 +1,6 @@
 # ⚡ 全局生长倍率与独立作物调谐
 
-The **Growth Multiplier Engine** allows server administrators and players to fine-tune the growth speed of agriculture worldwide or tailor specific growth curves per plant species.
+**生长倍率引擎**允许服务器管理员与玩家对全球作物的生长速度进行微调，或为特定作物定制专属生长曲线。
 
 ---
 
@@ -10,46 +10,46 @@ The **Growth Multiplier Engine** allows server administrators and players to fin
 | :--- | :--- |
 | **Global GameRule** | `agrarian_reform:global_growth_multiplier` |
 | **Dynamic Crop Rule** | `agrarian_reform:crop_growth_multiplier_<crop_id>` |
-| **Default Global** | `100` (100% Vanilla Baseline) |
-| **Valid Values** | `-1` (Frozen), `0` (Inherit Global / Off), `1` to `2147483647` |
-| **Optimization** | Max-Age Early-Break (aborts extra tick loop upon maturity) |
+| **默认全局值** | `100`（100% 原版基准速度） |
+| **有效取值范围** | `-1`（冻结），`0`（继承全局/关闭），`1` 至 `2147483647` |
+| **性能优化** | 最大阶段提前退出（成熟后立即中止额外刻循环） |
 
 ---
 
 ## 📐 倍率计算数学模型与解析
 
-The random tick loop intercepts plant growth via `BlockStateBaseMixin` and `GrowthHelper.handleRandomTick`:
+随机刻循环通过 `BlockStateBaseMixin` 与 `GrowthHelper.handleRandomTick` 拦截植物生长判定：
 
 ### 1. Hierarchy Resolution
-1. **Dynamic Specific Override ($> 0$)**: If a specific crop rule is set, it overrides the global multiplier.
-2. **Frozen / Disabled ($-1$ or Global $0$)**: Cancels random ticks and offline Continuum deltas completely ($0\%$ growth).
-3. **Inherit Global ($0$)**: Falls back to the global multiplier $M$.
+1. **动态特定覆盖 ($> 0$)**：若设置了特定作物规则，则优先覆盖全局倍率。
+2. **冻结/禁用 ($-1$ 或全局 $0$)**：彻底取消随机刻与时空连续体离线增量 ($0\%$ 生长)。
+3. **继承全局 ($0$)**：回退至全局倍率 $M$。
 
-### 2. Slowed Growth ($0 < M < 100$)
-When $M < 100$, random ticks execute with a probability of $\frac{M}{100}$. For example, at $M = 50$, random growth ticks occur at **50% of vanilla speed**.
+### 2. 减速生长 ($0 < M < 100$)
+当 $M < 100$ 时，随机刻按 $\frac{M}{100}$ 的概率执行。例如在 $M = 50$ 时，作物随机生长刻以**原版速度的 50%** 发生。
 
 ### 3. Accelerated Growth ($M > 100$)
-When $M > 100$, the engine calculates guaranteed extra random tick runs $E$:
+当 $M > 100$ 时，引擎会计算保底的额外随机刻运行次数 $E$：
 
 $$E = \left\lfloor \frac{M}{100} \right\rfloor - 1$$
 
-A fractional remainder check with probability $\text{rem} = M \pmod{100}$ awards an additional tick run.
+以 $\text{rem} = M \pmod{100}$ 的概率进行余数检查，成功时再奖励 1 次额外刻运行。
 
 ### 4. Max-Age Early-Break Optimization
-During accelerated loops (e.g. $M = 500$, executing 5 runs), `handleRandomTick` queries `AgrarianCropRules.isMaxAge(currentState)` after each run. The moment the crop reaches maximum maturity (e.g. Wheat Age 7), the loop terminates immediately, saving unnecessary block evaluations.
+在加速循环中（如 $M = 500$ 执行 5 次运行），`handleRandomTick` 在每次运行后都会查询 `AgrarianCropRules.isMaxAge(currentState)`。一旦作物达到完全成熟（例如小麦达到 7 阶段），循环立即终止，避免多余的方块计算开销。
 
 ---
 
 ## ⚠️ 配置与指令示例
 
 ```bash
-# Set global growth speed to 200% (Double speed)
+# 设置全局生长速度为 200%（双倍速度）
 /gamerule agrarian_reform:global_growth_multiplier 200
 
-# Override Wheat specifically to grow at 400%
+# 单独覆盖小麦以 400% 速度生长
 /gamerule agrarian_reform:crop_growth_multiplier_wheat 400
 
-# Freeze Sugar Cane completely
+# 完全冻结甘蔗的生长
 /gamerule agrarian_reform:crop_growth_multiplier_sugar_cane -1
 ```
 

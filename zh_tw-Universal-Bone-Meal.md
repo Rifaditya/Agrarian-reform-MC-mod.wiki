@@ -1,6 +1,6 @@
 # 🦴 通用骨粉催熟機制
 
-**Universal Bone Meal** expands Bone Meal functionality across all plant types, allowing players to fertilize non-natively bonemealable plants.
+**全能骨粉（Universal Bone Meal）** 拓展了骨粉在各類植物上的催熟能力，允許玩家施肥原本不支援骨粉的植物。
 
 ---
 
@@ -9,19 +9,19 @@
 | Property | Value |
 | :--- | :--- |
 | **Handler Class** | `net.instantgratification.agrarianreform.AgrarianReformFabric` |
-| **Trigger Item** | Bone Meal (`minecraft:bone_meal`) |
-| **Target Plants** | Sugar Cane, Cactus, Nether Wart, Vines, Lily Pads, Cactus, Small Flowers |
+| **觸發物品** | 骨粉 (`minecraft:bone_meal`) |
+| **目標植物** | 甘蔗、仙人掌、地獄疣、蔓藤、睡蓮、小型花卉等 |
 | **GameRule Toggle** | `agrarian_reform:universal_bonemeal` (Default: `true`) |
 
 ---
 
 ## 🌿 擴展植物受肥範圍
 
-In vanilla Minecraft, bone meal cannot be used on plants like Sugar Cane, Cacti, or Nether Wart. **Agrarian Reform** lifts these restrictions:
+在原版 Minecraft 中，骨粉無法用於甘蔗、仙人掌或地獄疣。**Agrarian Reform** 解除了這些限制：
 
-* **Sugar Cane & Cactus**: Using bone meal on a sugar cane or cactus block advances its age property by **+1 to +3 stages**, accelerating stalk growth up to the 3-block height limit.
-* **Nether Wart**: Bone meal applied to nether crops advances its growth age stage towards maturity (Age 3).
-* **Vines & Small Plants**: Bone meal forces downward growth or multiplication of foliage.
+* **甘蔗與仙人掌**：在甘蔗或仙人掌上使用骨粉，使其成長進度直接推進 **+1 至 +3 階段**，加速生長至 3 格高度上限。
+* **地獄疣**：對地獄疣施加骨粉可推進其成長階段直至完全成熟（階段 3）。
+* **蔓藤與小型植物**：對蔓藤施加骨粉促使其向下延伸擴展或繁衍。
 
 ---
 

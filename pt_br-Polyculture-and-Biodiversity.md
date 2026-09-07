@@ -1,6 +1,6 @@
 # 🌽 Policultivo e bônus de biodiversidade
 
-In vanilla Minecraft, players build vast monoculture fields (hundreds of identical Wheat blocks) because there is no biological penalty for doing so. **Agrarian Reform** introduces **Polyculture Biodiversity**, rewarding diverse crop planting layouts with faster growth rates.
+No Minecraft vanilla, jogadores criam grandes monoculturas de trigo sem qualquer penalidade. O **Agrarian Reform** introduz a **biodiversidade por policultura**, recompensando a variedade com crescimento mais rápido.
 
 ---
 
@@ -9,8 +9,8 @@ In vanilla Minecraft, players build vast monoculture fields (hundreds of identic
 | Parameter | Value |
 | :--- | :--- |
 | **Feature Class** | `net.instantgratification.agrarianreform.util.GrowthHelper` |
-| **Growth Speed Boost**| $+0.10$ (+10% base probability bonus) |
-| **Detection Method** | 4-cardinal direction neighbor check (North, South, East, West) |
+| **Aumento de Velocidade** | $+0.10$ (+10% de probabilidade base extra) |
+| **Método de Checagem** | Verificação nas 4 direções cardeais (Norte, Sul, Leste, Oeste) |
 | **Target Tag** | `minecraft:crops` |
 | **GameRule Toggle** | `agrarian_reform:growth_biodiversity_bonus` (Default: `true`) |
 
@@ -26,13 +26,13 @@ In vanilla Minecraft, players build vast monoculture fields (hundreds of identic
                           [ Beetroot ]
 ```
 
-If **at least one cardinal neighbor** contains a crop block belonging to a **different crop species** (e.g. Wheat adjacent to Carrots or Potatoes), the crop's base growth speed float $S$ is increased by **+0.10**:
+Se **pelo menos um vizinho cardeal** tiver uma **espécie de cultivo diferente** (ex: trigo ao lado de cenoura ou batata), a velocidade básica $S$ aumenta em **+0.10**:
 
 $$S_{\text{effective}} = S_{\text{vanilla}} + 0.10$$
 
-### Ideal Polyculture Farm Layouts
-* **Alternating Strips**: Planting alternating rows (Row 1: Wheat, Row 2: Carrot, Row 3: Potato) ensures **100% of crops** receive the +10% biodiversity bonus.
-* **Checkerboard Patchwork**: Interspersing crops in a 2x2 grid maximizes visual variety while securing maximum growth probability.
+### Padrões Ideais de Plantio em Policultura
+* **Linhas Alternadas**: Plantar em fileiras alternadas (Linha 1: Trigo, Linha 2: Cenoura, Linha 3: Batata) garante que **100% das plantações** recebam o bônus de +10%.
+* **Padrão Xadrez**: Organizar em grade 2x2 une beleza visual a máxima velocidade de crescimento.
 
 ---
 

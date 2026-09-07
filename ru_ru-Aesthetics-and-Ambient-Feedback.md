@@ -1,12 +1,12 @@
 # 🎨 Эстетика и звуковое окружение
 
-**Agrarian Reform** enriches the visual and auditory feedback of farming to make fields feel dynamic, responsive, and alive.
+**Agrarian Reform** обогащает визуальный и звуковой отклик, делая фермерские поля живыми и динамичными.
 
 ---
 
 ## 🌾 Шелест растений при движении
 
-When players or entities walk through fully matured crops, the engine triggers physical crop rustle sound effects (`SoundEvents.GRASS_HIT`):
+Когда игроки или существа проходят сквозь созревшие культуры, воспроизводится шелест растений (`SoundEvents.GRASS_HIT`):
 
 ```java
 if (isMaxAge && DynamicGameRuleManager.getBoolean(serverLevel, AgrarianGameRules.AMBIENT_CROP_RUSTLE)) {
@@ -20,24 +20,24 @@ if (isMaxAge && DynamicGameRuleManager.getBoolean(serverLevel, AgrarianGameRules
 }
 ```
 
-* **Pitch Variation**: Pitch varies dynamically between $0.8$ and $1.2$ to avoid auditory repetition.
-* **Debounce Throttle**: `SoundHelper` throttles sound triggers per entity ID to prevent audio clutter when running through dense fields.
+* **Вариация высоты звука**: Высота тона динамически меняется от $0.8$ до $1.2$ во избежание монотонности.
+* **Ограничение частоты**: `SoundHelper` ограничивает срабатывание звука на сущность, устраняя звуковой шум при беге.
 
 ---
 
 ## ✨ Искры жизненной силы
 
-When a crop advances a growth stage (either natively, via rain growth acceleration, or via bone meal), **Happy Villager** green sparkles (`ParticleTypes.HAPPY_VILLAGER`) burst from the crop:
+При переходе растения на новую стадию роста возникают зеленые искры радости жителя (`ParticleTypes.HAPPY_VILLAGER`):
 
-* **Particle Count**: 3 particles per growth event.
-* **Spread Area**: $0.25\text{m} \times 0.25\text{m} \times 0.25\text{m}$ around block center.
-* **GameRule Control**: Toggle via `/gamerule agrarian_reform:ambient_vitality_particles false`.
+* **Количество частиц**: 3 частицы на каждое событие роста.
+* **Зона распределения**: $0.25\text{м} \times 0.25\text{м} \times 0.25\text{м}$ от центра блока.
+* **Управление правилом**: Отключается через `/gamerule agrarian_reform:ambient_vitality_particles false`.
 
 ---
 
 ## 🌅 Утренняя влажность грядок
 
-Farmland rendering is updated subtly at sunrise to simulate morning dew across moist tilled soil, visually celebrating early morning harvests.
+На рассвете оттенок вспаханной земли слегка обновляется, имитируя утреннюю росу на влажной почве.
 
 ---
 

@@ -1,6 +1,6 @@
 # 🌱 Penaburan Benih & Penanaman Rumput
 
-**Seed Sowing & Grass Cultivation** provides a natural, pastoral method for restoring bare dirt into lush grass blocks using agricultural seeds.
+**Penebaran Benih & Penanaman Rumput** memberikan cara alami untuk mengembalikan tanah gundul menjadi blok rumput hijau subur menggunakan benih tanaman.
 
 ---
 
@@ -9,21 +9,21 @@
 | Property | Value |
 | :--- | :--- |
 | **Handler Class** | `net.instantgratification.agrarianreform.AgrarianReformFabric` |
-| **Trigger Item** | Any item matching `c:seeds` tag (Wheat Seeds, Melon Seeds, Pumpkin Seeds, Beetroot Seeds) |
+| **Item Pemicu** | Item apa pun dengan tag `c:seeds` (benih gandum, semangka, labu, bit merah) |
 | **Target Block** | Dirt (`minecraft:dirt`) |
-| **Result** | Consumes 1 seed, transforms dirt block into Grass Block (`minecraft:grass_block`) |
+| **Hasil yang Didapat** | Menghabiskan 1 benih dan mengubah blok tanah menjadi blok rumput (`minecraft:grass_block`) |
 | **GameRule Toggle** | `agrarian_reform:seeds_grow_grass` (Default: `true`) |
 
 ---
 
 ## 🌾 Alur Kerja & Mekanik Permainan
 
-In vanilla Minecraft, spreading grass blocks across bare dirt patches requires waiting for adjacent grass blocks to slowly spread or obtaining silk touch tools.
+Di Minecraft vanilla, menghijaukan tanah gundul butuh menunggu rumput sekitar menyebar lambat atau memakai alat Silk Touch.
 
 With **Agrarian Reform**:
-1. Hold any agricultural seed in your main hand or off-hand.
-2. Right-click on a standard **Dirt** block.
-3. The seed is consumed, and the block immediately converts to a **Grass Block** with subtle grass placement sounds and particle effects.
+1. Pegang benih tanaman di tangan utama atau tangan kedua.
+2. Klik kanan pada blok **tanah** biasa.
+3. Benih terpakai dan blok langsung berubah menjadi **blok rumput** disertai suara dan partikel hijau.
 
 ```
        [ Dirt Block ] + [ Wheat Seed ] ──(Right-Click)──> [ Grass Block ] (1 Seed Consumed)

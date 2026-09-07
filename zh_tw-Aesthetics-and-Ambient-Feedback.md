@@ -1,12 +1,12 @@
 # 🎨 美學表現與環境反饋
 
-**Agrarian Reform** enriches the visual and auditory feedback of farming to make fields feel dynamic, responsive, and alive.
+**Agrarian Reform** 豐富了農業生產的視覺與聽覺反饋，使田野更具生機、靈動且充滿沉浸感。
 
 ---
 
 ## 🌾 穿行作物自然沙沙音效
 
-When players or entities walk through fully matured crops, the engine triggers physical crop rustle sound effects (`SoundEvents.GRASS_HIT`):
+當玩家或實體穿過完全成熟的農作物時，引擎會觸發物理作物沙沙聲效 (`SoundEvents.GRASS_HIT`)：
 
 ```java
 if (isMaxAge && DynamicGameRuleManager.getBoolean(serverLevel, AgrarianGameRules.AMBIENT_CROP_RUSTLE)) {
@@ -20,24 +20,24 @@ if (isMaxAge && DynamicGameRuleManager.getBoolean(serverLevel, AgrarianGameRules
 }
 ```
 
-* **Pitch Variation**: Pitch varies dynamically between $0.8$ and $1.2$ to avoid auditory repetition.
-* **Debounce Throttle**: `SoundHelper` throttles sound triggers per entity ID to prevent audio clutter when running through dense fields.
+* **音調變化**：音調在 $0.8$ 到 $1.2$ 之間動態變化，避免機械單調的聽覺重複。
+* **防抖節流**：`SoundHelper` 按實體 ID 對音效觸發進行節流控制，防止在密集田間疾跑時造成音效轟鳴堆疊。
 
 ---
 
 ## ✨ 活力綠色粒子迸發
 
-When a crop advances a growth stage (either natively, via rain growth acceleration, or via bone meal), **Happy Villager** green sparkles (`ParticleTypes.HAPPY_VILLAGER`) burst from the crop:
+當作物生長階段提升時（無論是自然生長、降雨加速還是使用骨粉），作物方塊都會迸發出**喜悅村民**的綠色活力粒子 (`ParticleTypes.HAPPY_VILLAGER`)：
 
-* **Particle Count**: 3 particles per growth event.
-* **Spread Area**: $0.25\text{m} \times 0.25\text{m} \times 0.25\text{m}$ around block center.
-* **GameRule Control**: Toggle via `/gamerule agrarian_reform:ambient_vitality_particles false`.
+* **粒子數量**：每次生長事件產生 3 個粒子。
+* **擴散範圍**：方塊中心周圍 $0.25\text{m} \times 0.25\text{m} \times 0.25\text{m}$。
+* **遊戲規則控制**：可透過 `/gamerule agrarian_reform:ambient_vitality_particles false` 關閉。
 
 ---
 
 ## 🌅 清晨微露視覺渲染
 
-Farmland rendering is updated subtly at sunrise to simulate morning dew across moist tilled soil, visually celebrating early morning harvests.
+日出時耕地的渲染色調會發生微妙更新，模擬晨露浸潤濕潤耕地的景象，為清晨的農作收穫增添視覺儀式感。
 
 ---
 

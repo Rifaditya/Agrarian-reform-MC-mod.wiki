@@ -1,20 +1,20 @@
 # 📦 Minecraft 26.2 與 26.3 現代化指南
 
-The **Minecraft 26.2** and **Minecraft 26.3** releases are the primary target versions for **Agrarian Reform**. Built natively on **Java 25**, **Fabric Loader 0.16.9+**, and **Fabric API**, these builds provide full stability, universal modded crop auto-population, and zero legacy obfuscation mapping overhead.
+**Minecraft 26.2** 與 **Minecraft 26.3** 版本為 **Agrarian Reform** 的核心目標版本。基於 **Java 25**、**Fabric Loader 0.16.9+** 與 **Fabric API** 原生建置，具備高度穩定性、全模組作物自動辨識，且零舊版混淆負擔。
 
 ---
 
 ## 📋 版本元資料資訊框
 
-| Property | Minecraft 26.2 Build | Minecraft 26.3 Build |
+| 屬性項目 | Minecraft 26.2 建置 | Minecraft 26.3 建置 |
 | :--- | :--- | :--- |
-| **Minecraft Target** | `26.2` (Stable) | `26.3` (Snapshot 6+) |
+| **目標 Minecraft 版本** | `26.2` (穩定版) | `26.3` (快照 6+) |
 | **Mod Version** | `2.2.18+26.2` | `2.2.18+26.3` |
 | **JAR File** | `agrarian-reform-2.2.18+26.2.jar` | `agrarian-reform-2.2.18+26.3.jar` |
 | **Fabric Loader** | `>=0.16.9` | `>=0.16.9` |
 | **Fabric API** | `*` | `*` |
 | **DasikLibrary** | `>=1.8.3` | `>=1.8.3` |
-| **JDK Required** | Java 25 (`release = 25`) | Java 25 (`release = 25`) |
+| **所需 JDK 環境** | Java 25 (`release = 25`) | Java 25 (`release = 25`) |
 | **Dependency Constraint** | `"minecraft": ">=26.2-"` | `"minecraft": ">=26.3-"` |
 
 ---

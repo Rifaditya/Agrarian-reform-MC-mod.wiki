@@ -1,35 +1,35 @@
 # ⚙️ 雙層設定架構體系
 
-**Agrarian Reform** implements a **Two-Tier Configuration System** combining global JSON template storage with live in-game GameRules and automatic modded crop dirty-tracking persistence.
+**Agrarian Reform** 實現了**雙層配置體系**，将全局 JSON 模板存储、游戏內實時遊戲規則与模組作物的髒標記持久化完美結合。
 
 ---
 
 ## 🏗️ 架構設計概覽
 
 ```
-                      GLOBAL CONFIG TEMPLATE (Schema v2)
+                      全局配置模板 (模式 v2)
                          config/agrarian-reform.json
                                      │
-                                     ▼ (Server / Integrated World Startup)
-                         DYNAMIC GAMERULE MANAGER
-                   Registers default world GameRules & discovers crops
+                                     ▼ (伺服端 / 集成世界启动)
+                         动态遊戲規則管理器
+                   注册預設世界遊戲規則並自动探測农作物
                                      │
                                      ▼ (Runtime Administration)
-        MODMENU & YACL v3 3-TAB CLIENT GUI  <--->  IN-GAME /gamerule COMMANDS
+        MODMENU 与 YACL v3 三標籤客戶端 GUI  <--->  游戏內 /gamerule 命令
                                      │
-                                     ▼ (Auto-Save on Unload / Save Event)
+                                     ▼ (世界卸载 / 保存事件自动保存)
                        THREAD-SAFE DIRTY-TRACKING PERSISTENCE
 ```
 
-### 1. Global JSON Template (`config/agrarian-reform.json`)
-The global JSON file stores default values applied when **NEW** worlds are generated. Modifying `config/agrarian-reform.json` updates baseline settings for future worlds without altering existing world GameRule states.
+### 1. 全局 JSON 配置模板 (`config/agrarian-reform.json`)
+全局 JSON 檔案存储生成**新世界**時应用的預設基准值。修改 `config/agrarian-reform.json` 会更新未来世界的初始設定，而不会影响已有世界的規則状态。
 
-### 2. Live World GameRules (`agrarian_reform:*`)
-Active worlds manage runtime settings directly through native Minecraft GameRules. Changes made via the ModMenu GUI or `/gamerule` update the live world state instantly without requiring a server reboot.
+### 2. 實時世界遊戲規則 (`agrarian_reform:*`)
+活跃世界直接通過 Minecraft 原生遊戲規則管理運行時設定。通過 ModMenu 介面或 `/gamerule` 所做的更改会立即在当前世界生效，無需重啟服务器。
 
-### 3. Thread-Safe Dirty-Tracking Persistence & Mod Removal Resilience
-* **Asynchronous Save Throttling**: When modded crops are discovered during gameplay, `AgrarianConfig` automatically marks its memory state as `dirty = true` without performing immediate disk writes. The configuration is safely written to disk only during natural chunk save points (`ServerLifecycleEvents.BEFORE_SAVE`) and server shutdown (`ServerLifecycleEvents.SERVER_STOPPING`).
-* **Uninstalled Mod Safety**: Discovered crops are stored as raw String identifiers (`"farmersdelight:tomatoes"`) in `forcedCrops` and `forcedGrowthMultipliers`. If a mod is uninstalled, these entries remain harmlessly stored in the JSON config and `level.dat` without causing parsing crashes, and are seamlessly re-activated if the mod is re-installed in the future.
+### 3. 線程安全髒標記持久化与模組移除韧性
+* **异步保存節流**：在游戏過程中發現新的模組作物時，`AgrarianConfig` 会自动将內存標記為 `dirty = true`，而不会立即写入硬碟。僅在自然保存節點 (`BEFORE_SAVE`) 或服务器关闭 (`SERVER_STOPPING`) 時安全落盤。
+* **模組卸载安全性**：發現的作物以纯字符串键名（如 `"farmersdelight:tomatoes"`）保存在配置中。若模組被卸载，这些條目安全靜默存储，不会引發反序列化崩溃；日后重新安装模組時将自动恢復生效。
 
 ---
 
@@ -71,11 +71,11 @@ Active worlds manage runtime settings directly through native Minecraft GameRule
 
 ## 🖥️ 可選客戶端 GUI 整合 (ModMenu & YACL v3)
 
-When **ModMenu** and **YetAnotherConfigLib v3 (YACL)** are installed on the client, players can access an interactive 3-tab graphical configuration screen:
+当客戶端安装了 **ModMenu** 与 **YetAnotherConfigLib v3 (YACL)** 時，玩家可以打開交互式 3 標籤图形配置螢幕：
 
-1. **General Options Tab**: Hydration radii sliders ($0 \to 32$), pure water toggle, rain growth acceleration slider ($0 \to 10$), biodiversity toggle, grass sowing, right-click harvest, universal bone meal, and global growth multiplier.
-2. **Immersion & Aesthetics Tab**: Total trample immunity, player/tamed pet entity restriction toggle, always wet farmland, ambient crop rustling audio, and vitality particle sparkles.
-3. **Crop Multipliers Tab**: Dynamically generated list of all discovered and registered modded crops in alphabetical order with integer field controls ($-1 = \text{frozen}$, $0 = \text{inherit global}$, $\ge 100 = \text{custom speed}$).
+1. **常規选项分頁**：灌溉半径滑桿 ($0 \to 32$)、纯淨水切換開關、雨露生長加速滑桿 ($0 \to 10$)、生物多样性切換開關、播種育草、右键收獲、全能骨粉及全局生長倍率。
+2. **沉浸与美学分頁**：完全防踩踏保护、僅限玩家/驯服宠物切換開關、耕地永不乾涸、作物沙沙音效及绿色活力粒子星光。
+3. **作物倍率分頁**：动态生成所有已探測並注册的模組作物列表（按字母排序），提供整數输入框（$-1 = \text{凍結}$, $0 = \text{繼承全局}$, $\ge 100 = \text{自定义速度}$）。
 
 ```java
 public class ModMenuIntegration implements ModMenuApi {
@@ -89,7 +89,7 @@ public class ModMenuIntegration implements ModMenuApi {
 }
 ```
 
-> 🛡️ **Dedicated Server Crash Safety**: All YACL screen classes are strictly isolated inside `YaclScreenHelper` and instantiated conditionally, ensuring dedicated server builds never attempt to load client GUI bytecode!
+> 🛡️ **專用伺服端防崩溃保障**：所有 YACL 螢幕類嚴格隔離在 `YaclScreenHelper` 中並按條件實例化，确保專用伺服端運行期间绝不加载客戶端 GUI 字節码！
 
 ---
 

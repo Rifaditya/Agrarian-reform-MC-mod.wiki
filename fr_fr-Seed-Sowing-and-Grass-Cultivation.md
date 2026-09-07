@@ -1,6 +1,6 @@
 # 🌱 Semis de graines et culture d'herbe
 
-**Seed Sowing & Grass Cultivation** provides a natural, pastoral method for restoring bare dirt into lush grass blocks using agricultural seeds.
+**Semis de graines & culture d'herbe** offre une méthode naturelle et pastorale pour transformer la terre nue en blocs d'herbe à l'aide de graines agricoles.
 
 ---
 
@@ -9,21 +9,21 @@
 | Property | Value |
 | :--- | :--- |
 | **Handler Class** | `net.instantgratification.agrarianreform.AgrarianReformFabric` |
-| **Trigger Item** | Any item matching `c:seeds` tag (Wheat Seeds, Melon Seeds, Pumpkin Seeds, Beetroot Seeds) |
+| **Objet déclencheur** | Tout objet avec le tag `c:seeds` (graines de blé, pastèque, citrouille, betterave) |
 | **Target Block** | Dirt (`minecraft:dirt`) |
-| **Result** | Consumes 1 seed, transforms dirt block into Grass Block (`minecraft:grass_block`) |
+| **Résultat obtenu** | Consomme 1 graine et transforme le bloc de terre en bloc d'herbe (`minecraft:grass_block`) |
 | **GameRule Toggle** | `agrarian_reform:seeds_grow_grass` (Default: `true`) |
 
 ---
 
 ## 🌾 Fonctionnement et mécanique de jeu
 
-In vanilla Minecraft, spreading grass blocks across bare dirt patches requires waiting for adjacent grass blocks to slowly spread or obtaining silk touch tools.
+Dans Minecraft vanilla, verdir de la terre nue exige d'attendre la propagation lente des blocs d'herbe voisins ou d'avoir Toucher de soie.
 
 With **Agrarian Reform**:
-1. Hold any agricultural seed in your main hand or off-hand.
-2. Right-click on a standard **Dirt** block.
-3. The seed is consumed, and the block immediately converts to a **Grass Block** with subtle grass placement sounds and particle effects.
+1. Tenez n'importe quelle graine agricole en main principale ou secondaire.
+2. Faites un clic droit sur un bloc de **terre** standard.
+3. La graine est consommée et le bloc se transforme aussitôt en **bloc d'herbe** avec des effets sonores et de particules d'herbe.
 
 ```
        [ Dirt Block ] + [ Wheat Seed ] ──(Right-Click)──> [ Grass Block ] (1 Seed Consumed)

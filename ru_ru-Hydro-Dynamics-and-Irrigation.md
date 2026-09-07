@@ -1,17 +1,17 @@
 # 💧 Гидродинамика и улучшенная ирригация
 
-**Agrarian Reform** overhauls Minecraft's binary water hydration system into realistic **Hydro-Dynamics**, rewarding thoughtful canal architecture, expanding concentric hydration shells, and leveraging natural rain precipitation to nourish crops.
+**Agrarian Reform** превращает простую механику воды в реалистичную **гидродинамику**, поощряя строительство каналов и использование дождя.
 
 ---
 
 ## 📊 Инфоблок ирригации
 
-| Property | Default Value | GameRule Key |
+| Свойство | По умолчанию | Имя правила GameRule |
 | :--- | :--- | :--- |
-| **Water Source Radius** | 8 Blocks | `agrarian_reform:hydration_source_range` |
-| **Flowing Water Radius**| 4 Blocks | `agrarian_reform:hydration_flowing_range` |
+| **Радиус источника воды** | 8 блоков | `agrarian_reform:hydration_source_range` |
+| **Радиус текущей воды** | 4 блока | `agrarian_reform:hydration_flowing_range` |
 | **Pure Water Gating** | `false` | `agrarian_reform:pure_water_hydration_only` |
-| **Rain Growth Spurt** | +1 Stage / Rain Tick | `agrarian_reform:rain_growth_acceleration` |
+| **Ускорение от дождя** | +1 стадия / такт дождя | `agrarian_reform:rain_growth_acceleration` |
 | **Always Wet Override** | `false` | `agrarian_reform:always_wet_farmland` |
 
 ---
@@ -21,41 +21,41 @@
 $$\text{Chebyshev Distance: } r = \max(|dx|, |dz|)$$
 $$\text{Block Count per Shell: } \text{Shell}(r) = 8r$$
 
-Because the search evaluates the closest concentric shells first, water sources immediately adjacent to farmland fast-fail within $1\text{ block}$ ($r=1$), executing in $\sim 0.0001\mu\text{s}$ before traversing outer rings.
+Благодаря поиску по концентрическим кольцам Чебышёва ближайшая вода обнаруживается моментально ($r=1$) всего за $\sim 0.0001\mu\text{с}$.
 
-### 1. Water Source Blocks (8-Block Radius)
-Still water source blocks (`minecraft:water`) provide deep capillary irrigation, hydrating farmland up to an **8-block horizontal radius** in all directions ($17 \times 17$ farmland grid per single water source block).
+### 1. Источники воды (радиус 8 блоков)
+Неподвижный источник воды (`minecraft:water`) увлажняет землю в радиусе **8 блоков** во всех направлениях (сетка $17 \times 17$ на один блок воды).
 
-### 2. Flowing Water (4-Block Radius)
-Flowing water currents maintain a standard **4-block horizontal radius**, encouraging players to build dedicated main reservoirs, aqueducts, and irrigation ditches rather than relying on endless flowing streams.
+### 2. Текущая вода (радиус 4 блока)
+Текущая вода сохраняет стандартный радиус в **4 блока**, поощряя игроков строить резервуары и акведуки.
 
-### 3. Pure Water Hydration Gating
-When `agrarian_reform:pure_water_hydration_only` is enabled (`true`), waterlogged blocks (leaves, slabs, stairs) and fluid cauldrons are ignored, requiring pure water fluid blocks for farmland hydration.
+### 3. Требование чистой воды
+При включении `agrarian_reform:pure_water_hydration_only` затопленные блоки и котлы игнорируются — требуется чистая вода.
 
 ```
-       FLOWING WATER CANAL (4-Blk Radius)              WATER SOURCE RESERVOIR (8-Blk Radius)
+       КАНАЛ С ТЕКУЩЕЙ ВОДОЙ (радиус 4)                РЕЗЕРВУАР С ВОДОЙ (радиус 8)
      ┌───┬───┬───┬───┬───┬───┬───┐              ┌───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┐
      │ F │ F │ F │ W │ F │ F │ F │              │ F │ F │ F │ F │ F │ F │ F │ F │ F │ F │ F │
      └───┴───┴───┴───┴───┴───┴───┘              ├───┼───┼───┼───┼───┼───┼───┼───┼───┼───┼───┤
-     W = Flowing Water (Hydrates 4 Blks)        │ F │ F │ F │ F │ S │ F │ F │ F │ F │ F │ F │
+     W = Текущая вода (радиус 4)               │ F │ F │ F │ F │ S │ F │ F │ F │ F │ F │ F │
      F = Hydrated Farmland                      └───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┘
-                                                 S = Water Source Block (Hydrates 8 Blks)
+                                                 S = Источник воды (увлажняет 8 блоков)
 ```
 
 ---
 
 ## 🌧️ Увлажнение дождём и ускорение
 
-1. **Global Rain Exposure**: During rain, any sky-exposed farmland acts as fully hydrated regardless of water proximity.
-2. **Rain Growth Spurts**: When random ticks strike sky-exposed crops during rain, the crop advances **+1 extra growth stage** instantly (`rain_growth_acceleration`), accompanied by **Happy Villager** green sparkles.
+1. **Увлажнение дождем**: Во время дождя любая открытая земля полностью увлажнена независимо от близости водоемов.
+2. **Ускорение в дождь**: Такты роста открытых культур в дождь дают **+1 дополнительную стадию роста** (`rain_growth_acceleration`) с искрами жителей.
 
 ---
 
 ## ⚙ Настройки GameRule
 
-* Adjust water source range: `/gamerule agrarian_reform:hydration_source_range 12`
-* Require pure water only: `/gamerule agrarian_reform:pure_water_hydration_only true`
-* Force all farmland to stay wet: `/gamerule agrarian_reform:always_wet_farmland true`
+* Настроить радиус источников: `/gamerule agrarian_reform:hydration_source_range 12`
+* Требовать только чистую воду: `/gamerule agrarian_reform:pure_water_hydration_only true`
+* Постоянно влажная земля: `/gamerule agrarian_reform:always_wet_farmland true`
 
 ---
 

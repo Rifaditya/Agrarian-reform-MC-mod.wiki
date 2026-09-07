@@ -1,26 +1,26 @@
 # 🏆 進捗システムとゲームプレイ進行
 
-**Agrarian Reform** adheres to a clean, non-intrusive design philosophy. It does **not** register custom advancement popups or custom advancement JSON files (`data/agrarian_reform/advancements/`), ensuring your HUD remains uncluttered and free of redundant achievement notifications.
+**Agrarian Reform** はクリーンで非侵入的な設計思想に従っています。独自の進捗ポップアップや進捗 JSON ファイル (`data/agrarian_reform/advancements/`) を登録しないため、画面表示が乱れることはありません。
 
 ---
 
 ## 🌾 バニラの「農業」進捗ツリーとの自然な連携
 
-Because Agrarian Reform enhances vanilla agriculture using standard block states, fluid interactions, and item tags, all vanilla **Husbandry** advancements progress naturally as you farm:
+Agrarian Reform はバニラの標準ブロック状態やタグを活かして農業を拡張しているため、バニラの**「農業」**進捗ツリーは耕作中に自然と達成されます：
 
-| Vanilla Advancement | Trigger Condition | Agrarian Reform Interaction |
+| バニラ進捗 | 達成条件 | Agrarian Reform での挙動 |
 | :--- | :--- | :--- |
-| **A Seedy Place** | Plant any agricultural seed on farmland. | Functions normally when sowing crops or using seeds to cultivate grass on dirt (`seeds_grow_grass`). |
-| **A Balanced Diet** | Consume all edible food items. | Harvested crops from right-click harvesting (`right_click_harvest`) qualify natively. |
-| **A Serious Dedication** | Fully use up a Hoe or obtain a Netherite Hoe. | Soil resilience and Soft Step mechanics protect farmland from unnecessary tilling rework. |
+| **種だらけの場所** | 耕地に種を植える。 | 通常の作物の播種時や土への草の育成時 (`seeds_grow_grass`) に正常に達成されます。 |
+| バランスの良い食事 | すべての食料を食べる。 | 右クリック収穫 (`right_click_harvest`) で入手した農作物も完全にカウント対象となります。 |
+| 真面目な献身 | クワを使い切るかネザライトのクワを入手。 | 土壌の回復力と軽歩により耕地が保護され、無駄な耕し直しの手間が省けます。 |
 
 ---
 
 ## ⚙️ ソースコード技術検証
 
 * **Data Pack Path**: `src/main/resources/data/agrarianreform/`
-* **Registered Advancement JSONs**: `0` (Zero custom advancement files)
-* **Design Track**: Instant Gratification & Vanilla Outsider Collections (Pastoral Immersion)
+* **登録された進捗 JSON 数**：`0`（カスタム進捗ファイルなし）
+* **デザイン方針**：Instant Gratification & Vanilla Outsider Collections（牧歌的没入感）
 
 ---
 

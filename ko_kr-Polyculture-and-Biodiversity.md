@@ -1,6 +1,6 @@
 # 🌽 다모작 및 생물다양성 성장 보너스
 
-In vanilla Minecraft, players build vast monoculture fields (hundreds of identical Wheat blocks) because there is no biological penalty for doing so. **Agrarian Reform** introduces **Polyculture Biodiversity**, rewarding diverse crop planting layouts with faster growth rates.
+바닐라 마인크래프트에서는 단일 재배에 대한 페널티가 없어 밀만 끝없이 심는 경우가 많습니다. **Agrarian Reform**은 **다품종 생물 다양성 시스템**을 도입하여 다채로운 농업 배치에 빠른 성장 혜택을 부여합니다.
 
 ---
 
@@ -9,8 +9,8 @@ In vanilla Minecraft, players build vast monoculture fields (hundreds of identic
 | Parameter | Value |
 | :--- | :--- |
 | **Feature Class** | `net.instantgratification.agrarianreform.util.GrowthHelper` |
-| **Growth Speed Boost**| $+0.10$ (+10% base probability bonus) |
-| **Detection Method** | 4-cardinal direction neighbor check (North, South, East, West) |
+| **성장 속도 보너스** | $+0.10$ (기본 성장 확률 +10% 가산) |
+| **인접 판정 방식** | 4방향 십자 인접 블록 검사 (동, 서, 남, 북) |
 | **Target Tag** | `minecraft:crops` |
 | **GameRule Toggle** | `agrarian_reform:growth_biodiversity_bonus` (Default: `true`) |
 
@@ -26,13 +26,13 @@ In vanilla Minecraft, players build vast monoculture fields (hundreds of identic
                           [ Beetroot ]
 ```
 
-If **at least one cardinal neighbor** contains a crop block belonging to a **different crop species** (e.g. Wheat adjacent to Carrots or Potatoes), the crop's base growth speed float $S$ is increased by **+0.10**:
+4방향 인접 블록 중 **적어도 한 곳에 다른 종류의 작물**이 심겨져 있다면(예: 밀 옆에 당근이나 감자), 해당 작물의 기본 성장률 $S$가 **+0.10** 증가합니다:
 
 $$S_{\text{effective}} = S_{\text{vanilla}} + 0.10$$
 
-### Ideal Polyculture Farm Layouts
-* **Alternating Strips**: Planting alternating rows (Row 1: Wheat, Row 2: Carrot, Row 3: Potato) ensures **100% of crops** receive the +10% biodiversity bonus.
-* **Checkerboard Patchwork**: Interspersing crops in a 2x2 grid maximizes visual variety while securing maximum growth probability.
+### 추천 다품종 농장 배치 예시
+* **교대 줄심기**: 한 줄씩 번갈아 심으면(1열: 밀, 2열: 당근, 3열: 감자) 농장의 **작물 100%**가 +10% 생물 다양성 보너스를 받습니다.
+* **체스판 격자형 배치**: 2x2 격자 형태로 섞어 심으면 미려한 농장 외관과 함께 최상의 성장 효율을 누릴 수 있습니다.
 
 ---
 

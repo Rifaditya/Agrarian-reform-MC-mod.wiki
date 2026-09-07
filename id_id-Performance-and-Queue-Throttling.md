@@ -1,6 +1,6 @@
 # ⚡ Performa & Mesin Pembatasan Antrean
 
-**Agrarian Reform** is engineered for high-performance servers, handling massive agricultural mega-farms without inducing lag spikes, watchdog timeouts, or tick drops.
+**Agrarian Reform** dirancang khusus untuk server berkinerja tinggi, mampu menangani lahan pertanian raksasa tanpa lonjakan lag atau penurunan TPS.
 
 ---
 
@@ -11,9 +11,9 @@
 | **Global Throttling Budget** | `CROPS_PER_TICK = 5` |
 | **Queue Implementation** | `java.util.concurrent.ConcurrentLinkedQueue` |
 | **Sub-Chunk Palette Filter** | `hasOnlyAir()` & `maybeHas(AgrarianCropRules::isCropBlock)` |
-| **Hydration Search** | Concentric Chebyshev shells ($r=1 \to \text{maxRange}$, fast-fail at nearest water) |
-| **Footwear Optimization** | Bare-foot fast-fail ($0.0001\mu\text{s}$ before enchantment query) |
-| **Diagnostics Logging** | Static SLF4J loggers gated behind transient `agrarian_reform:debug_mode` GameRule |
+| **Pencarian Air** | Cincin konsentris Chebyshev ($r=1 \to \text{maxRange}$, deteksi kilat jika air dekat) |
+| **Optimasi Sepatu** | Deteksi kilat telanjang kaki ($0.0001\mu\text{s}$, lewati pengecekan NBT enchantment) |
+| **Log Diagnostik** | Logger statis SLF4J yang dikendalikan oleh GameRule sementara `agrarian_reform:debug_mode` |
 
 ---
 
@@ -40,29 +40,29 @@
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### Why 5 Crops Per Tick?
-If a player unloads a farm containing 10,000 crops for 24 hours, applying 10,000 instant block updates in a single tick would trigger a severe server freeze (1000+ ms tick latency).
+### Mengapa 5 Tanaman Per Tick?
+Jika pemain meninggalkan lahan dengan 10.000 tanaman selama 24 jam, memperbarui 10.000 tanaman dalam 1 tick akan menyebabkan server hang lebih dari 1000 ms.
 
-By distributing updates at a lock-free **5 crops per tick**:
-* The server maintains a rock-solid **20 TPS** during chunk loading.
-* The 10,000 crops update smoothly across 2,000 ticks (~100 seconds) in the background without affecting gameplay or causing network lag spikes.
+Dengan mendistribusikan pembaruan secara bertahap pada **5 tanaman per tick**:
+* Server tetap mempertahankan stabilitas di angka **20 TPS** saat chunk dimuat.
+* 10.000 tanaman terbarui secara halus dalam 2.000 tick (~100 detik) di latar belakang tanpa mengganggu jalannya game.
 
 ---
 
 ## 🏎️ Optimasi Algoritma & Fast-Fail Utama
 
-1. **Sub-Chunk Palette Gating**: Instead of scanning $98,304$ block coordinates per chunk, `CropScanner` queries sub-chunk palettes directly. If a 4,096-block sub-chunk contains no agricultural blocks, the entire section is skipped in $0.0001\mu\text{s}$.
-2. **Concentric Chebyshev Hydration Sweeps**: Farmland hydration evaluates outward square shells ($r = 1 \to \text{maxRange}$). Since most farmland has water immediately adjacent ($r=1$), the check fast-fails immediately on the first shell instead of evaluating all $17 \times 17$ positions.
-3. **Bare-Foot Trample Fast-Fail**: When an entity steps on farmland, `GrowthHelper.hasSoftStep()` first verifies if the feet equipment slot is empty. If empty, expensive NBT enchantment iterations are completely bypassed.
-4. **Max-Age Early-Break**: During high-multiplier growth loops, ticks immediately break the moment a crop reaches maximum age, eliminating wasted block state mutations.
+1. **Penyaringan Palet Sub-Chunk**: Alih-alih mengecek $98.304$ koordinat blok, `CropScanner` memeriksa palet sub-chunk $16 \times 16 \times 16$. Jika tidak ada tanaman, bagian tersebut dilewati dalam $0.0001\mu\text{s}$.
+2. **Pencarian Melingkar Chebyshev**: Pencarian air dilakukan dari ring terdalam ($r = 1 \to \text{maxRange}$). Karena air umumnya berada tepat di sebelah tanaman ($r=1$), pencarian langsung selesai di ring pertama.
+3. **Cek Cepat Tanpa Alas Kaki**: Saat entitas menginjak lahan pertanian, `hasSoftStep()` memeriksa apakah sepatu kosong. Jika kosong, pengecekan NBT yang berat langsung dilewati.
+4. **Berhenti Saat Maksimal**: Pada putaran pertumbuhan cepat, proses langsung berhenti seketika tanaman mencapai usia maksimal guna menghemat resource blok.
 
 ---
 
 ## 💾 Jaminan Nol Penulisan Disk & Status Dirty
 
-1. **Read-Only Chunk Surface Sweeps**: Initial chunk load scans are 100% read-only and never call `LevelChunk.setBlockState()`, keeping the chunk's internal `unsaved` flag as `false`.
-2. **Selective Block Mutation**: In `ContinuumManager.processCropUpdate`, `level.setBlock()` is **only** executed when the calculated stage advancement $\Delta \text{age} > 0$.
-3. **Vanilla Fast-Fail Save Protection**: Because untouched chunks remain `unsaved == false`, Minecraft's internal `ChunkMap.save()` fast-fails and skips NBT serialization, zlib compression, and `.mca` sector writes completely ($0\text{ Disk I/O}$).
+1. **Pemindaian Chunk Hanya-Baca**: Pemindaian awal tidak pernah memodifikasi blok sehingga flag `unsaved` tetap berstatus `false`.
+2. **Modifikasi Blok Selektif**: Di dalam `ContinuumManager.processCropUpdate`, `setBlock()` **hanya** dipanggil jika pertumbuhan nyata $\Delta \text{age} > 0$.
+3. **Pencegahan Tulis Harddisk**: Karena chunk tetap berstatus `unsaved == false`, Minecraft otomatis melewati serialisasi NBT dan penulisan ke disk ($0\text{ Disk I/O}$).
 
 ---
 

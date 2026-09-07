@@ -1,26 +1,26 @@
 # 🏆 Kemajuan & Progresi Permainan
 
-**Agrarian Reform** adheres to a clean, non-intrusive design philosophy. It does **not** register custom advancement popups or custom advancement JSON files (`data/agrarian_reform/advancements/`), ensuring your HUD remains uncluttered and free of redundant achievement notifications.
+**Agrarian Reform** menganut filosofi desain yang rapi dan tidak mengganggu. Mod ini **tidak** mendaftarkan popup kemajuan kustom atau file JSON (`data/agrarian_reform/advancements/`), menjaga HUD tetap bersih.
 
 ---
 
 ## 🌾 Interaksi dengan Kemajuan Pertanian Vanilla
 
-Because Agrarian Reform enhances vanilla agriculture using standard block states, fluid interactions, and item tags, all vanilla **Husbandry** advancements progress naturally as you farm:
+Karena Agrarian Reform meningkatkan pertanian vanilla menggunakan status blok dan tag standar, semua kemajuan cabang **Peternakan** vanilla tercapai secara alami saat bertani:
 
-| Vanilla Advancement | Trigger Condition | Agrarian Reform Interaction |
+| Kemajuan Vanilla | Kondisi Pemicu | Interaksi Agrarian Reform |
 | :--- | :--- | :--- |
-| **A Seedy Place** | Plant any agricultural seed on farmland. | Functions normally when sowing crops or using seeds to cultivate grass on dirt (`seeds_grow_grass`). |
-| **A Balanced Diet** | Consume all edible food items. | Harvested crops from right-click harvesting (`right_click_harvest`) qualify natively. |
-| **A Serious Dedication** | Fully use up a Hoe or obtain a Netherite Hoe. | Soil resilience and Soft Step mechanics protect farmland from unnecessary tilling rework. |
+| **Ladang Berbiji** | Menanam benih tanaman di lahan pertanian. | Berfungsi normal saat menabur tanaman atau menumbuhkan rumput pada tanah (`seeds_grow_grass`). |
+| Pola Makan Seimbang | Memakan semua jenis makanan yang bisa dimakan. | Hasil panen dari panen klik-kanan (`right_click_harvest`) dihitung secara langsung. |
+| Dedikasi Serius | Menghabiskan cangkul sepenuhnya atau memperoleh Cangkul Netherite. | Ketahanan tanah dan Langkah Lembut melindungi tanah agar tidak perlu dicangkul ulang. |
 
 ---
 
 ## ⚙️ Verifikasi Teknis Kode Sumber
 
 * **Data Pack Path**: `src/main/resources/data/agrarianreform/`
-* **Registered Advancement JSONs**: `0` (Zero custom advancement files)
-* **Design Track**: Instant Gratification & Vanilla Outsider Collections (Pastoral Immersion)
+* **File JSON Kemajuan Terdaftar**: `0` (Nol file kemajuan kustom)
+* **Arah Desain**: Instant Gratification & Vanilla Outsider Collections (Imersi Pedesaan)
 
 ---
 

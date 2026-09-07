@@ -1,6 +1,6 @@
 # 🌾 Panen Klik-Kanan & Tanam Ulang Otomatis
 
-**Agrarian Reform** includes Instant Gratification Quality-of-Life (QoL) harvesting. Players can harvest mature crops with a single right-click without destroying the block or manually replanting seeds, fortified by a strict **6-Dimensional Interaction Guard**.
+**Agrarian Reform** menyertakan fitur panen klik kanan praktis (QoL). Pemain dapat memanen tanaman matang dengan satu klik tanpa merusak blok maupun menanam ulang manual, dijaga oleh **pelindung interaksi 6 dimensi**.
 
 ---
 
@@ -10,10 +10,10 @@
 | :--- | :--- |
 | **Handler Class** | `net.instantgratification.agrarianreform.AgrarianReformFabric` |
 | **Event Target** | `UseBlockCallback.EVENT` |
-| **Trigger Action** | Right-click (Use) on mature crop block with Main Hand |
-| **Effect** | Spawns crop drops, resets crop to Age 0, plays harvest sound |
-| **Crouch Bypass** | Sneak + Right Click (`player.isSecondaryUseActive()`) bypasses harvest to allow block placement |
-| **Debounce Guard**| Main-Hand only (`hand != InteractionHand.MAIN_HAND` fast-fails with `PASS`) |
+| **Aksi Pemicu** | Klik kanan (Gunakan) tanaman matang dengan tangan utama |
+| **Efek Dihasilkan** | Menjatuhkan hasil panen, mengatur ulang tanaman ke tahap 0, dan memutar suara panen |
+| **Bypass Saat Jongkok** | Jongkok + Klik Kanan (`player.isSecondaryUseActive()`) melewati panen untuk meletakkan blok |
+| **Proteksi Tangan Utama**| Hanya tangan utama (`hand != MAIN_HAND` menghasilkan `PASS`) |
 | **GameRule Toggle** | `agrarian_reform:right_click_harvest` (Default: `true`) |
 
 ---
@@ -57,7 +57,7 @@
 * **Carrots** (`minecraft:carrots`)
 * **Potatoes** (`minecraft:potatoes`)
 * **Beetroots** (`minecraft:beetroots`)
-* **Modded Agriculture**: Any crop extending `CropBlock` or registered with `#c:crops`.
+* **Kompatibilitas Tanaman Mod**: Semua tanaman yang menginduk pada `CropBlock` atau berlabel `#c:crops`.
 
 ---
 

@@ -1,17 +1,17 @@
 # 💧 Hidrodinâmica e irrigação avançada
 
-**Agrarian Reform** overhauls Minecraft's binary water hydration system into realistic **Hydro-Dynamics**, rewarding thoughtful canal architecture, expanding concentric hydration shells, and leveraging natural rain precipitation to nourish crops.
+O **Agrarian Reform** transforma a hidratação binária do Minecraft em uma **hidrodinâmica** realista com canais e chuva.
 
 ---
 
 ## 📊 Infobox de irrigação
 
-| Property | Default Value | GameRule Key |
+| Propriedade | Valor Padrão | Chave da GameRule |
 | :--- | :--- | :--- |
-| **Water Source Radius** | 8 Blocks | `agrarian_reform:hydration_source_range` |
-| **Flowing Water Radius**| 4 Blocks | `agrarian_reform:hydration_flowing_range` |
+| **Raio de Fonte de Água** | 8 Blocos | `agrarian_reform:hydration_source_range` |
+| **Raio de Água Corrente** | 4 Blocos | `agrarian_reform:hydration_flowing_range` |
 | **Pure Water Gating** | `false` | `agrarian_reform:pure_water_hydration_only` |
-| **Rain Growth Spurt** | +1 Stage / Rain Tick | `agrarian_reform:rain_growth_acceleration` |
+| **Aceleração por Chuva** | +1 Estágio / Tick de Chuva | `agrarian_reform:rain_growth_acceleration` |
 | **Always Wet Override** | `false` | `agrarian_reform:always_wet_farmland` |
 
 ---
@@ -21,41 +21,41 @@
 $$\text{Chebyshev Distance: } r = \max(|dx|, |dz|)$$
 $$\text{Block Count per Shell: } \text{Shell}(r) = 8r$$
 
-Because the search evaluates the closest concentric shells first, water sources immediately adjacent to farmland fast-fail within $1\text{ block}$ ($r=1$), executing in $\sim 0.0001\mu\text{s}$ before traversing outer rings.
+Como anéis concêntricos são verificados de dentro para fora, blocos vizinhos ($r=1$) são validados em $\sim 0.0001\mu\text{s}$.
 
-### 1. Water Source Blocks (8-Block Radius)
-Still water source blocks (`minecraft:water`) provide deep capillary irrigation, hydrating farmland up to an **8-block horizontal radius** in all directions ($17 \times 17$ farmland grid per single water source block).
+### 1. Blocos de fonte de água (raio de 8 blocos)
+Fontes de água paradas (`minecraft:water`) irrigam terra arada em um **raio horizontal de até 8 blocos** (área de $17 \times 17$).
 
-### 2. Flowing Water (4-Block Radius)
-Flowing water currents maintain a standard **4-block horizontal radius**, encouraging players to build dedicated main reservoirs, aqueducts, and irrigation ditches rather than relying on endless flowing streams.
+### 2. Água corrente (raio de 4 blocos)
+Correntes de água mantêm um raio padrão de **4 blocos**, encorajando aquedutos, valas de irrigação e reservatórios planejados.
 
-### 3. Pure Water Hydration Gating
-When `agrarian_reform:pure_water_hydration_only` is enabled (`true`), waterlogged blocks (leaves, slabs, stairs) and fluid cauldrons are ignored, requiring pure water fluid blocks for farmland hydration.
+### 3. Filtro de água pura
+Se ativado, blocos encharcados e caldeirões são ignorados, exigindo blocos reais de água pura para irrigação.
 
 ```
-       FLOWING WATER CANAL (4-Blk Radius)              WATER SOURCE RESERVOIR (8-Blk Radius)
+       CANAL DE ÁGUA CORRENTE (Raio 4)                 RESERVATÓRIO DE FONTE DE ÁGUA (Raio 8)
      ┌───┬───┬───┬───┬───┬───┬───┐              ┌───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┐
      │ F │ F │ F │ W │ F │ F │ F │              │ F │ F │ F │ F │ F │ F │ F │ F │ F │ F │ F │
      └───┴───┴───┴───┴───┴───┴───┘              ├───┼───┼───┼───┼───┼───┼───┼───┼───┼───┼───┤
-     W = Flowing Water (Hydrates 4 Blks)        │ F │ F │ F │ F │ S │ F │ F │ F │ F │ F │ F │
+     W = Água corrente (irriga 4 blocos)        │ F │ F │ F │ F │ S │ F │ F │ F │ F │ F │ F │
      F = Hydrated Farmland                      └───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┘
-                                                 S = Water Source Block (Hydrates 8 Blks)
+                                                 S = Fonte de água (irriga 8 blocos)
 ```
 
 ---
 
 ## 🌧️ Hidratação pluvial e aceleração
 
-1. **Global Rain Exposure**: During rain, any sky-exposed farmland acts as fully hydrated regardless of water proximity.
-2. **Rain Growth Spurts**: When random ticks strike sky-exposed crops during rain, the crop advances **+1 extra growth stage** instantly (`rain_growth_acceleration`), accompanied by **Happy Villager** green sparkles.
+1. **Exposição global à chuva**: Sob chuva, qualquer terra arada exposta ao céu é considerada completamente hidratada.
+2. **Impulso de crescimento na chuva**: Plantas sob a chuva ganham **+1 estágio extra** acompanhado de partículas verdes.
 
 ---
 
 ## ⚙ Ajustes de GameRules
 
-* Adjust water source range: `/gamerule agrarian_reform:hydration_source_range 12`
-* Require pure water only: `/gamerule agrarian_reform:pure_water_hydration_only true`
-* Force all farmland to stay wet: `/gamerule agrarian_reform:always_wet_farmland true`
+* Ajustar raio de fontes de água: `/gamerule agrarian_reform:hydration_source_range 12`
+* Exigir apenas água pura: `/gamerule agrarian_reform:pure_water_hydration_only true`
+* Manter terra arada sempre úmida: `/gamerule agrarian_reform:always_wet_farmland true`
 
 ---
 

@@ -1,6 +1,6 @@
 # ⚡ 效能最佳化與佇列節流引擎
 
-**Agrarian Reform** is engineered for high-performance servers, handling massive agricultural mega-farms without inducing lag spikes, watchdog timeouts, or tick drops.
+**Agrarian Reform** 專為高乘載伺服器打造，即使面對超大型農業農場也不會造成瞬卡、看門狗超時或 TPS 下降。
 
 ---
 
@@ -11,9 +11,9 @@
 | **Global Throttling Budget** | `CROPS_PER_TICK = 5` |
 | **Queue Implementation** | `java.util.concurrent.ConcurrentLinkedQueue` |
 | **Sub-Chunk Palette Filter** | `hasOnlyAir()` & `maybeHas(AgrarianCropRules::isCropBlock)` |
-| **Hydration Search** | Concentric Chebyshev shells ($r=1 \to \text{maxRange}$, fast-fail at nearest water) |
-| **Footwear Optimization** | Bare-foot fast-fail ($0.0001\mu\text{s}$ before enchantment query) |
-| **Diagnostics Logging** | Static SLF4J loggers gated behind transient `agrarian_reform:debug_mode` GameRule |
+| **水分搜尋機制** | 柴比雪夫同心環方塊掃描 ($r=1 \to \text{maxRange}$，近水源極速判定) |
+| **鞋子最佳化防抖** | 赤足快速判斷 ($0.0001\mu\text{s}$，跳過耗時的附魔檢查) |
+| **診斷日誌機制** | 靜態 SLF4J 記錄器，受暫態遊戲規則 `agrarian_reform:debug_mode` 控管 |
 
 ---
 
@@ -40,29 +40,29 @@
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### Why 5 Crops Per Tick?
-If a player unloads a farm containing 10,000 crops for 24 hours, applying 10,000 instant block updates in a single tick would trigger a severe server freeze (1000+ ms tick latency).
+### 為什麼每刻處理 5 處作物？
+當玩家在離開含有 10,000 處作物的農場 24 小時後重返，若在單一刻內同時觸發 10,000 次方塊更新，將導致伺服器產生超過 1000ms 的嚴重凍結。
 
-By distributing updates at a lock-free **5 crops per tick**:
-* The server maintains a rock-solid **20 TPS** during chunk loading.
-* The 10,000 crops update smoothly across 2,000 ticks (~100 seconds) in the background without affecting gameplay or causing network lag spikes.
+透過無鎖且以**每刻 5 處作物**的速率分散更新：
+* 區塊載入期間伺服器 TPS 依然維持在極穩定的 **20 TPS**。
+* 10,000 處作物在後台平緩經過 2,000 刻（約 100 秒）即可全部計算完畢，完全不影響遊玩體驗。
 
 ---
 
 ## 🏎️ 核心快速略過與演算法最佳化
 
-1. **Sub-Chunk Palette Gating**: Instead of scanning $98,304$ block coordinates per chunk, `CropScanner` queries sub-chunk palettes directly. If a 4,096-block sub-chunk contains no agricultural blocks, the entire section is skipped in $0.0001\mu\text{s}$.
-2. **Concentric Chebyshev Hydration Sweeps**: Farmland hydration evaluates outward square shells ($r = 1 \to \text{maxRange}$). Since most farmland has water immediately adjacent ($r=1$), the check fast-fails immediately on the first shell instead of evaluating all $17 \times 17$ positions.
-3. **Bare-Foot Trample Fast-Fail**: When an entity steps on farmland, `GrowthHelper.hasSoftStep()` first verifies if the feet equipment slot is empty. If empty, expensive NBT enchantment iterations are completely bypassed.
-4. **Max-Age Early-Break**: During high-multiplier growth loops, ticks immediately break the moment a crop reaches maximum age, eliminating wasted block state mutations.
+1. **子區塊調色盤極速判斷**：不同於逐一檢查區塊內 $98,304$ 個方塊座標，`CropScanner` 直接讀取子區塊調色盤。若一個 $16 \times 16 \times 16$ 子區塊不含農業方塊，整片區域將在 $0.0001\mu\text{s}$ 內直接略過。
+2. **柴比雪夫同心環由內向外掃描**：耕地水分計算由最近的方形環（$r = 1 \to \text{maxRange}$）逐步向外。因多數耕地緊鄰水源（$r=1$），在第一層即完成判定，無須遍歷 $17 \times 17$ 格。
+3. **赤足踩踏防抖**：實體接觸耕地時，`GrowthHelper.hasSoftStep()` 首先檢查腳部裝備是否為空。若為空，直接跳過複雜的 NBT 附魔遍歷。
+4. **最大成熟期立即中斷**：在高倍率生長循環中，一旦作物達到最大成熟度，循環立刻中斷，省去無謂的方塊寫入運算。
 
 ---
 
 ## 💾 零磁碟寫入保障與髒狀態維護
 
-1. **Read-Only Chunk Surface Sweeps**: Initial chunk load scans are 100% read-only and never call `LevelChunk.setBlockState()`, keeping the chunk's internal `unsaved` flag as `false`.
-2. **Selective Block Mutation**: In `ContinuumManager.processCropUpdate`, `level.setBlock()` is **only** executed when the calculated stage advancement $\Delta \text{age} > 0$.
-3. **Vanilla Fast-Fail Save Protection**: Because untouched chunks remain `unsaved == false`, Minecraft's internal `ChunkMap.save()` fast-fails and skips NBT serialization, zlib compression, and `.mca` sector writes completely ($0\text{ Disk I/O}$).
+1. **唯讀區塊表面掃描**：初始載入掃描 100% 為唯讀，絕不呼叫 `LevelChunk.setBlockState()`，確保區塊內部 `unsaved` 旗標維持 `false`。
+2. **精確方塊寫入**：在 `ContinuumManager.processCropUpdate` 中，僅在生長增量 $\Delta \text{age} > 0$ 時才呼叫 `level.setBlock()`。
+3. **原生零磁碟寫入防護**：未改動的區塊維持 `unsaved == false`，Minecraft 原生 `ChunkMap.save()` 會直接跳過 NBT 序列化與磁碟寫入（$0\text{ 磁碟寫入開銷}$）。
 
 ---
 

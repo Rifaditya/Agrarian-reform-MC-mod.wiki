@@ -1,6 +1,6 @@
 # 🦴 Farinha de osso universal
 
-**Universal Bone Meal** expands Bone Meal functionality across all plant types, allowing players to fertilize non-natively bonemealable plants.
+**Farinha de Osso Universal** amplia o uso de adubo para todas as espécies de plantas que antes não aceitavam farinha de osso nativamente.
 
 ---
 
@@ -9,19 +9,19 @@
 | Property | Value |
 | :--- | :--- |
 | **Handler Class** | `net.instantgratification.agrarianreform.AgrarianReformFabric` |
-| **Trigger Item** | Bone Meal (`minecraft:bone_meal`) |
-| **Target Plants** | Sugar Cane, Cactus, Nether Wart, Vines, Lily Pads, Cactus, Small Flowers |
+| **Item Acionador** | Farinha de osso (`minecraft:bone_meal`) |
+| **Plantas Alvo** | Cana-de-açúcar, cacto, fungo do Nether, vinhas, vitórias-régias, flores |
 | **GameRule Toggle** | `agrarian_reform:universal_bonemeal` (Default: `true`) |
 
 ---
 
 ## 🌿 Fertilização expandida de plantas
 
-In vanilla Minecraft, bone meal cannot be used on plants like Sugar Cane, Cacti, or Nether Wart. **Agrarian Reform** lifts these restrictions:
+No Minecraft vanilla, farinha de osso não funciona em cana, cacto ou fungo. O **Agrarian Reform** retira essas barreiras:
 
-* **Sugar Cane & Cactus**: Using bone meal on a sugar cane or cactus block advances its age property by **+1 to +3 stages**, accelerating stalk growth up to the 3-block height limit.
-* **Nether Wart**: Bone meal applied to nether crops advances its growth age stage towards maturity (Age 3).
-* **Vines & Small Plants**: Bone meal forces downward growth or multiplication of foliage.
+* **Cana & Cacto**: Acelera o estágio em **+1 a +3 níveis**, atingindo rapidamente a altura máxima de 3 blocos.
+* **Fungo do Nether**: Acelera o crescimento até a maturidade completa (Estágio 3).
+* **Vinhas & Plantas pequenas**: Estimula o crescimento para baixo e a multiplicação de folhagem.
 
 ---
 

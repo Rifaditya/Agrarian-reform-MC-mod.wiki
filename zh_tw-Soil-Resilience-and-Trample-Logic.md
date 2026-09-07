@@ -1,6 +1,6 @@
 # 👟 耕地韌性與防踐踏保護機制
 
-In vanilla Minecraft, farmland is as fragile as glass—a single light hop or sprint across crops turns tilled soil into coarse dirt and destroys the crop. **Agrarian Reform** implements **Soil Resilience**, treating farmland as a nurtured resource with realistic trample physics, bare-foot fast-fails, and selective player/pet entity gating.
+在原版 Minecraft 中，耕地脆弱如玻璃——輕微跳躍或跑步掠過就會將耕地破壞回粗糙泥土並毀損作物。**Agrarian Reform** 實作了**土壤彈性機制**，結合逼真的踏踩物理、赤足快速判斷與細緻的玩家/寵物實體過濾，將耕地轉變為值得呵護的珍貴資源。
 
 ---
 
@@ -11,10 +11,10 @@ In vanilla Minecraft, farmland is as fragile as glass—a single light hop or sp
 | **Mixin Handler** | `net.instantgratification.agrarianreform.mixin.FarmlandBlockMixin` |
 | **Logic Helper** | `net.instantgratification.agrarianreform.util.GrowthHelper` |
 | **Soft Step Tags** | `#agrarian_reform:soft_step_boots`, `#c:boots/soft`, `minecraft:leather_boots` |
-| **Soft Step Enchants**| Feather Falling (`minecraft:feather_falling`) on feet slot |
+| **輕盈步態附魔** | 腳部裝備具有摔落保護 (`minecraft:feather_falling`) 附魔 |
 | **Fall Distance Limit**| $\le 0.6\text{ meters}$ |
-| **Entity Gating Rule**| `agrarian_reform:trample_immunity_players_only` (Default: `false`) |
-| **Total Immunity Rule**| `agrarian_reform:total_trample_immunity` (Default: `false`) |
+| **實體過濾規則** | `agrarian_reform:trample_immunity_players_only`（預設：`false`） |
+| **完全免疫規則** | `agrarian_reform:total_trample_immunity`（預設：`false`） |
 
 ---
 
@@ -46,28 +46,28 @@ In vanilla Minecraft, farmland is as fragile as glass—a single light hop or sp
                                                                              Dirt!    Trample
 ```
 
-### 1. Protective Footwear & Enchantments
-* **Leather Boots & Tagged Boots**: Wearing leather boots or any boots tagged in `#agrarian_reform:soft_step_boots` or `#c:boots/soft` grants total trample immunity during walking, sprinting, and low-altitude jumping.
-* **Feather Falling**: Having any level of Feather Falling enchantment on footwear prevents farmland destruction during ordinary movement.
-* **Bare-Foot Fast-Fail**: If an entity has an empty feet slot (`getItemBySlot(EquipmentSlot.FEET).isEmpty()`), expensive enchantment iteration is bypassed immediately in $0.0001\mu\text{s}$.
+### 1. 防護鞋類與附魔機制
+* **皮革靴子與標籤靴子**：穿戴皮革靴子或帶有 `#agrarian_reform:soft_step_boots`、`#c:boots/soft` 標籤的靴子，在行走、疾跑與低空跳躍時享有完全踩踏免疫。
+* **摔落保護附魔**：靴子上附有任意等級的摔落保護附魔，即可在普通移動中完全防止耕地破壞。
+* **赤足快速判斷**：若實體腳部欄位為空 (`getItemBySlot(EquipmentSlot.FEET).isEmpty()`)，將在 $0.0001\mu\text{s}$ 內直接略過高耗能的附魔檢查。
 
-### 2. Velocity & Impact Distance
-Normal walking or running across farmland will **never** damage soil. However, dropping from a height greater than **0.6 meters** without Soft Step gear will trigger farmland trampling, preserving physical consequences for careless leaps.
+### 2. 速度與落下衝擊距離
+在耕地上正常行走或疾跑**絕不會**損壞土壤。但在沒有輕盈步態裝備的情況下，從超過 **0.6 格高度** 落下仍會踩壞耕地，保留魯莽跳躍的物理代價。
 
-### 3. Player & Tamed Pet Entity Gating
-When `agrarian_reform:trample_immunity_players_only` is activated alongside `total_trample_immunity`:
-* **Players and Tamed Pets** (`TamableAnimal.isTame()` like wolves and cats) are granted 100% trample immunity.
-* **Hostile & Wild Mobs** (Zombies, Skeletons, Villagers, Wild Animals, Ravagers) still trample and destroy crops upon falling, preserving tactical farm defense mechanics.
+### 3. 玩家與馴服寵物專屬保護
+當 `agrarian_reform:trample_immunity_players_only` 與 `total_trample_immunity` 共同啟用時：
+* **玩家與馴服寵物**（如馴服的狼與貓）享有 100% 踩踏免疫保護。
+* **敵對與野生生物**（殭屍、骷髏、村民、野生動物、劫掠獸）在落下時依然會踩壞作物，完整保留防守農場的戰術機制。
 
 ---
 
 ## ⚙️ GameRule 指令控制
 
 ```bash
-# Enable total trample immunity for all entities
+# 為所有實體開啟完全耕地踩踏免疫
 /gamerule agrarian_reform:total_trample_immunity true
 
-# Restrict trample immunity strictly to players and tamed pets
+# 將踩踏免疫嚴格限制於玩家與馴服寵物
 /gamerule agrarian_reform:total_trample_immunity true
 /gamerule agrarian_reform:trample_immunity_players_only true
 ```

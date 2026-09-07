@@ -1,6 +1,6 @@
 # ⏳ El Continuo: Motor de persistencia y crecimiento offline
 
-**The Continuum** is Agrarian Reform's flagship simulation engine. In vanilla Minecraft, crop growth stops completely the instant a chunk unloads or a server shuts down. **The Continuum** bridges this gap by persisting chunk unload timestamps and simulating real-time offline growth upon chunk reload without causing server lag spikes.
+**El Continuo (The Continuum)** es el motor de simulación insignia. En vanilla, el crecimiento se detiene al descargar el chunk. **The Continuum** guarda marcas temporales y simula el crecimiento offline en tiempo real sin congelar el servidor.
 
 ---
 
@@ -12,10 +12,10 @@
 | **Data Handler** | `net.instantgratification.agrarianreform.continuum.ContinuumData` |
 | **Scanner Helper**| `net.instantgratification.agrarianreform.continuum.CropScanner` |
 | **Saved Data ID** | `agrarian_reform_continuum` (Dimension-scoped `SavedDataType`) |
-| **Update Budget**| `CROPS_PER_TICK = 5` (Global queue throttled) |
+| **Límite de actualización**| `CROPS_PER_TICK = 5` (Cola global regulada sin bloqueos) |
 | **Palette Pre-Filter**| `section.hasOnlyAir()` & `section.maybeHas(AgrarianCropRules::isCropBlock)` |
-| **Stale Timestamp Ceiling**| 30 Real Days ($51,840,000\text{ ticks}$) auto-pruned on save |
-| **Supported Plants**| Universal Crops, Sugar Cane, Cactus, Nether Wart, Cocoa, Vines, Saplings, Sweet Berries |
+| **Caducidad de marcas** | Entradas de más de 30 días reales ($51,840,000\text{ ticks}$) se eliminan al guardar |
+| **Plantas compatibles** | Cultivos universales, caña de azúcar, cactus, verruga del Nether, cacao, lianas, brotes, bayas |
 
 ---
 
@@ -56,47 +56,47 @@
 
 $$\Delta t_{\text{effective}} = \begin{cases} 0 & \text{if } M_{\text{crop}} \le 0 \\ \left\lfloor \frac{\Delta t \cdot M_{\text{crop}}}{100} \right\rfloor & \text{if } M_{\text{crop}} > 0 \end{cases}$$
 
-### 1. Standard Crops (`CropBlock` & Modded Crops)
+### 1. Cultivos estándar (`CropBlock` y mods)
 
 $$S = \text{CropScanner.getSpeed}(\text{crop}, \text{level}, \text{pos})$$
 $$T_{\text{stage}} = \left( \frac{25.0}{S} + 1.0 \right) \cdot \frac{4096.0}{3.0}$$
 $$\Delta \text{age} = \left\lfloor \frac{\Delta t_{\text{effective}}}{T_{\text{stage}}} \right\rfloor$$
 
-### 2. Sugar Cane & Cactus Column Heights
+### 2. Altura de caña de azúcar y cactus
 
 $$\Delta \text{age} = \left\lfloor \frac{\Delta t_{\text{effective}}}{1365} \right\rfloor$$
 
-### 3. Other Plant Stage Intervals
+### 3. Intervalos de fases de otras plantas
 
-| Plant Type | Ticks per Stage | Random Tick Probability | Max Stage / Limit |
+| Tipo de planta | Ticks por fase | Probabilidad por tick | Fase máx / Límite |
 | :--- | :--- | :--- | :--- |
-| **Nether Wart** | 13,650 ticks (~11.37 min) | 10% per random tick | Age 3 |
-| **Cocoa Pods** | 6,825 ticks (~5.68 min) | 20% per random tick | Age 2 |
-| **Sweet Berry Bush**| 6,825 ticks (~5.68 min) | 20% per random tick | Age 3 |
-| **Vines** | 13,650 ticks (~11.37 min) | 10% per random tick | Downward propagation |
-| **Saplings** | 95,550 ticks (~79.6 min) | 1.4% per random tick | Stage 2 (Triggers tree growth) |
+| **Verruga del Nether**| 13,650 ticks (~11.37 min) | 10% por tick aleatorio | Fase 3 |
+| **Vainas de cacao** | 6,825 ticks (~5.68 min) | 20% por tick aleatorio | Fase 2 |
+| **Arbusto de bayas** | 6,825 ticks (~5.68 min) | 20% por tick aleatorio | Fase 3 |
+| **Lianas** | 13,650 ticks (~11.37 min) | 10% por tick aleatorio | Propagación hacia abajo |
+| **Brotes de árbol** | 95,550 ticks (~79.6 min) | 1.4% por tick aleatorio | Fase 2 (Crecimiento de árbol) |
 
 ---
 
 ## ⚡ Optimizaciones de rendimiento
 
 ### 1. Sub-Chunk Palette-Level Pre-Filtering
-Rather than traversing every 3D block coordinate in loaded chunks ($16 \times 16 \times 384 = 98,304\text{ blocks}$), `CropScanner` executes palette-level filtering on each $16 \times 16 \times 16$ `LevelChunkSection`:
-1. `section.hasOnlyAir()`: Skips completely empty sub-chunks in $0.0001\mu\text{s}$.
-2. `section.maybeHas(AgrarianCropRules::isCropBlock)`: Queries the sub-chunk's palette array directly. If no crop blocks exist in the palette, the entire 4,096-block volume is skipped immediately.
-This rejects **85% to 95%** of non-agricultural sub-chunk sections with zero voxel iteration overhead.
+En lugar de examinar $98,304$ coordenadas, `CropScanner` consulta la paleta de cada `LevelChunkSection` de $16 \times 16 \times 16$:
+1. `section.hasOnlyAir()`: Descarta sub-chunks vacíos en $0.0001\mu\text{s}$.
+2. `section.maybeHas(AgrarianCropRules::isCropBlock)`: Consulta la paleta. Si no hay cultivos, se descartan los 4,096 bloques.
+Esto rechaza entre un **85% y un 95%** de sub-chunks sin plantas agrícolas sin coste de iteración.
 
-### 2. 30-Day Stale Timestamp Pruning
+### 2. Purga de marcas temporales de más de 30 días
 $$\text{Max Timestamp Age} = 30\text{ days} \times 86,400\text{ s/day} \times 20\text{ ticks/s} = 51,840,000\text{ ticks}$$
-During periodic autosaves (`ServerLifecycleEvents.BEFORE_SAVE`), entries older than 30 real-time days are automatically pruned from memory and storage.
+Durante los guardados automáticos (`BEFORE_SAVE`), las entradas con más de 30 días reales se eliminan de memoria y disco.
 
 ---
 
 ## 💾 Persistencia de chunks y cero escrituras en disco
 
-1. **Decoupled World-Level Timestamping**: Chunk unload timestamps are stored in `ContinuumData` (`data/agrarian_reform_continuum.dat`), leaving `LevelChunk.unsaved` as `false`.
-2. **100% Read-Only Chunk Load Scanning**: Inspects block states via palette pre-filters without marking chunk dirty.
-3. **Conditional Block Mutations**: `level.setBlock()` is **only invoked when a crop actually advances** ($\Delta \text{age} > 0$). Otherwise, Minecraft skips writing to disk ($0\text{ Disk I/O}$).
+1. **Marcas desacopladas**: Se almacenan en `ContinuumData`, manteniendo el flag `LevelChunk.unsaved` en `false`.
+2. **Escaneo de lectura pura**: Inspecciona estados de bloques sin ensuciar el chunk.
+3. **Modificación condicional**: Solo se llama a `level.setBlock()` si hay crecimiento real ($\Delta \text{age} > 0$), ahorrando escrituras en disco ($0\text{ I/O de disco}$).
 
 ---
 

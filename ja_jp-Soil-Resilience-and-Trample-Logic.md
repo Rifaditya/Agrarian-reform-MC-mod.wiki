@@ -1,6 +1,6 @@
 # 👟 耕地耐久性と踏み荒らし保護メカニクス
 
-In vanilla Minecraft, farmland is as fragile as glass—a single light hop or sprint across crops turns tilled soil into coarse dirt and destroys the crop. **Agrarian Reform** implements **Soil Resilience**, treating farmland as a nurtured resource with realistic trample physics, bare-foot fast-fails, and selective player/pet entity gating.
+バニラのMinecraftでは耕地はガラスのように脆く、軽いジャンプやダッシュですぐに土に戻ってしまいます。**Agrarian Reform**は**土壌の弾力性**を導入し、現実的な衝撃判定、素足高速判定、保護エンティティ選別を実現します。
 
 ---
 
@@ -11,10 +11,10 @@ In vanilla Minecraft, farmland is as fragile as glass—a single light hop or sp
 | **Mixin Handler** | `net.instantgratification.agrarianreform.mixin.FarmlandBlockMixin` |
 | **Logic Helper** | `net.instantgratification.agrarianreform.util.GrowthHelper` |
 | **Soft Step Tags** | `#agrarian_reform:soft_step_boots`, `#c:boots/soft`, `minecraft:leather_boots` |
-| **Soft Step Enchants**| Feather Falling (`minecraft:feather_falling`) on feet slot |
+| **ソフトステップ付与** | 足装備スロットに落下耐性（`minecraft:feather_falling`） |
 | **Fall Distance Limit**| $\le 0.6\text{ meters}$ |
-| **Entity Gating Rule**| `agrarian_reform:trample_immunity_players_only` (Default: `false`) |
-| **Total Immunity Rule**| `agrarian_reform:total_trample_immunity` (Default: `false`) |
+| **対象エンティティ規則** | `agrarian_reform:trample_immunity_players_only`（デフォルト：`false`） |
+| **完全無効化規則** | `agrarian_reform:total_trample_immunity`（デフォルト：`false`） |
 
 ---
 
@@ -46,28 +46,28 @@ In vanilla Minecraft, farmland is as fragile as glass—a single light hop or sp
                                                                              Dirt!    Trample
 ```
 
-### 1. Protective Footwear & Enchantments
-* **Leather Boots & Tagged Boots**: Wearing leather boots or any boots tagged in `#agrarian_reform:soft_step_boots` or `#c:boots/soft` grants total trample immunity during walking, sprinting, and low-altitude jumping.
-* **Feather Falling**: Having any level of Feather Falling enchantment on footwear prevents farmland destruction during ordinary movement.
-* **Bare-Foot Fast-Fail**: If an entity has an empty feet slot (`getItemBySlot(EquipmentSlot.FEET).isEmpty()`), expensive enchantment iteration is bypassed immediately in $0.0001\mu\text{s}$.
+### 1. 防護装備とエンチャント
+* **革のブーツと登録靴**：革のブーツまたは`#agrarian_reform:soft_step_boots`タグ付きブーツを装備していると、歩行・走行・低ジャンプ時の踏み荒らしを完全防止します。
+* **落下耐性**：靴に付与された任意のレベルの落下耐性により、通常の移動中に耕地が破壊されるのを防ぎます。
+* **素足時の高速処理**：靴を履いていない場合、高負荷なNBTエンチャント確認を$0.0001\mu\text{s}$で直ちにスキップします。
 
-### 2. Velocity & Impact Distance
-Normal walking or running across farmland will **never** damage soil. However, dropping from a height greater than **0.6 meters** without Soft Step gear will trigger farmland trampling, preserving physical consequences for careless leaps.
+### 2. 落下速度と衝撃距離
+耕地上を通常通り歩いたり走ったりしても**絶対に土を傷めません**。ただし、保護具なしで**0.6メートル超**の高さから落下した場合は踏み荒らしが発生します。
 
-### 3. Player & Tamed Pet Entity Gating
-When `agrarian_reform:trample_immunity_players_only` is activated alongside `total_trample_immunity`:
-* **Players and Tamed Pets** (`TamableAnimal.isTame()` like wolves and cats) are granted 100% trample immunity.
-* **Hostile & Wild Mobs** (Zombies, Skeletons, Villagers, Wild Animals, Ravagers) still trample and destroy crops upon falling, preserving tactical farm defense mechanics.
+### 3. プレイヤーと飼育ペットの保護選別
+`agrarian_reform:trample_immunity_players_only`と`total_trample_immunity`を同時に有効にすると：
+* **プレイヤーと飼育ペット**（オオカミやネコなど）は100%踏み荒らしから保護されます。
+* **敵対モブや野生生物**（ゾンビ、スケルトン、村人、ラベジャー）は落下時に作物を踏み荒らし、防衛戦のゲーム性を維持します。
 
 ---
 
 ## ⚙️ GameRule コマンド操作
 
 ```bash
-# Enable total trample immunity for all entities
+# 全エンティティの耕地踏み荒らし完全無効化を有効にする
 /gamerule agrarian_reform:total_trample_immunity true
 
-# Restrict trample immunity strictly to players and tamed pets
+# 踏み荒らし無効化をプレイヤーと飼育ペットのみに限定する
 /gamerule agrarian_reform:total_trample_immunity true
 /gamerule agrarian_reform:trample_immunity_players_only true
 ```

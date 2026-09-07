@@ -1,12 +1,12 @@
 # 🎨 Estética y retroalimentación ambiental
 
-**Agrarian Reform** enriches the visual and auditory feedback of farming to make fields feel dynamic, responsive, and alive.
+**Agrarian Reform** enriquece las respuestas visuales y sonoras para que los campos agrícolas se sientan vivos y dinámicos.
 
 ---
 
 ## 🌾 Crujido ambiental de cultivos
 
-When players or entities walk through fully matured crops, the engine triggers physical crop rustle sound effects (`SoundEvents.GRASS_HIT`):
+Al caminar entre cultivos completamente maduros, el motor reproduce sonidos de crujido y roce de plantas (`SoundEvents.GRASS_HIT`):
 
 ```java
 if (isMaxAge && DynamicGameRuleManager.getBoolean(serverLevel, AgrarianGameRules.AMBIENT_CROP_RUSTLE)) {
@@ -20,24 +20,24 @@ if (isMaxAge && DynamicGameRuleManager.getBoolean(serverLevel, AgrarianGameRules
 }
 ```
 
-* **Pitch Variation**: Pitch varies dynamically between $0.8$ and $1.2$ to avoid auditory repetition.
-* **Debounce Throttle**: `SoundHelper` throttles sound triggers per entity ID to prevent audio clutter when running through dense fields.
+* **Variación de tono**: Varía dinámicamente entre $0.8$ y $1.2$ para evitar la repetición auditiva monótona.
+* **Filtro de saturación**: `SoundHelper` limita la activación por entidad para evitar saturación de sonido al correr.
 
 ---
 
 ## ✨ Partículas de vitalidad
 
-When a crop advances a growth stage (either natively, via rain growth acceleration, or via bone meal), **Happy Villager** green sparkles (`ParticleTypes.HAPPY_VILLAGER`) burst from the crop:
+Cuando un cultivo avanza de fase de crecimiento, emite partículas verdes de felicidad de aldeano (`ParticleTypes.HAPPY_VILLAGER`):
 
-* **Particle Count**: 3 particles per growth event.
-* **Spread Area**: $0.25\text{m} \times 0.25\text{m} \times 0.25\text{m}$ around block center.
-* **GameRule Control**: Toggle via `/gamerule agrarian_reform:ambient_vitality_particles false`.
+* **Cantidad de partículas**: 3 partículas por cada evento de crecimiento.
+* **Área de dispersión**: $0.25\text{m} \times 0.25\text{m} \times 0.25\text{m}$ alrededor del bloque.
+* **Control por GameRule**: Se desactiva con `/gamerule agrarian_reform:ambient_vitality_particles false`.
 
 ---
 
 ## 🌅 Humedad matutina visual
 
-Farmland rendering is updated subtly at sunrise to simulate morning dew across moist tilled soil, visually celebrating early morning harvests.
+El renderizado del suelo se ajusta sutilmente al amanecer para simular el rocío matinal sobre la tierra arada.
 
 ---
 

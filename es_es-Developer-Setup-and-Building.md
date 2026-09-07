@@ -1,22 +1,22 @@
 # 💻 Configuración de desarrollo y compilación
 
-This guide details environment requirements, Gradle build commands, multi-version anchor subprojects, and automated test execution for developers contributing to **Agrarian Reform**.
+Esta guía detalla los requisitos del entorno, comandos Gradle y pruebas automatizadas para desarrolladores de **Agrarian Reform**.
 
 ---
 
 ## 🛠️ Requisitos previos del entorno
 
-* **Java Development Kit**: JDK 25 (`release = 25`).
-* **Gradle Version**: Gradle 9.3+ (managed via Gradle Wrapper `./gradlew`).
+* **Kit de desarrollo Java**: JDK 25 (`release = 25`).
+* **Versión de Gradle**: Gradle 9.3+ (mediante el wrapper `./gradlew`).
 * **Fabric Loom**: Loom 1.15.5.
-* **Mappings**: Non-obfuscated Modern runtime (Mojang official mappings auto-handled natively).
-* **IDE**: IntelliJ IDEA 2025.3+ or Eclipse with Java 25 support.
+* **Mapeos**: Entorno moderno no ofuscado (mapeos oficiales de Mojang).
+* **IDE**: IntelliJ IDEA 2025.3+ o Eclipse compatible con Java 25.
 
 ---
 
 ## 🏗️ Estructura de subproyectos multiversión
 
-Agrarian Reform follows the strict **1 Jar 1 Version Law** with dedicated subproject folders per Minecraft version anchor:
+Agrarian Reform aplica la regla de **1 Jar 1 Version** con carpetas independientes por versión de Minecraft:
 
 ```
 Agrarian Reform/
@@ -29,42 +29,42 @@ Agrarian Reform/
     └── MC 26.3/
 ```
 
-### Building From Source
+### Compilación desde el código fuente
 
 ```bash
-# Clone the repository
+# Clonar el repositorio
 git clone https://github.com/Rifaditya/Agrarian-reform-MC-mod.git
 
-# Build MC 26.2 JAR
+# Compilar JAR para MC 26.2
 cd "Agrarian Reform v26.2/agrarian-reform"
 ./gradlew check test build --no-daemon
 
-# Build MC 26.3 JAR
+# Compilar JAR para MC 26.3
 cd "../../Agrarian Reform v26.3/agrarian-reform"
 ./gradlew check test build --no-daemon
 ```
 
-Compiled JARs (`agrarian-reform-2.2.18+26.2.jar` and `agrarian-reform-2.2.18+26.3.jar`) are automatically verified and archived into `Archive Jar of all versions/`.
+Los archivos JAR compilados se verifican y archivan en `Archive Jar of all versions/`.
 
 ---
 
 ## 🧪 Pruebas unitarias headless automatizadas
 
-Following the **Automated GameTest Verification Law**, headless test suites are executed during `./gradlew test` and `./gradlew check`:
+Las pruebas automáticas sin interfaz se ejecutan con `./gradlew test` y `./gradlew check`:
 
 1. **`ContinuumMathTest.java`**:
-   * Asserts offline time delta scaling across standard and modded growth curves.
-   * Asserts frozen multiplier ($-1 \to \text{effectiveDelta} = 0$).
-   * Asserts 30-day stale timestamp pruning ceiling ($51,840,000\text{ ticks}$).
-   * Asserts concentric Chebyshev hydration ring geometries ($r = \max(|dx|, |dz|)$).
+   * Verifica la escala de crecimiento offline en cultivos vainilla y de mods.
+   * Verifica la regla de congelación ($-1 \to \text{effectiveDelta} = 0$).
+   * Verifica la purga de marcas temporales de más de 30 días ($51,840,000\text{ ticks}$).
+   * Verifica la geometría concéntrica de anillos de Chebyshev ($r = \max(|dx|, |dz|)$).
 2. **`AgrarianConfigTest.java`**:
-   * Asserts default configuration schema invariants and version stability.
-   * Asserts multiplier hierarchy resolution (forced specific override, frozen, global fallback).
-   * Asserts modded crop discovery deduplication.
-   * Asserts thread-safe dirty-tracking state transitions.
+   * Verifica la estabilidad e invariantes del esquema de configuración.
+   * Verifica la resolución jerárquica de multiplicadores (específico, congelado, global).
+   * Verifica la deduplicación al descubrir nuevos cultivos.
+   * Verifica la seguridad de hilos en los estados de cambios pendientes.
 
 ```bash
-# Run all automated tests
+# Ejecutar todas las pruebas automáticas
 ./gradlew test
 ```
 
@@ -72,7 +72,7 @@ Following the **Automated GameTest Verification Law**, headless test suites are 
 
 ## 🔒 Cabecera de licencia obligatoria
 
-All Java source files must include the standard single-line copyright header:
+Todos los archivos de código Java deben incluir el encabezado de licencia estándar de una sola línea:
 
 ```java
 // Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3

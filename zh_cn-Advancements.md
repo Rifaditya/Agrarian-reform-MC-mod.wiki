@@ -1,26 +1,26 @@
 # 🏆 进度与游戏历程系统
 
-**Agrarian Reform** adheres to a clean, non-intrusive design philosophy. It does **not** register custom advancement popups or custom advancement JSON files (`data/agrarian_reform/advancements/`), ensuring your HUD remains uncluttered and free of redundant achievement notifications.
+**Agrarian Reform** 遵循纯净、非侵入式的设计理念。模组**不会**注册任何自定义进度弹窗或自定义进度 JSON 文件 (`data/agrarian_reform/advancements/`)，确保您的 HUD 界面整洁清爽，免受冗余成就提示的干扰。
 
 ---
 
 ## 🌾 与原版“农牧业”进度树的自然交互
 
-Because Agrarian Reform enhances vanilla agriculture using standard block states, fluid interactions, and item tags, all vanilla **Husbandry** advancements progress naturally as you farm:
+由于 Agrarian Reform 基于原版标准方块状态、流体交互及物品标签对农业机制进行增强，所有原版**“农牧业”**进度树中的成就都会在农作过程中自然达成：
 
-| Vanilla Advancement | Trigger Condition | Agrarian Reform Interaction |
+| 原版进度 | 触发条件 | Agrarian Reform 交互表现 |
 | :--- | :--- | :--- |
-| **A Seedy Place** | Plant any agricultural seed on farmland. | Functions normally when sowing crops or using seeds to cultivate grass on dirt (`seeds_grow_grass`). |
-| **A Balanced Diet** | Consume all edible food items. | Harvested crops from right-click harvesting (`right_click_harvest`) qualify natively. |
-| **A Serious Dedication** | Fully use up a Hoe or obtain a Netherite Hoe. | Soil resilience and Soft Step mechanics protect farmland from unnecessary tilling rework. |
+| **种子的秘密** | 在耕地上播种任意农作物种子。 | 在播种作物或使用种子在泥土上培养草方块 (`seeds_grow_grass`) 时均可正常触发。 |
+| 均衡饮食 | 食用所有可食用的食物物品。 | 通过右键收获 (`right_click_harvest`) 获得的作物天生符合统计条件。 |
+| 终极奉献 | 用尽一把锄头或获得一把下界合金锄。 | 土壤韧性与软步机制能有效避免耕地被意外踩坏，减少不必要的重复翻耕劳作。 |
 
 ---
 
 ## ⚙️ 真实代码技术验证
 
 * **Data Pack Path**: `src/main/resources/data/agrarianreform/`
-* **Registered Advancement JSONs**: `0` (Zero custom advancement files)
-* **Design Track**: Instant Gratification & Vanilla Outsider Collections (Pastoral Immersion)
+* **注册的进度 JSON 数量**：`0`（零自定义进度文件）
+* **设计定位**：即时满足与原版拓展集合（田园沉浸体验）
 
 ---
 

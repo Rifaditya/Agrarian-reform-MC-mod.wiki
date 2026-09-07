@@ -1,6 +1,6 @@
 # 🌿 Pflanzenregister und universelle Feldfrüchte
 
-**Agrarian Reform** features a zero-configuration **Universal Crop Auto-Population Engine** (`AgrarianCropRules.java`) powered by an $O(1)$ fast-fail identity cache. Any vanilla or third-party modded crop is automatically discovered, registered for offline Continuum simulation, and granted dedicated GameRule multiplier tuning without requiring manual datapack configuration.
+**Agrarian Reform** bietet ein konfigurationsfreies **Pflanzen-Erkennungssystem** (`AgrarianCropRules.java`) mit $O(1)$-Cache. Alle Vanilla- und Mod-Pflanzen werden automatisch registriert, für Offline-Wachstum vorbereitet und mit Spielregeln versehen.
 
 ---
 
@@ -30,15 +30,15 @@
 
 ## 📊 Index unterstützter Pflanzen und Wachstumsstufen
 
-| Category | Java Class Target / Tag | Vanilla Examples | Average Ticks / Stage | Continuum Catch-up | Universal Bone Meal |
+| Kategorie | Java-Klasse / Tag | Vanilla-Beispiele | Durchschnittstakt / Stufe | Kontinuum-Wachstum | Knochenmehl |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Standard Crops** | `CropBlock`, `#c:crops` | Wheat, Carrots, Potatoes, Beetroots | $\sim 6,241\text{ ticks}$ | ✅ Yes (Throttled Queue) | Vanilla Native |
-| **Tall Stalks** | `SugarCaneBlock`, `CactusBlock` | Sugar Cane, Cactus | $1,365\text{ ticks}$ | ✅ Yes (Height capped 3) | ✅ Extended Support |
-| **Nether Flora** | `NetherWartBlock` | Nether Wart | $13,650\text{ ticks}$ | ✅ Yes (Stage 0 $\to$ 3) | ✅ Extended Support |
-| **Stem & Pod Crops**| `CocoaBlock`, `SweetBerryBushBlock`| Cocoa Beans, Sweet Berries | $6,825\text{ ticks}$ | ✅ Yes (Stage 0 $\to$ 2/3) | ✅ Extended Support |
-| **Vines & Foliage** | `VineBlock` | Vines | Variable | ✅ Yes (Downward spread) | ✅ Extended Support |
-| **Trees & Saplings**| `SaplingBlock` | Oak, Spruce, Birch, Cherry Saplings | $95,550\text{ ticks}$ | ✅ Yes (Tree advance) | Vanilla Native |
-| **Modded Agriculture**| Any `#c:crops` or `AgeBlock` | Farmer's Delight, Mystical Agriculture | Configurable | ✅ Yes (Scaled delta) | Dynamic / Extended |
+| **Standardpflanzen** | `CropBlock`, `#c:crops` | Weizen, Karotten, Kartoffeln, Rote Bete | $\sim 6,241\text{ Ticks}$ | ✅ Ja (Gedrosselt) | Vanilla |
+| **Hohe Halme** | `SugarCaneBlock`, `CactusBlock` | Zuckerrohr, Kaktus | $1,365\text{ Ticks}$ | ✅ Ja (Höhe max 3) | ✅ Erweitert |
+| **Netherflora** | `NetherWartBlock` | Netherwarze | $13,650\text{ Ticks}$ | ✅ Ja (Stufe 0 $\to$ 3) | ✅ Erweitert |
+| **Hülsen & Beeren** | `CocoaBlock`, `SweetBerryBushBlock` | Kakaobohnen, Süßbeeren | $6,825\text{ Ticks}$ | ✅ Ja (Stufe 0 $\to$ 2/3) | ✅ Erweitert |
+| **Ranken & Efeu** | `VineBlock` | Ranken | Variabel | ✅ Ja (Ausbreitung abwärts) | ✅ Erweitert |
+| **Bäume & Setzlinge** | `SaplingBlock` | Eichen-, Fichten-, Birken-, Kirschsetzlinge | $95,550\text{ Ticks}$ | ✅ Ja (Baumwachstum) | Vanilla |
+| **Mod-Landwirtschaft** | Jedes `#c:crops` oder `AgeBlock` | Farmer's Delight, Mystical Agriculture | Konfigurierbar | ✅ Ja (Skaliertes Delta) | Dynamisch / Erweitert |
 
 ---
 
@@ -62,10 +62,10 @@ public static int getEffectiveGrowthMultiplier(Level level, Block block) {
 }
 ```
 
-### 🔄 Runtime Discovery & Mod Removal Resilience
+### 🔄 Dynamische Erkennung und Robustheit bei Mod-Entfernung
 
-1. **Mid-Game Dynamic Discovery**: `AgrarianCropRules` hooks into random ticks, Continuum chunk loading sweeps, and block interaction events. When a previously unregistered modded crop is loaded or interacted with mid-session, it is discovered on-the-fly, registered into the $O(1)$ block cache, and given a dynamic GameRule with zero reload latency.
-2. **Mod Removal & Zero-Crash Safety**: Dynamic crop rules and caches rely strictly on standard Minecraft `Identifier` strings (`namespace:path`) rather than direct compiled class types. When a crop mod is uninstalled, `AgrarianCropRules.isCropBlock` safely ignores missing blocks, producing **0 `ClassNotFoundException` or `NoClassDefFoundError` crashes**.
+1. **Erkennung im Spiel**: `AgrarianCropRules` fängt Zufallsticks, Chunk-Ladevorgänge und Aktionen ab. Neue Mod-Pflanzen werden sofort erfasst, im $O(1)$-Cache gespeichert und ohne Neustart bereitgestellt.
+2. **Sicherheit bei Mod-Entfernung**: Regeln und Caches nutzen reine `Identifier`-Strings (`namespace:path`). Wird eine Mod deinstalliert, werden fehlende Blöcke ignoriert – **ohne Abstürze oder `ClassNotFoundException`**.
 
 ---
 

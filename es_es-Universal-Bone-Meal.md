@@ -1,6 +1,6 @@
 # 🦴 Polvo de hueso universal
 
-**Universal Bone Meal** expands Bone Meal functionality across all plant types, allowing players to fertilize non-natively bonemealable plants.
+**Polvo de hueso universal** amplía la funcionalidad del polvo de hueso a todas las plantas que no lo admitían de forma nativa.
 
 ---
 
@@ -9,19 +9,19 @@
 | Property | Value |
 | :--- | :--- |
 | **Handler Class** | `net.instantgratification.agrarianreform.AgrarianReformFabric` |
-| **Trigger Item** | Bone Meal (`minecraft:bone_meal`) |
-| **Target Plants** | Sugar Cane, Cactus, Nether Wart, Vines, Lily Pads, Cactus, Small Flowers |
+| **Objeto detonante** | Polvo de hueso (`minecraft:bone_meal`) |
+| **Plantas objetivo** | Caña de azúcar, cactus, verruga del Nether, lianas, nenúfares, flores pequeñas |
 | **GameRule Toggle** | `agrarian_reform:universal_bonemeal` (Default: `true`) |
 
 ---
 
 ## 🌿 Fertilización extendida de plantas
 
-In vanilla Minecraft, bone meal cannot be used on plants like Sugar Cane, Cacti, or Nether Wart. **Agrarian Reform** lifts these restrictions:
+En Minecraft vanilla, el polvo de hueso no funciona en cañas, cactus ni verrugas. **Agrarian Reform** elimina estas restricciones:
 
-* **Sugar Cane & Cactus**: Using bone meal on a sugar cane or cactus block advances its age property by **+1 to +3 stages**, accelerating stalk growth up to the 3-block height limit.
-* **Nether Wart**: Bone meal applied to nether crops advances its growth age stage towards maturity (Age 3).
-* **Vines & Small Plants**: Bone meal forces downward growth or multiplication of foliage.
+* **Caña de azúcar y cactus**: El polvo de hueso avanza de **+1 a +3 fases**, acelerando el tallo hasta los 3 bloques de altura.
+* **Verruga del Nether**: Aplicar polvo de hueso avanza su crecimiento hacia la madurez (Fase 3).
+* **Lianas y plantas pequeñas**: Fuerza el crecimiento hacia abajo o multiplicación de follaje.
 
 ---
 

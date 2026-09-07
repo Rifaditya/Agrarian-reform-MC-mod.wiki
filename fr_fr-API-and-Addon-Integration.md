@@ -1,23 +1,23 @@
 # 🔌 Guide d'intégration API et création d'addons
 
-**Agrarian Reform** is designed for deep integration with **DasikLibrary** and open extension by third-party mod developers and datapack creators.
+**Agrarian Reform** est conçu pour une intégration fluide avec **DasikLibrary** et s'ouvre facilement aux mods et datapacks tiers.
 
 ---
 
 ## 📚 Dépendances de l'API DasikLibrary
 
-Agrarian Reform relies on **DasikLibrary** (`>=1.8.3`) for core infrastructure:
+Agrarian Reform s'appuie sur **DasikLibrary** (`>=1.8.3`) comme socle logiciel :
 
-| DasikLibrary API Module | Used In Agrarian Reform | Purpose |
+| Module de l'API DasikLibrary | Utilisation dans le mod | Rôle |
 | :--- | :--- | :--- |
-| `DynamicGameRuleManager` | `AgrarianGameRules.java`, `AgrarianCropRules.java` | Registers namespaced dynamic GameRules cleanly with GSON sync and live world storage. |
-| `ConfigHelper` | `AgrarianConfig.java` | Loads and saves versioned JSON global configuration templates with schema migrations. |
+| `DynamicGameRuleManager` | `AgrarianGameRules.java`, `AgrarianCropRules.java` | Enregistre les GameRules dynamiques avec synchronisation GSON et persistance dans le monde. |
+| `ConfigHelper` | `AgrarianConfig.java` | Charge et sauvegarde les modèles de configuration JSON avec migrations. |
 
 ---
 
 ## 🌾 Façade publique AgrarianCropRules
 
-Third-party mods can programmatically query Agrarian Reform's crop cache and growth math:
+Les mods tiers peuvent interroger par code le cache des cultures et les calculs de croissance :
 
 ```java
 // Check if a block is recognized as an agricultural crop
@@ -34,8 +34,8 @@ boolean maxAge = AgrarianCropRules.isMaxAge(blockState);
 
 ## 🏷️ Intégrations de tags de datapacks personnalisés
 
-### 1. Soft Step Footwear Tag (`#agrarian_reform:soft_step_boots`)
-Add custom armor items or boots to protect farmland from trampling:
+### 1. Balise de chaussures Pas feutré (`#agrarian_reform:soft_step_boots`)
+Ajoutez des bottes pour protéger les terres labourées du piétinement :
 
 `data/agrarian_reform/tags/item/soft_step_boots.json`:
 ```json
@@ -48,8 +48,8 @@ Add custom armor items or boots to protect farmland from trampling:
 }
 ```
 
-### 2. Continuum Plants Tag (`#agrarian_reform:continuum_plants` & `#c:crops`)
-Explicitly register custom plants with The Continuum offline growth simulator:
+### 2. Balise des plantes du Continuum (`#agrarian_reform:continuum_plants` & `#c:crops`)
+Enregistrez explicitement des plantes dans le simulateur de croissance hors ligne Continuum :
 
 `data/agrarian_reform/tags/block/continuum_plants.json`:
 ```json

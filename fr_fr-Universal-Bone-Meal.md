@@ -1,6 +1,6 @@
 # 🦴 Poudre d'os universelle
 
-**Universal Bone Meal** expands Bone Meal functionality across all plant types, allowing players to fertilize non-natively bonemealable plants.
+**Poudre d'os universelle** étend l'action de la poudre d'os à toutes les plantes qui n'étaient pas compatibles nativement.
 
 ---
 
@@ -9,19 +9,19 @@
 | Property | Value |
 | :--- | :--- |
 | **Handler Class** | `net.instantgratification.agrarianreform.AgrarianReformFabric` |
-| **Trigger Item** | Bone Meal (`minecraft:bone_meal`) |
-| **Target Plants** | Sugar Cane, Cactus, Nether Wart, Vines, Lily Pads, Cactus, Small Flowers |
+| **Objet déclencheur** | Poudre d'os (`minecraft:bone_meal`) |
+| **Plantes cibles** | Canne à sucre, cactus, verrues du Nether, lianes, nénuphars, fleurs |
 | **GameRule Toggle** | `agrarian_reform:universal_bonemeal` (Default: `true`) |
 
 ---
 
 ## 🌿 Fertilisation étendue des plantes
 
-In vanilla Minecraft, bone meal cannot be used on plants like Sugar Cane, Cacti, or Nether Wart. **Agrarian Reform** lifts these restrictions:
+Dans Minecraft vanilla, la poudre d'os ne fonctionne pas sur la canne à sucre ou les verrues. **Agrarian Reform** lève ces blocages :
 
-* **Sugar Cane & Cactus**: Using bone meal on a sugar cane or cactus block advances its age property by **+1 to +3 stages**, accelerating stalk growth up to the 3-block height limit.
-* **Nether Wart**: Bone meal applied to nether crops advances its growth age stage towards maturity (Age 3).
-* **Vines & Small Plants**: Bone meal forces downward growth or multiplication of foliage.
+* **Canne à sucre & Cactus** : La poudre d'os fait progresser la plante de **+1 à +3 stades**, accélérant la pousse jusqu'à 3 blocs.
+* **Verrue du Nether** : Appliquer de la poudre d'os accélère le mûrissement vers le stade maximal 3.
+* **Lianes & Petites plantes** : Stimule la multiplication et la descente du feuillage.
 
 ---
 

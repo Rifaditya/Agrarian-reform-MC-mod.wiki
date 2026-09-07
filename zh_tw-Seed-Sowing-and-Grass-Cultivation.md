@@ -1,6 +1,6 @@
 # 🌱 播種與草方塊培植機制
 
-**Seed Sowing & Grass Cultivation** provides a natural, pastoral method for restoring bare dirt into lush grass blocks using agricultural seeds.
+**播種與草方塊培育** 為玩家提供了一種自然田園的方式，透過消耗農作物種子將裸露的泥土直接轉化為茂盛的草方塊。
 
 ---
 
@@ -9,21 +9,21 @@
 | Property | Value |
 | :--- | :--- |
 | **Handler Class** | `net.instantgratification.agrarianreform.AgrarianReformFabric` |
-| **Trigger Item** | Any item matching `c:seeds` tag (Wheat Seeds, Melon Seeds, Pumpkin Seeds, Beetroot Seeds) |
+| **觸發物品** | 任何符合 `c:seeds` 標籤的物品（小麥種子、西瓜種子、南瓜種子、甜菜種子等） |
 | **Target Block** | Dirt (`minecraft:dirt`) |
-| **Result** | Consumes 1 seed, transforms dirt block into Grass Block (`minecraft:grass_block`) |
+| **產生結果** | 消耗 1 顆種子，將泥土方塊轉換為草方塊 (`minecraft:grass_block`) |
 | **GameRule Toggle** | `agrarian_reform:seeds_grow_grass` (Default: `true`) |
 
 ---
 
 ## 🌾 工作流與遊戲機制
 
-In vanilla Minecraft, spreading grass blocks across bare dirt patches requires waiting for adjacent grass blocks to slowly spread or obtaining silk touch tools.
+在原版 Minecraft 中，在裸露泥土上鋪展草方塊需要漫長等待鄰近草方塊蔓延，或必須依靠絲綢之觸工具。
 
 With **Agrarian Reform**:
-1. Hold any agricultural seed in your main hand or off-hand.
-2. Right-click on a standard **Dirt** block.
-3. The seed is consumed, and the block immediately converts to a **Grass Block** with subtle grass placement sounds and particle effects.
+1. 主手或副手手持任意農作物種子。
+2. 右鍵點擊普通的**泥土**方塊。
+3. 消耗 1 顆種子，該泥土方塊立即變為**草方塊**，並伴隨細緻的草地音效與綠色粒子效果。
 
 ```
        [ Dirt Block ] + [ Wheat Seed ] ──(Right-Click)──> [ Grass Block ] (1 Seed Consumed)

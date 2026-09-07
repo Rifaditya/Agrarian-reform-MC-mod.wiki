@@ -1,6 +1,6 @@
 # 🌿 作物レジストリと汎用作物自動検出エンジン
 
-**Agrarian Reform** features a zero-configuration **Universal Crop Auto-Population Engine** (`AgrarianCropRules.java`) powered by an $O(1)$ fast-fail identity cache. Any vanilla or third-party modded crop is automatically discovered, registered for offline Continuum simulation, and granted dedicated GameRule multiplier tuning without requiring manual datapack configuration.
+**Agrarian Reform**には、$O(1)$高速キャッシュを活用した設定不要の**全作物自動検出エンジン**（`AgrarianCropRules.java`）が備わっています。バニラやMODの作物を自動的に検知し、オフライン成長に対応させ、専用GameRuleを生成します。
 
 ---
 
@@ -30,15 +30,15 @@
 
 ## 📊 サポート対象植物一覧と成長ステージ数学
 
-| Category | Java Class Target / Tag | Vanilla Examples | Average Ticks / Stage | Continuum Catch-up | Universal Bone Meal |
+| 分類 | Java対象クラス / タグ | バニラでの代表例 | 1段階の平均ティック数 | オフライン追いつき | 骨粉機能拡張 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Standard Crops** | `CropBlock`, `#c:crops` | Wheat, Carrots, Potatoes, Beetroots | $\sim 6,241\text{ ticks}$ | ✅ Yes (Throttled Queue) | Vanilla Native |
-| **Tall Stalks** | `SugarCaneBlock`, `CactusBlock` | Sugar Cane, Cactus | $1,365\text{ ticks}$ | ✅ Yes (Height capped 3) | ✅ Extended Support |
-| **Nether Flora** | `NetherWartBlock` | Nether Wart | $13,650\text{ ticks}$ | ✅ Yes (Stage 0 $\to$ 3) | ✅ Extended Support |
-| **Stem & Pod Crops**| `CocoaBlock`, `SweetBerryBushBlock`| Cocoa Beans, Sweet Berries | $6,825\text{ ticks}$ | ✅ Yes (Stage 0 $\to$ 2/3) | ✅ Extended Support |
-| **Vines & Foliage** | `VineBlock` | Vines | Variable | ✅ Yes (Downward spread) | ✅ Extended Support |
-| **Trees & Saplings**| `SaplingBlock` | Oak, Spruce, Birch, Cherry Saplings | $95,550\text{ ticks}$ | ✅ Yes (Tree advance) | Vanilla Native |
-| **Modded Agriculture**| Any `#c:crops` or `AgeBlock` | Farmer's Delight, Mystical Agriculture | Configurable | ✅ Yes (Scaled delta) | Dynamic / Extended |
+| **一般作物** | `CropBlock`, `#c:crops` | 小麦、ニンジン、ジャガイモ、ビートルート | $\sim 6,241\text{ ティック}$ | ✅ 対応（分散処理） | バニラ標準 |
+| **高茎植物** | `SugarCaneBlock`, `CactusBlock` | サトウキビ、サボテン | $1,365\text{ ティック}$ | ✅ 対応（最大3段） | ✅ 拡張対応 |
+| **ネザー植物** | `NetherWartBlock` | ネザーウォート | $13,650\text{ ティック}$ | ✅ 対応（段階0 $\to$ 3） | ✅ 拡張対応 |
+| **果実・低木** | `CocoaBlock`, `SweetBerryBushBlock` | カカオ豆、スイートベリー | $6,825\text{ ティック}$ | ✅ 対応（段階0 $\to$ 2/3） | ✅ 拡張対応 |
+| **ツタ・植物** | `VineBlock` | ツタ | 変動 | ✅ 対応（下方拡散） | ✅ 拡張対応 |
+| **樹木・苗木** | `SaplingBlock` | オーク、トウヒ、シラカバ、桜の苗木 | $95,550\text{ ティック}$ | ✅ 対応（成木へ成長） | バニラ標準 |
+| **MOD農業作物** | `#c:crops` または `AgeBlock` | Farmer's Delight、Mystical Agriculture | 設定可能 | ✅ 対応（等比進行） | 動的 / 拡張対応 |
 
 ---
 
@@ -62,10 +62,10 @@ public static int getEffectiveGrowthMultiplier(Level level, Block block) {
 }
 ```
 
-### 🔄 Runtime Discovery & Mod Removal Resilience
+### 🔄 実行時検出とMOD削除時の安全性
 
-1. **Mid-Game Dynamic Discovery**: `AgrarianCropRules` hooks into random ticks, Continuum chunk loading sweeps, and block interaction events. When a previously unregistered modded crop is loaded or interacted with mid-session, it is discovered on-the-fly, registered into the $O(1)$ block cache, and given a dynamic GameRule with zero reload latency.
-2. **Mod Removal & Zero-Crash Safety**: Dynamic crop rules and caches rely strictly on standard Minecraft `Identifier` strings (`namespace:path`) rather than direct compiled class types. When a crop mod is uninstalled, `AgrarianCropRules.isCropBlock` safely ignores missing blocks, producing **0 `ClassNotFoundException` or `NoClassDefFoundError` crashes**.
+1. **ゲーム中の動的検出**：`AgrarianCropRules`はランダムティックやチャンク読み込みを監視します。新たに出現したMOD作物をその場で検出し、$O(1)$キャッシュに登録してGameRuleを即座に生成します。
+2. **MOD削除時のクラッシュ防止**：動的ルールとキャッシュは標準の`Identifier`文字列（`namespace:path`）のみを保持します。MOD削除時も該当ブロックを安全にスキップし、**クラッシュや`ClassNotFoundException`は一切発生しません**。
 
 ---
 

@@ -1,79 +1,79 @@
 # ⚖️ Vollständige GameRules-Referenz
 
-All configuration parameters in **Agrarian Reform** are registered as native Minecraft GameRules under the namespaced category **Agrarian Reform** (`agrarian_reform:*`), managed via DasikLibrary's `DynamicGameRuleManager`. World-specific settings are permanently saved within each world's `level.dat` and can be edited in-game or through server commands.
+Alle Konfigurationsparameter von **Agrarian Reform** sind als native Minecraft-Spielregeln unter der Kategorie **Agrarian Reform** (`agrarian_reform:*`) registriert und werden über den `DynamicGameRuleManager` der DasikLibrary verwaltet. Sie werden in der `level.dat` gespeichert und können im Spiel oder über die Serverkonsole angepasst werden.
 
 ---
 
 ## 📊 Tabelle statischer GameRules
 
-| GameRule Key | Type | Default | Valid Range | Sided Execution | Description |
+| Spielregel-Schlüssel | Typ | Standard | Gültiger Bereich | Ausführung | Beschreibung |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `agrarian_reform:hydration_source_range` | Integer | `8` | `0` to `32` | Server & Client | Radius (in blocks) a still water source block hydrates farmland via Chebyshev rings. |
-| `agrarian_reform:hydration_flowing_range` | Integer | `4` | `0` to `32` | Server & Client | Radius (in blocks) flowing water provides capillary hydration to farmland. |
-| `agrarian_reform:pure_water_hydration_only` | Boolean | `false` | `true` / `false` | Server & Client | When enabled, waterlogged blocks and fluid cauldrons are ignored; only pure water blocks hydrate farmland. |
-| `agrarian_reform:rain_growth_acceleration` | Integer | `1` | `0` to `10` | Server | Extra growth stages awarded to sky-exposed crops during rain storms per random tick. |
-| `agrarian_reform:growth_biodiversity_bonus`| Boolean | `true` | `true` / `false` | Server | Grants a +10% growth probability bonus when different crop types are planted adjacently. |
-| `agrarian_reform:total_trample_immunity` | Boolean | `false` | `true` / `false` | Server | Grants 100% immunity against farmland trample destruction from falling/jumping entities. |
-| `agrarian_reform:trample_immunity_players_only` | Boolean | `false` | `true` / `false` | Server | When enabled alongside Total Trample Immunity, only players and tamed pets receive protection; hostile/wild mobs still trample soil. |
-| `agrarian_reform:always_wet_farmland` | Boolean | `false` | `true` / `false` | Server & Client | Forces all farmland blocks to maintain moisture level 7 permanently without water proximity. |
-| `agrarian_reform:seeds_grow_grass` | Boolean | `true` | `true` / `false` | Server & Client | Right-clicking a dirt block with agricultural seeds consumes the seed and converts the block to grass. |
-| `agrarian_reform:right_click_harvest` | Boolean | `true` | `true` / `false` | Server & Client | Right-clicking a mature crop harvests its drops and automatically replants it at age 0 with main-hand debouncing. |
-| `agrarian_reform:universal_bonemeal` | Boolean | `true` | `true` / `false` | Server & Client | Accelerates growth on non-natively bonemealable plants (Cactus, Sugar Cane, Nether Wart, Vines). |
-| `agrarian_reform:global_growth_multiplier` | Integer | `100` | `0` to `2147483647` | Server | Global speed multiplier percentage for all crop random ticks and Continuum offline growth (0 = off, 100 = 1x vanilla). |
-| `agrarian_reform:ambient_crop_rustle` | Boolean | `true` | `true` / `false` | Client | Plays ambient rustling audio feedback when moving through crops or upon growth stage progression. |
-| `agrarian_reform:ambient_vitality_particles`| Boolean | `true` | `true` / `false` | Client | Emits subtle Happy Villager vitality sparkle particles upon successful growth stage transitions. |
-| `agrarian_reform:debug_mode` | Boolean | `false` | `true` / `false` | Server | Enables verbose diagnostic logging in server logs for crop ticks and continuum catch-up. **Transient: resets to `false` on restart.** |
+| `agrarian_reform:hydration_source_range` | Integer | `8` | `0` bis `32` | Server & Client | Bewässerungsradius (in Blöcken) für stehende Wasserquellen über Tschebyschow-Ringe. |
+| `agrarian_reform:hydration_flowing_range` | Integer | `4` | `0` bis `32` | Server & Client | Bewässerungsradius (in Blöcken) für fließendes Wasser. |
+| `agrarian_reform:pure_water_hydration_only` | Boolean | `false` | `true` / `false` | Server & Client | Wenn aktiv, werden durchtränkte Blöcke und Kessel ignoriert; nur reines Wasser bewässert Ackerland. |
+| `agrarian_reform:rain_growth_acceleration` | Integer | `1` | `0` bis `10` | Server | Zusätzliche Wachstumsstufen bei Regen für Pflanzen unter freiem Himmel pro Zufallstick. |
+| `agrarian_reform:growth_biodiversity_bonus`| Boolean | `true` | `true` / `false` | Server | Gewährt +10% Wachstums-Wahrscheinlichkeit, wenn verschiedene Pflanzenarten nebeneinander wachsen. |
+| `agrarian_reform:total_trample_immunity` | Boolean | `false` | `true` / `false` | Server | Verhindert das Zertrampeln von Ackerland durch springende oder fallende Einheiten zu 100%. |
+| `agrarian_reform:trample_immunity_players_only` | Boolean | `false` | `true` / `false` | Server | Schützt nur Spieler und Haustiere; wilde Mobs können Ackerland weiterhin zertrampeln. |
+| `agrarian_reform:always_wet_farmland` | Boolean | `false` | `true` / `false` | Server & Client | Hält alle Ackerböden dauerhaft auf Feuchtigkeitsstufe 7 ohne Wasserquellen. |
+| `agrarian_reform:seeds_grow_grass` | Boolean | `true` | `true` / `false` | Server & Client | Rechtsklick auf Erde mit Pflanzensamen verbraucht 1 Samen und verwandelt den Block in Gras. |
+| `agrarian_reform:right_click_harvest` | Boolean | `true` | `true` / `false` | Server & Client | Rechtsklick auf reife Feldfrüchte erntet sie ab und pflanzt sie auf Stufe 0 nach. |
+| `agrarian_reform:universal_bonemeal` | Boolean | `true` | `true` / `false` | Server & Client | Beschleunigt das Wachstum von Pflanzen wie Kakteen, Zuckerrohr, Netherwarzen und Ranken. |
+| `agrarian_reform:global_growth_multiplier` | Integer | `100` | `0` bis `2147483647` | Server | Globaler Wachstumsfaktor in Prozent für Zufallsticks und Kontinuum-Offline-Wachstum (100 = 1x Vanilla). |
+| `agrarian_reform:ambient_crop_rustle` | Boolean | `true` | `true` / `false` | Client | Spielt Raschelgeräusche beim Durchqueren von Feldern oder beim Wachstumsfortschritt ab. |
+| `agrarian_reform:ambient_vitality_particles`| Boolean | `true` | `true` / `false` | Client | Erzeugt grüne Dorfbewohner-Glückspartikel bei erfolgreichem Erreichen einer neuen Wachstumsstufe. |
+| `agrarian_reform:debug_mode` | Boolean | `false` | `true` / `false` | Server | Aktiviert detaillierte Diagnose-Logs in der Serverkonsole. **Flüchtig: wird beim Neustart auf `false` gesetzt.** |
 
 ---
 
 ## 🌾 Dynamische GameRules für individuelle Feldfrüchte
 
-Whenever a new modded or vanilla crop is discovered in the world or registered via data packs, **Agrarian Reform** dynamically registers a dedicated GameRule formatted as:
+Sobald eine neue Nutzpflanze in der Welt entdeckt oder via Datapack registriert wird, erstellt **Agrarian Reform** dynamisch eine Spielregel:
 
 $$\text{GameRule Key} = \text{agrarian\_reform:growth\_}\langle \text{namespace} \rangle\text{\_}\langle \text{path} \rangle$$
 
 ### Resolution Hierarchy:
-1. **Specific Crop Override ($> 0$)**: If set to a positive integer (e.g. `200`), the crop grows at that exact rate (200% = 2x speed), bypassing the global multiplier.
-2. **Frozen / Disabled State ($-1$)**: If set to `-1`, growth ticks for that specific crop are completely frozen (0% speed), producing zero extra ticks and zero Continuum catch-up delta.
-3. **Global Multiplier Fallback ($0$)**: If set to `0` (default), the crop automatically inherits the global `agrarian_reform:global_growth_multiplier`.
+1. **Pflanzenspezifischer Faktor ($> 0$)**: Eine positive Zahl (z. B. `200`) legt die genaue Geschwindigkeit fest (200% = 2x).
+2. **Eingefrorener Status ($-1$)**: Bei `-1` ist das Wachstum der Pflanze komplett gestoppt (0%).
+3. **Globaler Standardwert ($0$)**: Bei `0` erbt die Pflanze automatisch den globalen Wachstumsfaktor.
 
 ```bash
-# Set wheat to grow at 3x speed
+# Weizen auf dreifache Wachstumsgeschwindigkeit setzen
 /gamerule agrarian_reform:growth_minecraft_wheat 300
 
-# Freeze sugar cane growth completely
+# Wachstum von Zuckerrohr komplett einfrieren
 /gamerule agrarian_reform:growth_minecraft_sugar_cane -1
 
-# Reset carrots to inherit the global multiplier
+# Karotten auf den globalen Wachstumsfaktor zurücksetzen
 /gamerule agrarian_reform:growth_minecraft_carrots 0
 ```
 
-### ⚡ Mid-Game Dynamic Registration (Zero Restart Required)
-* **On-Demand Instantiation**: When a player explores a new area, encounters a newly loaded modded chunk, or plants a modded seed mid-game, `AgrarianCropRules` detects the crop and instantiates its `GameRule` immediately on-the-fly.
-* **Instant Command Availability**: The new GameRule is instantly queryable and editable via `/gamerule` with full tab-completion without requiring a server reboot or game restart.
-* **Datapack Reload Parity**: Executing `/reload` mid-game triggers `DynamicRegistryScanner` to re-scan `BuiltInRegistries.BLOCK` and register any newly added datapack crop tags automatically.
+### ⚡ Dynamische Registrierung im laufenden Spiel (kein Neustart nötig)
+* **Bedarfsgerechte Erstellung**: Beim Entdecken oder Pflanzen neuer Mod-Sorten erstellt `AgrarianCropRules` sofort eine Spielregel.
+* **Sofortige Verfügbarkeit**: Die neue Regel kann sofort über `/gamerule` abgefragt und angepasst werden.
+* **Datapack-Neuladen**: `/reload` erfasst neu hinzugefügte Pflanzen-Tags aus Datapacks automatisch.
 
-### 🛡️ Mod Removal & Zero-Crash Dormancy Lifecycle
-* **100% Crash-Proof Decoupling**: Dynamic GameRules are identified purely using standard Strings and Vanilla `Identifier` keys (`"farmersdelight:tomatoes"`), with zero hardcoded class dependencies.
-* **Dormant / Passive State**: If a mod is uninstalled, Minecraft removes its in-world blocks. The corresponding GameRule becomes completely **dormant (idle)**—it executes zero queries, consumes zero CPU cycles, and will **never crash the game or corrupt chunk data**.
-* **Seamless Re-Installation Recovery**: If the player re-installs the mod later, the saved GameRule multiplier in `level.dat` and `config/agrarian-reform.json` is instantly recognized and restored.
+### 🛡️ Lebenszyklus bei Mod-Entfernung (absturzsicherer Ruhezustand)
+* **Vollständige Entkopplung**: Spielregeln nutzen Zeichenketten und Vanilla-`Identifier` ohne starre Klassenabhängigkeiten.
+* **Passiver Ruhezustand**: Wird eine Mod deinstalliert, verbleibt die Regel inaktiv im Hintergrund ohne CPU-Last oder Abstürze.
+* **Automatische Wiederherstellung**: Bei einer späteren Neuinstallation werden die gespeicherten Einstellungen sofort wieder aktiv.
 
 ---
 
 ## 🛠️ Beispiele für Administrationsbefehle
 
 ```bash
-# Query current water source range
+# Aktuellen Bewässerungsradius für Wasserquellen abfragen
 /gamerule agrarian_reform:hydration_source_range
 
-# Set water source range to 12 blocks
+# Bewässerungsradius von Wasserquellen auf 12 Blöcke setzen
 /gamerule agrarian_reform:hydration_source_range 12
 
-# Enable player-only trample immunity
+# Trampelschutz nur für Spieler und gezähmte Tiere aktivieren
 /gamerule agrarian_reform:total_trample_immunity true
 /gamerule agrarian_reform:trample_immunity_players_only true
 
-# Temporarily enable diagnostic debug logging
+# Diagnose-Logging temporär aktivieren
 /gamerule agrarian_reform:debug_mode true
 ```
 

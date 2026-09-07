@@ -1,6 +1,6 @@
 # 💻 Brigadier 指令與伺服器管理
 
-**Agrarian Reform** integrates seamlessly with Minecraft's Brigadier command engine and native `/gamerule` system.
+**Agrarian Reform** 與 Minecraft 的 Brigadier 指令引擎及原生 `/gamerule` 系統無縫整合。
 
 ---
 
@@ -8,39 +8,39 @@
 
 | Property | Value |
 | :--- | :--- |
-| **Command Engine** | Mojang Brigadier (`net.minecraft.commands`) |
+| **指令引擎** | Mojang Brigadier (`net.minecraft.commands`) |
 | **Primary Admin Entry**| `/gamerule agrarian_reform:<rule>` |
-| **Permission Level** | Level 2 (OP / Admin required for updates) |
-| **Tab Completion** | Dynamic tab completion for all namespaced rules |
+| **權限等級** | 2 級（修改設定需 OP / 管理員權限） |
+| **Tab 補全** | 所有命名空間規則均支援動態 Tab 補全 |
 
 ---
 
 ## 🛠️ 使用與管理設定範例
 
-### 1. Soil & Protection Controls
+### 1. 土壤與防護控制
 ```bash
-# Enable total trample immunity for relaxed gameplay
+# 開啟完全防踩踏保護，享受輕鬆遊戲
 /gamerule agrarian_reform:total_trample_immunity true
 
-# Re-enable realistic trample mechanics (Soft Step required)
+# 重新啟用擬真踩踏機制（需軟步裝備）
 /gamerule agrarian_reform:total_trample_immunity false
 ```
 
-### 2. Irrigation & Weather Tuning
+### 2. 灌溉與天氣微調
 ```bash
-# Expand water source block irrigation radius to 10 blocks
+# 將水源方塊灌溉半徑擴展至 10 格
 /gamerule agrarian_reform:hydration_source_range 10
 
-# Increase rain spurt growth acceleration to 2 extra stages per rain tick
+# 將雨露生長加速提升為每隨機刻額外增長 2 階段
 /gamerule agrarian_reform:rain_growth_acceleration 2
 ```
 
-### 3. Global Growth Speed Calibration
+### 3. 全域生長速度校準
 ```bash
-# Accelerate all crop growth to double speed (200%)
+# 將所有作物生長速度加速至雙倍 (200%)
 /gamerule agrarian_reform:global_growth_multiplier 200
 
-# Pause all crop growth world-wide (0%)
+# 暫停全球所有作物生長 (0%)
 /gamerule agrarian_reform:global_growth_multiplier 0
 ```
 

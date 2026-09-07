@@ -1,6 +1,6 @@
 # ⚡ Pengali Pertumbuhan Global & Penyetelan Per Tanaman
 
-The **Growth Multiplier Engine** allows server administrators and players to fine-tune the growth speed of agriculture worldwide or tailor specific growth curves per plant species.
+**Growth Multiplier Engine** memungkinkan pengelola server dan pemain menyesuaikan kecepatan panen global maupun mengatur kurva pertumbuhan per tanaman.
 
 ---
 
@@ -10,46 +10,46 @@ The **Growth Multiplier Engine** allows server administrators and players to fin
 | :--- | :--- |
 | **Global GameRule** | `agrarian_reform:global_growth_multiplier` |
 | **Dynamic Crop Rule** | `agrarian_reform:crop_growth_multiplier_<crop_id>` |
-| **Default Global** | `100` (100% Vanilla Baseline) |
-| **Valid Values** | `-1` (Frozen), `0` (Inherit Global / Off), `1` to `2147483647` |
-| **Optimization** | Max-Age Early-Break (aborts extra tick loop upon maturity) |
+| **Standar Global** | `100` (100% kecepatan standar vanilla) |
+| **Nilai Valid** | `-1` (Beku), `0` (Warisi Global), `1` sampai `2147483647` |
+| **Optimasi Performa** | Berhenti langsung saat matang (menghentikan loop ekstra begitu panen tiba) |
 
 ---
 
 ## 📐 Matematika Perhitungan & Resolusi Pengali
 
-The random tick loop intercepts plant growth via `BlockStateBaseMixin` and `GrowthHelper.handleRandomTick`:
+Loop random tick mencegat pertumbuhan tanaman melalui `BlockStateBaseMixin` dan `GrowthHelper.handleRandomTick`:
 
 ### 1. Hierarchy Resolution
-1. **Dynamic Specific Override ($> 0$)**: If a specific crop rule is set, it overrides the global multiplier.
-2. **Frozen / Disabled ($-1$ or Global $0$)**: Cancels random ticks and offline Continuum deltas completely ($0\%$ growth).
-3. **Inherit Global ($0$)**: Falls back to the global multiplier $M$.
+1. **Pengali Khusus ($> 0$)**: Mengabaikan pengali global untuk tanaman tertentu.
+2. **Dibekukan ($-1$ atau Global $0$)**: Membatalkan tick dan perhitungan offline sepenuhnya ($0\%$).
+3. **Mewarisi Global ($0$)**: Menggunakan pengali kecepatan global $M$.
 
-### 2. Slowed Growth ($0 < M < 100$)
-When $M < 100$, random ticks execute with a probability of $\frac{M}{100}$. For example, at $M = 50$, random growth ticks occur at **50% of vanilla speed**.
+### 2. Pertumbuhan Melambat ($0 < M < 100$)
+Saat $M < 100$, tick dieksekusi dengan peluang $\frac{M}{100}$ (misal $M = 50$ menghasilkan kecepatan **50% dari vanilla**).
 
 ### 3. Accelerated Growth ($M > 100$)
-When $M > 100$, the engine calculates guaranteed extra random tick runs $E$:
+Saat $M > 100$, sistem menghitung putaran tick tambahan $E$ yang dijamin terjadi:
 
 $$E = \left\lfloor \frac{M}{100} \right\rfloor - 1$$
 
-A fractional remainder check with probability $\text{rem} = M \pmod{100}$ awards an additional tick run.
+Pengecekan sisa fraksional $\text{rem} = M \pmod{100}$ memberi peluang tambahan putaran tick.
 
 ### 4. Max-Age Early-Break Optimization
-During accelerated loops (e.g. $M = 500$, executing 5 runs), `handleRandomTick` queries `AgrarianCropRules.isMaxAge(currentState)` after each run. The moment the crop reaches maximum maturity (e.g. Wheat Age 7), the loop terminates immediately, saving unnecessary block evaluations.
+Selama putaran cepat, sistem langsung berhenti seketika tanaman mencapai kematangan penuh untuk menghemat CPU.
 
 ---
 
 ## ⚠️ Konfigurasi & Perintah
 
 ```bash
-# Set global growth speed to 200% (Double speed)
+# Mengatur kecepatan global menjadi 200% (2x lebih cepat)
 /gamerule agrarian_reform:global_growth_multiplier 200
 
-# Override Wheat specifically to grow at 400%
+# Mengatur gandum secara khusus menjadi 400%
 /gamerule agrarian_reform:crop_growth_multiplier_wheat 400
 
-# Freeze Sugar Cane completely
+# Membekukan pertumbuhan tebu sepenuhnya
 /gamerule agrarian_reform:crop_growth_multiplier_sugar_cane -1
 ```
 

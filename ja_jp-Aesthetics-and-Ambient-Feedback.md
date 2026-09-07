@@ -1,12 +1,12 @@
 # 🎨 演出と環境フィードバック
 
-**Agrarian Reform** enriches the visual and auditory feedback of farming to make fields feel dynamic, responsive, and alive.
+**Agrarian Reform** は農業の視覚的・聴覚的フィードバックを豊かにし、農園に生命感をもたらします。
 
 ---
 
 ## 🌾 作物接触時の自然な擦れ音
 
-When players or entities walk through fully matured crops, the engine triggers physical crop rustle sound effects (`SoundEvents.GRASS_HIT`):
+プレイヤーやエンティティが成熟した作物を通り抜けると、作物のガサガサという擦れ音 (`SoundEvents.GRASS_HIT`) が発生します：
 
 ```java
 if (isMaxAge && DynamicGameRuleManager.getBoolean(serverLevel, AgrarianGameRules.AMBIENT_CROP_RUSTLE)) {
@@ -20,24 +20,24 @@ if (isMaxAge && DynamicGameRuleManager.getBoolean(serverLevel, AgrarianGameRules
 }
 ```
 
-* **Pitch Variation**: Pitch varies dynamically between $0.8$ and $1.2$ to avoid auditory repetition.
-* **Debounce Throttle**: `SoundHelper` throttles sound triggers per entity ID to prevent audio clutter when running through dense fields.
+* **ピッチの変化**：単調な繰り返しを防ぐため、ピッチは $0.8$ から $1.2$ の間で動的に変化します。
+* **再生頻度の制御**：密集した畑を疾走する際の音の重なりを防ぐため、エンティティごとに発音頻度を抑制します。
 
 ---
 
 ## ✨ 成長時の活力パーティクル
 
-When a crop advances a growth stage (either natively, via rain growth acceleration, or via bone meal), **Happy Villager** green sparkles (`ParticleTypes.HAPPY_VILLAGER`) burst from the crop:
+作物が成長段階を進めると、緑色の「村人の幸福」パーティクル (`ParticleTypes.HAPPY_VILLAGER`) が飛び散ります：
 
-* **Particle Count**: 3 particles per growth event.
-* **Spread Area**: $0.25\text{m} \times 0.25\text{m} \times 0.25\text{m}$ around block center.
-* **GameRule Control**: Toggle via `/gamerule agrarian_reform:ambient_vitality_particles false`.
+* **パーティクル数**：成長ごとに 3 個。
+* **発生範囲**：ブロック中心から $0.25\text{m} \times 0.25\text{m} \times 0.25\text{m}$。
+* **ゲームルールによる制御**：`/gamerule agrarian_reform:ambient_vitality_particles false` で無効化可能。
 
 ---
 
 ## 🌅 朝露の湿潤ビジュアル表現
 
-Farmland rendering is updated subtly at sunrise to simulate morning dew across moist tilled soil, visually celebrating early morning harvests.
+日の出時には耕地の色合いが朝露を含んだように変化し、朝の収穫を心地よく演出します。
 
 ---
 

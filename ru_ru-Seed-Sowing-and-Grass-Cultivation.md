@@ -1,6 +1,6 @@
 # 🌱 Посев семян и выращивание травы
 
-**Seed Sowing & Grass Cultivation** provides a natural, pastoral method for restoring bare dirt into lush grass blocks using agricultural seeds.
+**Посев семян и озеленение** предоставляет естественный способ превращения голой земли в сочные блоки дёрна с помощью сельскохозяйственных семян.
 
 ---
 
@@ -9,21 +9,21 @@
 | Property | Value |
 | :--- | :--- |
 | **Handler Class** | `net.instantgratification.agrarianreform.AgrarianReformFabric` |
-| **Trigger Item** | Any item matching `c:seeds` tag (Wheat Seeds, Melon Seeds, Pumpkin Seeds, Beetroot Seeds) |
+| **Предмет активации** | Любой предмет из тега `c:seeds` (семена пшеницы, тыквы, арбуза, свеклы) |
 | **Target Block** | Dirt (`minecraft:dirt`) |
-| **Result** | Consumes 1 seed, transforms dirt block into Grass Block (`minecraft:grass_block`) |
+| **Результат** | Расходует 1 семя, превращает землю в блок дёрна (`minecraft:grass_block`) |
 | **GameRule Toggle** | `agrarian_reform:seeds_grow_grass` (Default: `true`) |
 
 ---
 
 ## 🌾 Игровой процесс и механика
 
-In vanilla Minecraft, spreading grass blocks across bare dirt patches requires waiting for adjacent grass blocks to slowly spread or obtaining silk touch tools.
+В ванильном Minecraft для озеленения земли нужно долго ждать разрастания соседней травы или использовать шёлковое касание.
 
 With **Agrarian Reform**:
-1. Hold any agricultural seed in your main hand or off-hand.
-2. Right-click on a standard **Dirt** block.
-3. The seed is consumed, and the block immediately converts to a **Grass Block** with subtle grass placement sounds and particle effects.
+1. Возьмите любые семена культур в основную или вторую руку.
+2. Кликните ПКМ по обычному блоку **земли**.
+3. Семя расходуется, и блок мгновенно превращается в **дёрн** со звуком и частицами травы.
 
 ```
        [ Dirt Block ] + [ Wheat Seed ] ──(Right-Click)──> [ Grass Block ] (1 Seed Consumed)

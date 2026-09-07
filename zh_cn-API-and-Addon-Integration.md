@@ -1,23 +1,23 @@
 # 🔌 API 与附加模组集成指南
 
-**Agrarian Reform** is designed for deep integration with **DasikLibrary** and open extension by third-party mod developers and datapack creators.
+**Agrarian Reform** 深度整合了 **DasikLibrary**，并为第三方模组开发者与数据包创作者提供了开放的拓展接口。
 
 ---
 
 ## 📚 DasikLibrary API 前置依赖
 
-Agrarian Reform relies on **DasikLibrary** (`>=1.8.3`) for core infrastructure:
+Agrarian Reform 依赖 **DasikLibrary** (`>=1.8.3`) 构建底层核心架构：
 
-| DasikLibrary API Module | Used In Agrarian Reform | Purpose |
+| DasikLibrary API 模块 | 在 Agrarian Reform 中的应用 | 用途 |
 | :--- | :--- | :--- |
-| `DynamicGameRuleManager` | `AgrarianGameRules.java`, `AgrarianCropRules.java` | Registers namespaced dynamic GameRules cleanly with GSON sync and live world storage. |
-| `ConfigHelper` | `AgrarianConfig.java` | Loads and saves versioned JSON global configuration templates with schema migrations. |
+| `DynamicGameRuleManager` | `AgrarianGameRules.java`, `AgrarianCropRules.java` | 干净注册带命名空间的动态游戏规则，具备 GSON 同步与世界实时持久化功能。 |
+| `ConfigHelper` | `AgrarianConfig.java` | 加载并保存带模式迁移的版本化 JSON 全局配置模板。 |
 
 ---
 
 ## 🌾 AgrarianCropRules 门面方法
 
-Third-party mods can programmatically query Agrarian Reform's crop cache and growth math:
+第三方模组可以通过编程方式直接查询 Agrarian Reform 的作物缓存与生长数学算法：
 
 ```java
 // Check if a block is recognized as an agricultural crop
@@ -34,8 +34,8 @@ boolean maxAge = AgrarianCropRules.isMaxAge(blockState);
 
 ## 🏷️ 自定义数据包标签集成
 
-### 1. Soft Step Footwear Tag (`#agrarian_reform:soft_step_boots`)
-Add custom armor items or boots to protect farmland from trampling:
+### 1. 软步护足标签 (`#agrarian_reform:soft_step_boots`)
+添加自定义护甲或靴子，保护耕地免受踩踏破坏：
 
 `data/agrarian_reform/tags/item/soft_step_boots.json`:
 ```json
@@ -48,8 +48,8 @@ Add custom armor items or boots to protect farmland from trampling:
 }
 ```
 
-### 2. Continuum Plants Tag (`#agrarian_reform:continuum_plants` & `#c:crops`)
-Explicitly register custom plants with The Continuum offline growth simulator:
+### 2. 时空连续体植物标签 (`#agrarian_reform:continuum_plants` 与 `#c:crops`)
+显式将自定义植物注册至“时空连续体”离线生长模拟系统：
 
 `data/agrarian_reform/tags/block/continuum_plants.json`:
 ```json

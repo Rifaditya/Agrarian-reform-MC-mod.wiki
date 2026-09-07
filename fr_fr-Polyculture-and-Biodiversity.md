@@ -1,6 +1,6 @@
 # 🌽 Bonus de croissance de la polyculture et biodiversité
 
-In vanilla Minecraft, players build vast monoculture fields (hundreds of identical Wheat blocks) because there is no biological penalty for doing so. **Agrarian Reform** introduces **Polyculture Biodiversity**, rewarding diverse crop planting layouts with faster growth rates.
+Dans Minecraft vanilla, les joueurs créent de gigantesques monocultures de blé sans conséquence. **Agrarian Reform** introduit la **biodiversité par polyculture**, récompensant la mixité végétale par une croissance accélérée.
 
 ---
 
@@ -9,8 +9,8 @@ In vanilla Minecraft, players build vast monoculture fields (hundreds of identic
 | Parameter | Value |
 | :--- | :--- |
 | **Feature Class** | `net.instantgratification.agrarianreform.util.GrowthHelper` |
-| **Growth Speed Boost**| $+0.10$ (+10% base probability bonus) |
-| **Detection Method** | 4-cardinal direction neighbor check (North, South, East, West) |
+| **Bonus de vitesse** | $+0.10$ (+10% de probabilité de base en plus) |
+| **Méthode de contrôle**| Vérification dans les 4 directions cardinales (Nord, Sud, Est, Ouest) |
 | **Target Tag** | `minecraft:crops` |
 | **GameRule Toggle** | `agrarian_reform:growth_biodiversity_bonus` (Default: `true`) |
 
@@ -26,13 +26,13 @@ In vanilla Minecraft, players build vast monoculture fields (hundreds of identic
                           [ Beetroot ]
 ```
 
-If **at least one cardinal neighbor** contains a crop block belonging to a **different crop species** (e.g. Wheat adjacent to Carrots or Potatoes), the crop's base growth speed float $S$ is increased by **+0.10**:
+Si **au moins un bloc voisin** accueille une **espèce cultivée distincte** (ex: blé adjacent à des carottes ou pommes de terre), la vitesse $S$ augmente de **+0.10** :
 
 $$S_{\text{effective}} = S_{\text{vanilla}} + 0.10$$
 
-### Ideal Polyculture Farm Layouts
-* **Alternating Strips**: Planting alternating rows (Row 1: Wheat, Row 2: Carrot, Row 3: Potato) ensures **100% of crops** receive the +10% biodiversity bonus.
-* **Checkerboard Patchwork**: Interspersing crops in a 2x2 grid maximizes visual variety while securing maximum growth probability.
+### Agencements recommandés en polyculture
+* **Lignes alternées** : Planter en rangées alternées (Rang 1: Blé, Rang 2: Carotte, Rang 3: Pomme de terre) assure que **100% des cultures** profitent du bonus de +10%.
+* **Damier en patchwork** : Une disposition en grille 2x2 conjugue beauté esthétique et rendement maximal.
 
 ---
 

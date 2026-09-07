@@ -1,6 +1,6 @@
 # 🌱 Saataussaat und Graskultivierung
 
-**Seed Sowing & Grass Cultivation** provides a natural, pastoral method for restoring bare dirt into lush grass blocks using agricultural seeds.
+**Saatgutaussaat & Graslandkultivierung** bietet eine natürliche Möglichkeit, kahle Erde mithilfe von Pflanzensamen in saftiges Gras zu verwandeln.
 
 ---
 
@@ -9,21 +9,21 @@
 | Property | Value |
 | :--- | :--- |
 | **Handler Class** | `net.instantgratification.agrarianreform.AgrarianReformFabric` |
-| **Trigger Item** | Any item matching `c:seeds` tag (Wheat Seeds, Melon Seeds, Pumpkin Seeds, Beetroot Seeds) |
+| **Auslöser-Gegenstand**| Jeder Gegenstand mit dem Tag `c:seeds` (Weizen-, Melonen-, Kürbis-, Rote-Bete-Samen) |
 | **Target Block** | Dirt (`minecraft:dirt`) |
-| **Result** | Consumes 1 seed, transforms dirt block into Grass Block (`minecraft:grass_block`) |
+| **Ergebnis** | Verbraucht 1 Samen und verwandelt den Erdblock in einen Grasblock (`minecraft:grass_block`) |
 | **GameRule Toggle** | `agrarian_reform:seeds_grow_grass` (Default: `true`) |
 
 ---
 
 ## 🌾 Ablauf & Spielmechanik
 
-In vanilla Minecraft, spreading grass blocks across bare dirt patches requires waiting for adjacent grass blocks to slowly spread or obtaining silk touch tools.
+In Vanilla-Minecraft erfordert das Begrünen kahler Erde langes Warten auf die Ausbreitung benachbarter Grasblöcke oder Behutsamkeit-Werkzeuge.
 
 With **Agrarian Reform**:
-1. Hold any agricultural seed in your main hand or off-hand.
-2. Right-click on a standard **Dirt** block.
-3. The seed is consumed, and the block immediately converts to a **Grass Block** with subtle grass placement sounds and particle effects.
+1. Halte beliebige Pflanzensamen in der Haupt- oder Nebenhand.
+2. Klicke mit der rechten Maustaste auf normale **Erde**.
+3. Der Samen wird verbraucht und der Block verwandelt sich sofort mit Soundeffekten und Partikeln in einen **Grasblock**.
 
 ```
        [ Dirt Block ] + [ Wheat Seed ] ──(Right-Click)──> [ Grass Block ] (1 Seed Consumed)

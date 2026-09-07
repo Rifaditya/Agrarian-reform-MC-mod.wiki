@@ -1,35 +1,35 @@
 # ⚙️ 2層構成コンフィグアーキテクチャ
 
-**Agrarian Reform** implements a **Two-Tier Configuration System** combining global JSON template storage with live in-game GameRules and automatic modded crop dirty-tracking persistence.
+**Agrarian Reform**は、グローバルJSONテンプレートとゲーム内のGameRuleを連動させた**2層構成の設定システム**を備えています。
 
 ---
 
 ## 🏗️ アーキテクチャ概要
 
 ```
-                      GLOBAL CONFIG TEMPLATE (Schema v2)
+                      グローバル設定テンプレート (スキーマ v2)
                          config/agrarian-reform.json
                                      │
-                                     ▼ (Server / Integrated World Startup)
-                         DYNAMIC GAMERULE MANAGER
-                   Registers default world GameRules & discovers crops
+                                     ▼ (サーバー / ワールド起動時)
+                         ダイナミックGAMERULEマネージャー
+                   ワールドのGameRuleを登録し作物を自動検知
                                      │
                                      ▼ (Runtime Administration)
-        MODMENU & YACL v3 3-TAB CLIENT GUI  <--->  IN-GAME /gamerule COMMANDS
+        MODMENU & YACL v3 クライアントGUI (3タブ) <---> ゲーム内 /gamerule コマンド
                                      │
-                                     ▼ (Auto-Save on Unload / Save Event)
+                                     ▼ (アンロード時 / セーブ時に自動保存)
                        THREAD-SAFE DIRTY-TRACKING PERSISTENCE
 ```
 
-### 1. Global JSON Template (`config/agrarian-reform.json`)
-The global JSON file stores default values applied when **NEW** worlds are generated. Modifying `config/agrarian-reform.json` updates baseline settings for future worlds without altering existing world GameRule states.
+### 1. グローバルJSON設定 (`config/agrarian-reform.json`)
+このファイルには**新規作成**ワールド用の初期設定が保持されます。既存ワールドのGameRuleには影響を与えません。
 
-### 2. Live World GameRules (`agrarian_reform:*`)
-Active worlds manage runtime settings directly through native Minecraft GameRules. Changes made via the ModMenu GUI or `/gamerule` update the live world state instantly without requiring a server reboot.
+### 2. ワールドごとのGameRule (`agrarian_reform:*`)
+プレイ中のワールドはバニラのGameRuleで動作します。GUIやコマンドでの変更は即座に反映されます。
 
-### 3. Thread-Safe Dirty-Tracking Persistence & Mod Removal Resilience
-* **Asynchronous Save Throttling**: When modded crops are discovered during gameplay, `AgrarianConfig` automatically marks its memory state as `dirty = true` without performing immediate disk writes. The configuration is safely written to disk only during natural chunk save points (`ServerLifecycleEvents.BEFORE_SAVE`) and server shutdown (`ServerLifecycleEvents.SERVER_STOPPING`).
-* **Uninstalled Mod Safety**: Discovered crops are stored as raw String identifiers (`"farmersdelight:tomatoes"`) in `forcedCrops` and `forcedGrowthMultipliers`. If a mod is uninstalled, these entries remain harmlessly stored in the JSON config and `level.dat` without causing parsing crashes, and are seamlessly re-activated if the mod is re-installed in the future.
+### 3. スレッドセーフな変更検知とMOD削除耐性
+* **非同期保存スロットリング**: 作物が検出されるとメモリ内で`dirty = true`となり、定期セーブ時に安全に保存されます。
+* **MOD削除への耐性**: 文字列キーとして保存されるため、MODを削除してもエラーやクラッシュは一切発生しません。
 
 ---
 
@@ -71,11 +71,11 @@ Active worlds manage runtime settings directly through native Minecraft GameRule
 
 ## 🖥️ 任意のクライアント GUI 統合 (ModMenu & YACL v3)
 
-When **ModMenu** and **YetAnotherConfigLib v3 (YACL)** are installed on the client, players can access an interactive 3-tab graphical configuration screen:
+**ModMenu**と**YetAnotherConfigLib v3 (YACL)**が導入されている場合、3つのタブからなるグラフィカル設定画面を利用できます：
 
-1. **General Options Tab**: Hydration radii sliders ($0 \to 32$), pure water toggle, rain growth acceleration slider ($0 \to 10$), biodiversity toggle, grass sowing, right-click harvest, universal bone meal, and global growth multiplier.
-2. **Immersion & Aesthetics Tab**: Total trample immunity, player/tamed pet entity restriction toggle, always wet farmland, ambient crop rustling audio, and vitality particle sparkles.
-3. **Crop Multipliers Tab**: Dynamically generated list of all discovered and registered modded crops in alphabetical order with integer field controls ($-1 = \text{frozen}$, $0 = \text{inherit global}$, $\ge 100 = \text{custom speed}$).
+1. **一般設定タブ**: 灌漑半径スライダー（$0 \to 32$）、純水トグル、降雨成長加速スライダー（$0 \to 10$）、生物多様性、右クリック収穫、骨粉機能。
+2. **没入感・演出タブ**: 踏み荒らし防止、プレイヤー/ペット制限トグル、常時湿潤耕地、環境音、幸福パーティクル。
+3. **作物別成長倍率タブ**: 発見・登録されたすべてのMOD作物をアルファベット順に表示（$-1 = \text{停止}$、$0 = \text{全体継承}$、$\ge 100 = \text{個別倍率}$）。
 
 ```java
 public class ModMenuIntegration implements ModMenuApi {
@@ -89,7 +89,7 @@ public class ModMenuIntegration implements ModMenuApi {
 }
 ```
 
-> 🛡️ **Dedicated Server Crash Safety**: All YACL screen classes are strictly isolated inside `YaclScreenHelper` and instantiated conditionally, ensuring dedicated server builds never attempt to load client GUI bytecode!
+> 🛡️ **専用サーバーでのクラッシュ防止**: YACL画面クラスは`YaclScreenHelper`内に完全に分離されており、サーバー側で読み込まれることはありません！
 
 ---
 

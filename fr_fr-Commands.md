@@ -1,6 +1,6 @@
 # 💻 Commandes Brigadier et administration
 
-**Agrarian Reform** integrates seamlessly with Minecraft's Brigadier command engine and native `/gamerule` system.
+**Agrarian Reform** s'intègre au moteur de commandes Brigadier et aux règles de jeu `/gamerule`.
 
 ---
 
@@ -8,39 +8,39 @@
 
 | Property | Value |
 | :--- | :--- |
-| **Command Engine** | Mojang Brigadier (`net.minecraft.commands`) |
+| **Moteur de commandes** | Mojang Brigadier (`net.minecraft.commands`) |
 | **Primary Admin Entry**| `/gamerule agrarian_reform:<rule>` |
-| **Permission Level** | Level 2 (OP / Admin required for updates) |
-| **Tab Completion** | Dynamic tab completion for all namespaced rules |
+| **Niveau d'autorisation** | Niveau 2 (OP / Admin requis pour modifier) |
+| **Complétion automatique (Tab)** | Complétion dynamique pour toutes les règles |
 
 ---
 
 ## 🛠️ Exemples d'utilisation et d'administration
 
-### 1. Soil & Protection Controls
+### 1. Contrôles de protection du sol
 ```bash
-# Enable total trample immunity for relaxed gameplay
+# Activer l'immunité totale au piétinement pour jouer sereinement
 /gamerule agrarian_reform:total_trample_immunity true
 
-# Re-enable realistic trample mechanics (Soft Step required)
+# Réactiver les mécaniques de piétinement (Pas feutré requis)
 /gamerule agrarian_reform:total_trample_immunity false
 ```
 
-### 2. Irrigation & Weather Tuning
+### 2. Réglages de l'irrigation et de la météo
 ```bash
-# Expand water source block irrigation radius to 10 blocks
+# Augmenter le rayon d'irrigation des sources d'eau à 10 blocs
 /gamerule agrarian_reform:hydration_source_range 10
 
-# Increase rain spurt growth acceleration to 2 extra stages per rain tick
+# Augmenter l'accélération par la pluie à 2 stades supplémentaires par tick
 /gamerule agrarian_reform:rain_growth_acceleration 2
 ```
 
-### 3. Global Growth Speed Calibration
+### 3. Calibrage de la vitesse globale de croissance
 ```bash
-# Accelerate all crop growth to double speed (200%)
+# Doubler la vitesse de croissance de toutes les plantes (200%)
 /gamerule agrarian_reform:global_growth_multiplier 200
 
-# Pause all crop growth world-wide (0%)
+# Suspendre la croissance de toutes les cultures (0%)
 /gamerule agrarian_reform:global_growth_multiplier 0
 ```
 

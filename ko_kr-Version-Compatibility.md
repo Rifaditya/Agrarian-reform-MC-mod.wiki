@@ -1,18 +1,18 @@
 # 🔄 버전 호환성 및 수명 주기 지원
 
-This page documents the version compatibility matrix, forward-compatibility design rules, and dependency management policies for **Agrarian Reform**.
+이 페이지는 **Agrarian Reform**의 버전 호환성 매트릭스, 전방 호환 설계 원칙, 의존성 관리 정책을 안내합니다.
 
-> 📌 **Repository Source Disclaimer**: The documentation in this Wiki reflects the **current source code state in the repository**, which may include recent unreleased commits or developmental features ahead of public release builds on CurseForge and Modrinth.
+> 📌 **저장소 소스코드 안내문**: 이 위키 문서는 CurseForge 및 Modrinth 정식 릴리스에 앞선 개발 중인 최신 커밋을 포함할 수 있는 **저장소의 현재 소스코드 상태**를 반영합니다.
 
 ---
 
 ## 📊 마인크래프트 버전 호환성 매트릭스
 
-| Minecraft Version | Mod Build | Status | Java Target | Fabric Loader | Dependency Constraint |
+| 마인크래프트 버전 | 모드 빌드 | 상태 | Java 버전 | Fabric Loader | 의존성 조건 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Minecraft 26.3** | `2.2.18+26.3` | **Active Mainline (Snapshot 6+)** | Java 25 | `>=0.16.9` | `"minecraft": ">=26.3-"` |
-| **Minecraft 26.2** | `2.2.18+26.2` | **Active Mainline (Stable)** | Java 25 | `>=0.16.9` | `"minecraft": ">=26.2-"` |
-| **Minecraft 26.1.2**| `1.2.7+R-26.1.2` | Deprecated / Archived | Java 25 | `>=0.15.0` | `"minecraft": ">=26.1.2"` |
+| **Minecraft 26.3** | `2.2.18+26.3` | **활성 메인라인 (스냅샷 6+)** | Java 25 | `>=0.16.9` | `"minecraft": ">=26.3-"` |
+| **Minecraft 26.2** | `2.2.18+26.2` | **활성 메인라인 (안정 버전)** | Java 25 | `>=0.16.9` | `"minecraft": ">=26.2-"` |
+| **Minecraft 26.1.2**| `1.2.7+R-26.1.2` | 보관 / 이전 버전 | Java 25 | `>=0.15.0` | `"minecraft": ">=26.1.2"` |
 
 ---
 

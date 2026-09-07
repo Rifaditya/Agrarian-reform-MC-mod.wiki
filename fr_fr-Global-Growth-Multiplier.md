@@ -1,6 +1,6 @@
 # ⚡ Multiplicateur global de croissance et réglage par culture
 
-The **Growth Multiplier Engine** allows server administrators and players to fine-tune the growth speed of agriculture worldwide or tailor specific growth curves per plant species.
+Le **moteur de multiplicateur de croissance** permet aux administrateurs d'ajuster précisément la vitesse agricole globale ou par espèce.
 
 ---
 
@@ -10,46 +10,46 @@ The **Growth Multiplier Engine** allows server administrators and players to fin
 | :--- | :--- |
 | **Global GameRule** | `agrarian_reform:global_growth_multiplier` |
 | **Dynamic Crop Rule** | `agrarian_reform:crop_growth_multiplier_<crop_id>` |
-| **Default Global** | `100` (100% Vanilla Baseline) |
-| **Valid Values** | `-1` (Frozen), `0` (Inherit Global / Off), `1` to `2147483647` |
-| **Optimization** | Max-Age Early-Break (aborts extra tick loop upon maturity) |
+| **Valeur par défaut** | `100` (100% vitesse vanilla de base) |
+| **Valeurs autorisées** | `-1` (Gelé), `0` (Héritage global), `1` à `2147483647` |
+| **Optimisation** | Sortie anticipée à maturité (arrête les boucles dès l'âge maximal) |
 
 ---
 
 ## 📐 Mathématiques et calcul du multiplicateur
 
-The random tick loop intercepts plant growth via `BlockStateBaseMixin` and `GrowthHelper.handleRandomTick`:
+La boucle de ticks aléatoires intercepte la pousse via `BlockStateBaseMixin` et `GrowthHelper.handleRandomTick` :
 
 ### 1. Hierarchy Resolution
-1. **Dynamic Specific Override ($> 0$)**: If a specific crop rule is set, it overrides the global multiplier.
-2. **Frozen / Disabled ($-1$ or Global $0$)**: Cancels random ticks and offline Continuum deltas completely ($0\%$ growth).
-3. **Inherit Global ($0$)**: Falls back to the global multiplier $M$.
+1. **Multiplicateur spécifique ($> 0$)** : S'il est défini, il outrepasse le multiplicateur global.
+2. **Gelé / Désactivé ($-1$ ou global $0$)** : Annule complètement les ticks aléatoires et le delta hors-ligne ($0\%$).
+3. **Héritage global ($0$)** : Utilise le multiplicateur global $M$.
 
-### 2. Slowed Growth ($0 < M < 100$)
-When $M < 100$, random ticks execute with a probability of $\frac{M}{100}$. For example, at $M = 50$, random growth ticks occur at **50% of vanilla speed**.
+### 2. Croissance ralentie ($0 < M < 100$)
+Lorsque $M < 100$, les ticks s'exécutent avec une probabilité de $\frac{M}{100}$. À $M = 50$, les plantes poussent à **50% de la vitesse vanilla**.
 
 ### 3. Accelerated Growth ($M > 100$)
-When $M > 100$, the engine calculates guaranteed extra random tick runs $E$:
+Lorsque $M > 100$, le moteur calcule des exécutions supplémentaires garanties $E$ :
 
 $$E = \left\lfloor \frac{M}{100} \right\rfloor - 1$$
 
-A fractional remainder check with probability $\text{rem} = M \pmod{100}$ awards an additional tick run.
+Un test résiduel avec probabilité $\text{rem} = M \pmod{100}$ accorde une exécution supplémentaire.
 
 ### 4. Max-Age Early-Break Optimization
-During accelerated loops (e.g. $M = 500$, executing 5 runs), `handleRandomTick` queries `AgrarianCropRules.isMaxAge(currentState)` after each run. The moment the crop reaches maximum maturity (e.g. Wheat Age 7), the loop terminates immediately, saving unnecessary block evaluations.
+Lors de boucles accélérées (ex. $M = 500$, 5 exécutions), la routine s'arrête dès que la plante atteint sa maturité maximale.
 
 ---
 
 ## ⚠️ Configuration et commandes
 
 ```bash
-# Set global growth speed to 200% (Double speed)
+# Définir la vitesse de pousse globale à 200% (vitesse double)
 /gamerule agrarian_reform:global_growth_multiplier 200
 
-# Override Wheat specifically to grow at 400%
+# Configurer spécifiquement le blé à 400% de vitesse
 /gamerule agrarian_reform:crop_growth_multiplier_wheat 400
 
-# Freeze Sugar Cane completely
+# Geler complètement la canne à sucre
 /gamerule agrarian_reform:crop_growth_multiplier_sugar_cane -1
 ```
 

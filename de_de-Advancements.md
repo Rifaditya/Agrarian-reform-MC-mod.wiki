@@ -1,26 +1,26 @@
 # 🏆 Fortschritte und Spielfluss
 
-**Agrarian Reform** adheres to a clean, non-intrusive design philosophy. It does **not** register custom advancement popups or custom advancement JSON files (`data/agrarian_reform/advancements/`), ensuring your HUD remains uncluttered and free of redundant achievement notifications.
+**Agrarian Reform** verfolgt eine saubere, nicht-invasive Designphilosophie. Es registriert **keine** benutzerdefinierten Fortschritts-Popups oder JSON-Dateien (`data/agrarian_reform/advancements/`), sodass dein HUD frei von unnötigen Benachrichtigungen bleibt.
 
 ---
 
 ## 🌾 Interaktion mit Vanilla-Landwirtschaftsfortschritten
 
-Because Agrarian Reform enhances vanilla agriculture using standard block states, fluid interactions, and item tags, all vanilla **Husbandry** advancements progress naturally as you farm:
+Da Agrarian Reform die Landwirtschaft auf Basis von Standard-Blockzuständen und Tags erweitert, schreiten alle Vanilla-Fortschritte im Bereich **Landwirtschaft** ganz natürlich voran:
 
-| Vanilla Advancement | Trigger Condition | Agrarian Reform Interaction |
+| Vanilla-Fortschritt | Auslösebedingung | Interaktion mit Agrarian Reform |
 | :--- | :--- | :--- |
-| **A Seedy Place** | Plant any agricultural seed on farmland. | Functions normally when sowing crops or using seeds to cultivate grass on dirt (`seeds_grow_grass`). |
-| **A Balanced Diet** | Consume all edible food items. | Harvested crops from right-click harvesting (`right_click_harvest`) qualify natively. |
-| **A Serious Dedication** | Fully use up a Hoe or obtain a Netherite Hoe. | Soil resilience and Soft Step mechanics protect farmland from unnecessary tilling rework. |
+| **Ein seltener Samen** | Einen Pflanzensamen auf Ackerboden säen. | Funktioniert wie gewohnt beim Aussäen oder Begrünen von Erde mit Samen (`seeds_grow_grass`). |
+| Ausgewogene Ernährung | Jedes essbare Nahrungsmittel verzehren. | Mit Rechtsklick geerntete Feldfrüchte (`right_click_harvest`) zählen vollwertig dazu. |
+| Ernsthafte Hingabe | Eine Hacke verbrauchen oder eine Netherithacke erhalten. | Bodenresilienz und Leiser Tritt schützen Ackerböden vor versehentlicher Zerstörung. |
 
 ---
 
 ## ⚙️ Technische Überprüfung
 
 * **Data Pack Path**: `src/main/resources/data/agrarianreform/`
-* **Registered Advancement JSONs**: `0` (Zero custom advancement files)
-* **Design Track**: Instant Gratification & Vanilla Outsider Collections (Pastoral Immersion)
+* **Registrierte Fortschritts-JSONs**: `0` (Keine benutzerdefinierten Dateien)
+* **Design-Fokus**: Instant Gratification & Vanilla Outsider Collections (Ländliche Immersion)
 
 ---
 

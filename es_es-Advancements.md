@@ -1,26 +1,26 @@
 # 🏆 Progresos y avance del jugador
 
-**Agrarian Reform** adheres to a clean, non-intrusive design philosophy. It does **not** register custom advancement popups or custom advancement JSON files (`data/agrarian_reform/advancements/`), ensuring your HUD remains uncluttered and free of redundant achievement notifications.
+**Agrarian Reform** sigue una filosofía de diseño limpia y no intrusiva. **No** registra ventanas emergentes ni archivos JSON de logros personalizados (`data/agrarian_reform/advancements/`), manteniendo la interfaz libre de distracciones.
 
 ---
 
 ## 🌾 Interacción con los progresos de agricultura vainilla
 
-Because Agrarian Reform enhances vanilla agriculture using standard block states, fluid interactions, and item tags, all vanilla **Husbandry** advancements progress naturally as you farm:
+Dado que Agrarian Reform mejora la agricultura vanilla usando estados de bloques e interacciones estándar, todos los logros de la rama de **Agricultura** se completan de forma natural al cultivar:
 
-| Vanilla Advancement | Trigger Condition | Agrarian Reform Interaction |
+| Logro vanilla | Condición de activación | Interacción con Agrarian Reform |
 | :--- | :--- | :--- |
-| **A Seedy Place** | Plant any agricultural seed on farmland. | Functions normally when sowing crops or using seeds to cultivate grass on dirt (`seeds_grow_grass`). |
-| **A Balanced Diet** | Consume all edible food items. | Harvested crops from right-click harvesting (`right_click_harvest`) qualify natively. |
-| **A Serious Dedication** | Fully use up a Hoe or obtain a Netherite Hoe. | Soil resilience and Soft Step mechanics protect farmland from unnecessary tilling rework. |
+| **Sembrando semillas** | Plantar cualquier semilla en tierra de cultivo. | Funciona con normalidad al sembrar o cultivar césped en tierra (`seeds_grow_grass`). |
+| Una dieta equilibrada | Comer todos los alimentos comestibles. | Las cosechas con clic derecho (`right_click_harvest`) califican de forma nativa. |
+| Una dedicación seria | Gastar una azada por completo u obtener una de inframundita. | La resiliencia del suelo y el Paso suave evitan tener que volver a arar constantemente. |
 
 ---
 
 ## ⚙️ Verificación técnica con el código fuente
 
 * **Data Pack Path**: `src/main/resources/data/agrarianreform/`
-* **Registered Advancement JSONs**: `0` (Zero custom advancement files)
-* **Design Track**: Instant Gratification & Vanilla Outsider Collections (Pastoral Immersion)
+* **Archivos JSON de logros registrados**: `0` (Cero archivos personalizados)
+* **Enfoque de diseño**: Instant Gratification & Vanilla Outsider Collections (Inmersión rural)
 
 ---
 

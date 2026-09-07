@@ -1,6 +1,6 @@
 # 🌽 Bonus Pertumbuhan Polikultur & Keanekaragaman Hayati
 
-In vanilla Minecraft, players build vast monoculture fields (hundreds of identical Wheat blocks) because there is no biological penalty for doing so. **Agrarian Reform** introduces **Polyculture Biodiversity**, rewarding diverse crop planting layouts with faster growth rates.
+Di Minecraft vanilla, pemain kerap membuat ladang gandum monokultur luas tanpa konsekuensi. **Agrarian Reform** menghadirkan **keanekaragaman hayati polikultur**, yang memberikan imbalan berupa laju pertumbuhan lebih pesat pada pola tanam majemuk.
 
 ---
 
@@ -9,8 +9,8 @@ In vanilla Minecraft, players build vast monoculture fields (hundreds of identic
 | Parameter | Value |
 | :--- | :--- |
 | **Feature Class** | `net.instantgratification.agrarianreform.util.GrowthHelper` |
-| **Growth Speed Boost**| $+0.10$ (+10% base probability bonus) |
-| **Detection Method** | 4-cardinal direction neighbor check (North, South, East, West) |
+| **Bonus Kecepatan** | $+0.10$ (+10% bonus peluang dasar) |
+| **Metode Pemeriksaan**| Pengecekan pada 4 arah mata angin (Utara, Selatan, Timur, Barat) |
 | **Target Tag** | `minecraft:crops` |
 | **GameRule Toggle** | `agrarian_reform:growth_biodiversity_bonus` (Default: `true`) |
 
@@ -26,13 +26,13 @@ In vanilla Minecraft, players build vast monoculture fields (hundreds of identic
                           [ Beetroot ]
 ```
 
-If **at least one cardinal neighbor** contains a crop block belonging to a **different crop species** (e.g. Wheat adjacent to Carrots or Potatoes), the crop's base growth speed float $S$ is increased by **+0.10**:
+Jika **setidaknya ada satu blok tetangga** ditanami **spesies tanaman yang berbeda** (misal gandum bersanding dengan wortel atau kentang), laju dasar $S$ bertambah sebesar **+0.10**:
 
 $$S_{\text{effective}} = S_{\text{vanilla}} + 0.10$$
 
-### Ideal Polyculture Farm Layouts
-* **Alternating Strips**: Planting alternating rows (Row 1: Wheat, Row 2: Carrot, Row 3: Potato) ensures **100% of crops** receive the +10% biodiversity bonus.
-* **Checkerboard Patchwork**: Interspersing crops in a 2x2 grid maximizes visual variety while securing maximum growth probability.
+### Contoh Pola Ladang Polikultur Ideal
+* **Larik Bergantian**: Menanam berbaris selang-seling (Baris 1: Gandum, Baris 2: Wortel, Baris 3: Kentang) memastikan **100% tanaman** mendapatkan bonus biodiversitas +10%.
+* **Pola Papan Catur**: Penataan kotak 2x2 memadukan estetika visual indah dengan potensi pertumbuhan maksimal.
 
 ---
 

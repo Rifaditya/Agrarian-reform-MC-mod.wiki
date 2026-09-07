@@ -1,23 +1,23 @@
 # 🔌 API およびアドオン統合開発者ガイド
 
-**Agrarian Reform** is designed for deep integration with **DasikLibrary** and open extension by third-party mod developers and datapack creators.
+**Agrarian Reform** は **DasikLibrary** と緊密に連携し、他MODやデータパックからの拡張に対応しています。
 
 ---
 
 ## 📚 DasikLibrary API 依存モジュール
 
-Agrarian Reform relies on **DasikLibrary** (`>=1.8.3`) for core infrastructure:
+Agrarian Reform は基盤部分に **DasikLibrary** (`>=1.8.3`) を活用しています：
 
-| DasikLibrary API Module | Used In Agrarian Reform | Purpose |
+| DasikLibrary API モジュール | 当 MOD での利用箇所 | 目的 |
 | :--- | :--- | :--- |
-| `DynamicGameRuleManager` | `AgrarianGameRules.java`, `AgrarianCropRules.java` | Registers namespaced dynamic GameRules cleanly with GSON sync and live world storage. |
-| `ConfigHelper` | `AgrarianConfig.java` | Loads and saves versioned JSON global configuration templates with schema migrations. |
+| `DynamicGameRuleManager` | `AgrarianGameRules.java`, `AgrarianCropRules.java` | GSON 同期とワールド保存を兼ね備えた名前空間付き動的ゲームルールの登録。 |
+| `ConfigHelper` | `AgrarianConfig.java` | スキーマ移行に対応したグローバル設定 JSON テンプレートの読み書き。 |
 
 ---
 
 ## 🌾 AgrarianCropRules パブリックファサード
 
-Third-party mods can programmatically query Agrarian Reform's crop cache and growth math:
+他 MOD からプログラム経由で作物のキャッシュ情報や成長計算式を参照できます：
 
 ```java
 // Check if a block is recognized as an agricultural crop
@@ -34,8 +34,8 @@ boolean maxAge = AgrarianCropRules.isMaxAge(blockState);
 
 ## 🏷️ カスタムデータパックタグ統合
 
-### 1. Soft Step Footwear Tag (`#agrarian_reform:soft_step_boots`)
-Add custom armor items or boots to protect farmland from trampling:
+### 1. 軽歩対応フットウェアタグ (`#agrarian_reform:soft_step_boots`)
+耕地を踏み荒らしから守る追加のブーツや防具を登録：
 
 `data/agrarian_reform/tags/item/soft_step_boots.json`:
 ```json
@@ -48,8 +48,8 @@ Add custom armor items or boots to protect farmland from trampling:
 }
 ```
 
-### 2. Continuum Plants Tag (`#agrarian_reform:continuum_plants` & `#c:crops`)
-Explicitly register custom plants with The Continuum offline growth simulator:
+### 2. コンティニュアム植物タグ (`#agrarian_reform:continuum_plants` & `#c:crops`)
+オフライン成長シミュレーター「コンティニュアム」へ独自植物を登録：
 
 `data/agrarian_reform/tags/block/continuum_plants.json`:
 ```json
