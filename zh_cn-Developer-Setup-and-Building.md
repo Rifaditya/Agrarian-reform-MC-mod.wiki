@@ -74,9 +74,7 @@ cd "../../Agrarian Reform v26.3/agrarian-reform"
 
 所有 Java 源文件均必须包含标准单行版权声明：
 
-```java
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
-```
+Java files omit per-file line-1 headers; repository licensing lives in root `LICENSE` (**DSRL v1.0**).
 
 ---
 

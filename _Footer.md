@@ -3,5 +3,5 @@
 
 <p align="center">
   <strong>Agrarian Reform: The Living Earth</strong> | <em>Instant Gratification & Vanilla Outsider Collections</em><br>
-  Developed with ❤️ by <strong>Dasik (Rifaditya)</strong> | Licensed under <a href="https://www.gnu.org/licenses/gpl-3.0">GPLv3</a>
+  Developed with ❤️ by <strong>Dasik (Rifaditya)</strong> | Licensed under <a href="https://rifaditya.github.io/DSRL/license.html">Dasik Source-on-Request License (DSRL v1.0)</a>
 </p>

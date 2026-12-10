@@ -22,7 +22,7 @@
 | **必須前提ライブラリ** | Fabric API (`*`), DasikLibrary (`>=1.8.3`) |
 | **任意連携 Mod** | ModMenu (`*`), YetAnotherConfigLib v3 (`*`) |
 | **作者・開発リーダー** | **Dasik (Rifaditya)** |
-| **ライセンス** | GNU General Public License v3.0 (GPLv3) |
+| **ライセンス** | [DSRL v1.0](https://rifaditya.github.io/DSRL/license.html) |
 
 ---
 

@@ -22,7 +22,7 @@ Willkommen im offiziellen **Agrarian Reform** Wiki! **Agrarian Reform** ist eine
 | **Hauptabhängigkeiten** | Fabric API (`*`), DasikLibrary (`>=1.8.3`) |
 | **Optionale Integrationen** | ModMenu (`*`), YetAnotherConfigLib v3 (`*`) |
 | **Autor & Leitung** | **Dasik (Rifaditya)** |
-| **Lizenz** | GNU General Public License v3.0 (GPLv3) |
+| **Lizenz** | [DSRL v1.0](https://rifaditya.github.io/DSRL/license.html) |
 
 ---
 

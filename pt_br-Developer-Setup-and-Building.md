@@ -74,9 +74,7 @@ Seguindo a política de **testes GameTest automatizados**, suítes sem interface
 
 Todos os arquivos de código Java devem conter o cabeçalho de licença de linha única padrão:
 
-```java
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
-```
+Java files omit per-file line-1 headers; repository licensing lives in root `LICENSE` (**DSRL v1.0**).
 
 ---
 

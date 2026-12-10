@@ -74,9 +74,7 @@ cd "../../Agrarian Reform v26.3/agrarian-reform"
 
 모든 Java 소스 파일에는 표준 단일 라인 라이선스 헤더가 포함되어야 합니다:
 
-```java
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
-```
+Java files omit per-file line-1 headers; repository licensing lives in root `LICENSE` (**DSRL v1.0**).
 
 ---
 

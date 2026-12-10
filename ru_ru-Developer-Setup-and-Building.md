@@ -74,9 +74,7 @@ cd "../../Agrarian Reform v26.3/agrarian-reform"
 
 Все исходные файлы Java должны содержать стандартный заголовок авторских прав:
 
-```java
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
-```
+Java files omit per-file line-1 headers; repository licensing lives in root `LICENSE` (**DSRL v1.0**).
 
 ---
 

@@ -74,9 +74,7 @@ Sesuai aturan **Automated GameTest Verification**, rangkaian pengujian dijalanka
 
 Semua file sumber Java wajib menyertakan header lisensi satu baris:
 
-```java
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
-```
+Java files omit per-file line-1 headers; repository licensing lives in root `LICENSE` (**DSRL v1.0**).
 
 ---
 

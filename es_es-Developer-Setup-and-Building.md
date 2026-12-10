@@ -74,9 +74,7 @@ Las pruebas automáticas sin interfaz se ejecutan con `./gradlew test` y `./grad
 
 Todos los archivos de código Java deben incluir el encabezado de licencia estándar de una sola línea:
 
-```java
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
-```
+Java files omit per-file line-1 headers; repository licensing lives in root `LICENSE` (**DSRL v1.0**).
 
 ---
 

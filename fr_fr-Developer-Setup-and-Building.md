@@ -74,9 +74,7 @@ Conformément au principe des **tests automatisés GameTest**, des suites de tes
 
 Tous les fichiers source Java doivent comporter l'en-tête de copyright standard sur une seule ligne :
 
-```java
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
-```
+Java files omit per-file line-1 headers; repository licensing lives in root `LICENSE` (**DSRL v1.0**).
 
 ---
 

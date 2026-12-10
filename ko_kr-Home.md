@@ -22,7 +22,7 @@
 | **필수 핵심 종속성** | Fabric API (`*`), DasikLibrary (`>=1.8.3`) |
 | **선택적 통합 지원** | ModMenu (`*`), YetAnotherConfigLib v3 (`*`) |
 | **제작자 및 개발 리드** | **Dasik (Rifaditya)** |
-| **라이선스** | GNU General Public License v3.0 (GPLv3) |
+| **라이선스** | [DSRL v1.0](https://rifaditya.github.io/DSRL/license.html) |
 
 ---
 

@@ -22,7 +22,7 @@ Selamat datang di Wiki resmi **Agrarian Reform**! **Agrarian Reform** adalah mod
 | **Ketergantungan Utama** | Fabric API (`*`), DasikLibrary (`>=1.8.3`) |
 | **Integrasi Opsional** | ModMenu (`*`), YetAnotherConfigLib v3 (`*`) |
 | **Penulis & Pimpinan** | **Dasik (Rifaditya)** |
-| **Lisensi** | GNU General Public License v3.0 (GPLv3) |
+| **Lisensi** | [DSRL v1.0](https://rifaditya.github.io/DSRL/license.html) |
 
 ---
 

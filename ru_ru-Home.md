@@ -22,7 +22,7 @@
 | **Основные зависимости** | Fabric API (`*`), DasikLibrary (`>=1.8.3`) |
 | **Опциональные интеграции** | ModMenu (`*`), YetAnotherConfigLib v3 (`*`) |
 | **Автор и разработчик** | **Dasik (Rifaditya)** |
-| **Лицензия** | GNU General Public License v3.0 (GPLv3) |
+| **Лицензия** | [DSRL v1.0](https://rifaditya.github.io/DSRL/license.html) |
 
 ---
 

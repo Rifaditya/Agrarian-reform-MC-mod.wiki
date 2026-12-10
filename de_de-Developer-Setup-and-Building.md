@@ -74,9 +74,7 @@ Headless-Tests werden bei `./gradlew test` und `./gradlew check` ausgeführt:
 
 Alle Java-Dateien müssen den standardmäßigen einzeiligen Lizenz-Header enthalten:
 
-```java
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
-```
+Java files omit per-file line-1 headers; repository licensing lives in root `LICENSE` (**DSRL v1.0**).
 
 ---
 
