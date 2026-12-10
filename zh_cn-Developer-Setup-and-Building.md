@@ -70,7 +70,7 @@ cd "../../Agrarian Reform v26.3/agrarian-reform"
 
 ---
 
-## 🔒 强制单行开源协议头
+## 🔒 源码授权规范
 
 所有 Java 源文件均必须包含标准单行版权声明：
 
